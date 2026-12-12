@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.4
+  Who Owns Football  v1.0.5
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.4·2026-12-12·7f3c9e">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.5·2026-12-12·7f3c9f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.4">
-<meta name="theme-color" content="#155a38">
-<meta name="description" content="Who owns every Premier League and Championship club: the owners and where they are from, what each squad is worth, the shirt deal and the money each club makes.">
+<meta name="app-version" content="1.0.5">
+<meta name="theme-color" content="#0f4a2e">
+<meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102a1f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M32 15v34M15 32h34' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
@@ -33,10 +33,12 @@
   --aside-w:360px;
   --tuck:clamp(70px,15vh,170px);   /* how far the boxes ride up over the stadium */
   --gutter:16px;
+  --bar:#0f4a2e;          /* top bar: one shade darker than the wallpaper green */
+  --bar-h:calc(52px + env(safe-area-inset-top));
 }
 @media (min-width:1280px){ :root{ --aside-w:400px; } }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 8px)}
 body{margin:0;background:var(--pitch) var(--wall) 0 0/88px 88px;color:var(--ink);font:400 16px/1.5 var(--sans);font-kerning:normal}
 a{color:inherit;text-underline-offset:2px}
 button{font:inherit;color:inherit}
@@ -55,27 +57,64 @@ button{font:inherit;color:inherit}
 @media (min-width:900px){
   :root{--gutter:40px}
   .app{display:grid;grid-template-columns:var(--aside-w) minmax(0,1fr)}
-  .side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+  .side{position:sticky;top:var(--bar-h);height:calc(100vh - var(--bar-h));height:calc(100dvh - var(--bar-h));overflow-y:auto;overscroll-behavior:contain}
   .back{display:none!important}
 }
 @media (max-width:899.98px){
   body[data-view="club"] .side{display:none}
 }
 
-/* ---------- Sidebar: brand + tables ---------- */
-.brand{padding:calc(18px + env(safe-area-inset-top)) 16px 14px}
-.brand a{text-decoration:none}
-.wordmark{font-size:clamp(46px,15vw,72px);margin:0;color:#fff}
-.brand .dek{margin:10px 0 0;color:#fff;font-size:15px;max-width:34ch}
-.brand a:focus-visible,.back:focus-visible{outline-color:#fff}
+/* ---------- Top bar: wordmark + competition menu ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bar);color:#fff;padding-top:env(safe-area-inset-top);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.tb-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.tb-word{flex:none;font-size:22px;color:#fff;text-decoration:none;white-space:nowrap;padding:6px 0}
+@media (max-width:599.98px){ .tb-word{font-size:17px;line-height:.9} .tb-word span{display:block} }   /* a two-line badge leaves the menu button its full label */
+.topbar :focus-visible{outline-color:#fff}
+.tb-nav{position:relative;min-width:0}
+.tb-btn{display:inline-flex;align-items:center;gap:9px;max-width:100%;height:38px;padding:0 14px 0 15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.42);border-radius:999px;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.tb-btn:hover{background:rgba(255,255,255,.16)}
+@media (max-width:340px){ .tb-btn{padding:0 11px 0 12px;gap:7px;font-size:14px} }
+.tb-cur{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-chev{flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s ease}
+.tb-nav.open .tb-chev{transform:translateY(2px) rotate(225deg)}
+.tb-list{list-style:none;margin:0;padding:6px 0;position:absolute;right:0;top:calc(100% + 8px);width:min(250px,calc(100vw - 32px));background:#fff;color:var(--ink);border-radius:10px;box-shadow:0 12px 32px rgba(4,30,18,.35);display:none}
+.tb-nav.open .tb-list{display:block}
+.tb-list a{display:flex;align-items:center;min-height:48px;padding:0 20px;text-decoration:none;font-size:16px;font-weight:600}
+.tb-list a:hover{background:var(--wash)}
+.tb-list a[aria-current]{box-shadow:inset 4px 0 0 var(--ink);font-weight:700}
+.tb-list a:focus-visible{outline-color:var(--accent);outline-offset:-3px}
+.tb-list .eu{border-top:1px solid var(--rule);margin-top:6px;padding-top:6px}
 @media (min-width:900px){
-  .brand{padding:22px 14px 12px}
+  .tb-in{display:grid;grid-template-columns:var(--aside-w) minmax(0,1fr);gap:0;padding:0}
+  .tb-word{padding-left:16px;justify-self:start}   /* lines up with the table card below */
+  .tb-nav{justify-self:end;margin-right:var(--gutter)}
+}
+@media (min-width:1100px){
+  .tb-btn{display:none}
+  .tb-nav{justify-self:start;margin:0 0 0 calc(var(--gutter) - 14px)}
+  .tb-list{display:flex;position:static;width:auto;background:none;color:#fff;box-shadow:none;padding:0;border-radius:0}
+  .tb-list a{min-height:52px;padding:0 14px;font-size:14.5px;color:rgba(255,255,255,.8)}
+  .tb-list a:hover{background:none;color:#fff}
+  .tb-list a[aria-current]{color:#fff;box-shadow:inset 0 -3px 0 #fff}
+  .tb-list a:focus-visible{outline-color:#fff}
+  .tb-list .eu{border-top:0;margin:0 0 0 11px;padding:0 0 0 11px;position:relative}
+  .tb-list .eu::before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:1px;background:rgba(255,255,255,.3)}
+}
+
+/* ---------- Sidebar: competition title + table ---------- */
+.brand{padding:20px 16px 14px}
+.comp-title{font-size:clamp(40px,12.5vw,64px);margin:0;color:#fff}
+.brand .dek{margin:12px 0 0;color:#fff;font-size:15px;max-width:34ch}
+.back:focus-visible{outline-color:#fff}
+@media (min-width:900px){
+  .brand{padding:20px 14px 12px}
+  .comp-title{display:none}
+  .brand .dek{margin:0;font-size:13.5px}
   .league{margin:0 14px 14px}
-  .wordmark{font-size:31px}
-  .brand .dek{font-size:13.5px}
 }
 .league{background:#fff;border-radius:10px;margin:0 16px 14px;padding:0 0 14px;overflow:clip}
-.league-head{position:sticky;top:0;z-index:3;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:14px 20px 9px;border-bottom:1px solid var(--rule-2);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.league-head{position:sticky;top:var(--bar-h);z-index:3;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:14px 20px 9px;border-bottom:1px solid var(--rule-2);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:12px;row-gap:2px}
+@media (min-width:900px){ .league-head{top:0} }   /* inside the sidebar, which scrolls on its own */
 .league-head h2{margin:0;font:700 17px/1.2 var(--sans)}
 .league-head span{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
 .trow{display:grid;grid-template-columns:1.6em 15px minmax(0,1fr) auto 1.7em 2.4em 2.2em;align-items:center;column-gap:9px;padding:0 20px;min-height:44px;text-decoration:none;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.2}
@@ -97,7 +136,7 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 
 /* ---------- Home ---------- */
 .home{padding-top:34px;max-width:920px}
-.home-title{font-size:clamp(64px,15cqi,168px);margin:0;color:#fff}
+.home-title{font-size:clamp(56px,10.5cqi,140px);margin:0;color:#fff}
 .lede{font-size:clamp(18px,1.2cqi + 15px,24px);line-height:1.38;max-width:34ch;margin:20px 0 24px;color:#fff}
 .card{background:#fff;border-radius:10px;padding:18px 18px 20px;margin:0 0 14px}
 @media (min-width:900px){ .card{padding:22px 26px 24px} }
@@ -177,6 +216,13 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .sponsor-val{font-size:15px;margin:0 0 4px;font-weight:600}
 .box .note{font-size:13.5px;color:var(--ink-2);margin:10px 0 0}
 .box .note + .note{margin-top:6px}
+.fig.none{font-size:clamp(22px,8cqi,30px);color:var(--ink-2);letter-spacing:0}
+.sponsor-name.none{color:var(--ink-2)}
+@container (min-width:614px){ .box.money.empty{grid-column:auto} }
+/* Clubs from outside England show the owners box on its own: as wide as the stadium card, with the text kept to a readable width */
+.boxes.solo{grid-template-columns:minmax(0,1fr)}
+.boxes.solo .box.owners{grid-column:auto}
+.boxes.solo .olist,.boxes.solo .seg,.boxes.solo .seg-label,.boxes.solo .note{max-width:760px}
 
 .olist{list-style:none;margin:0;padding:0}
 .olist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:1px;padding:11px 0;border-top:1px solid var(--rule)}
@@ -220,11 +266,26 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 </head>
 <body data-view="home">
 <a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="tb-in">
+    <a class="tb-word display" href="#/"><span>Who owns</span> <span>football</span></a>
+    <nav class="tb-nav" id="tb-nav" aria-label="Competitions">
+      <button class="tb-btn" id="tb-btn" type="button" aria-expanded="false" aria-controls="tb-list"><span class="tb-cur" id="tb-cur">Premier League</span><span class="tb-chev" aria-hidden="true"></span></button>
+      <ul class="tb-list" id="tb-list">
+        <li><a href="#/league/pl" data-lg="pl">Premier League</a></li>
+        <li><a href="#/league/ch" data-lg="ch">Championship</a></li>
+        <li><a href="#/league/l1" data-lg="l1">League One</a></li>
+        <li><a href="#/league/l2" data-lg="l2">League Two</a></li>
+        <li class="eu"><a href="#/league/ucl" data-lg="ucl">Champions League</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 <div class="app">
-  <aside class="side" id="side" aria-label="League tables">
+  <aside class="side" id="side" aria-label="League table">
     <div class="brand">
-      <a href="#/"><p class="wordmark display">Who owns football</p></a>
-      <p class="dek">Pick a club to see who owns it, what the squad is worth, its shirt deal and the money it makes.</p>
+      <p class="comp-title display" id="comp-title" aria-hidden="true"></p>
+      <p class="dek" id="dek"></p>
     </div>
     <div id="tables"></div>
   </aside>
@@ -237,8 +298,8 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.4';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.4·2026-12-12·7f3c9e';
+const APP_VERSION = '1.0.5';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.5·2026-12-12·7f3c9f';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -248,6 +309,9 @@ document.documentElement.setAttribute('data-build', BUILD_TAG);
 const AS_OF = {
   pl: 'after games on 6 Dec 2026',
   ch: 'after games on 9 Dec 2026',
+  l1: 'after games on 10 Dec 2026',
+  l2: 'before games on 12 Dec 2026',
+  ucl: 'after matchday 6 on 9 Dec 2026',
   owners: '12 Dec 2026'
 };
 
@@ -297,7 +361,64 @@ const SRC = {
   lfcAcc:  ['Liverpool FC accounts', 'https://www.liverpoolfc.com/news/lfc-announces-financial-results-premier-league-title-winning-season'],
   pomAcc:  ['Swiss Ramble via Football Economy', 'https://footballeconomyv2.blogspot.com/2026/03/pompey-exemplify-championship-struggle.html'],
   pomAcc2: ['Pompey Supporters Trust', 'https://pompeytrust.com/news/review-of-pfc-financial-statements-2024-25'],
-  wbaAcc:  ['West Brom accounts', 'https://www.wba.co.uk/news/albion-publish-202425-accounts']
+  wbaAcc:  ['West Brom accounts', 'https://www.wba.co.uk/news/albion-publish-202425-accounts'],
+  tblL1:   ['Football Web Pages', 'https://www.footballwebpages.co.uk/league-one/league-table'],
+  tblL2:   ['Football Web Pages', 'https://www.footballwebpages.co.uk/league-two/league-table'],
+  tblUCL:  ['ESPN', 'https://www.espn.com/soccer/standings/_/league/uefa.champions'],
+  wikiL1:  ['Wikipedia, 2026-27 League One', 'https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_League_One'],
+  wikiL2:  ['Wikipedia, 2026-27 League Two', 'https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_League_Two'],
+  ssL1:    ['Salary Sport, League One accounts', 'https://salarysport.com/football/league-one/finances/'],
+  ssL2:    ['Salary Sport, League Two accounts', 'https://salarysport.com/football/league-two/finances/'],
+  swdOwn:  ['Sky Sports, May 2026', 'https://www.skysports.com/football/news/11095/13539108/sheffield-wednesday-david-storch-and-arise-capital-partners-consortium-complete-takeover'],
+  swdOwn2: ['Reuters via The Star, May 2026', 'https://www.thestar.com.my/sport/football/2026/05/02/soccer-sheffield-wednesday-out-of-administration-after-sale-to-arise-capital-completed'],
+  crwOwn:  ['Fan Banter', 'https://fanbanter.co.uk/new-crawley-town-owner-raphael-khalili-reveals-his-plans-and-vision-for-the-club/'],
+  yrkOwn:  ['York City FC', 'https://yorkcityfootballclub.co.uk/ownership-board/'],
+  yrkOwn2: ['Bloomberg, Sep 2024', 'https://bnnbloomberg.ca/business/company-news/2024/09/26/american-private-equity-chiefs-family-buys-into-york-city-football-club'],
+  rocOwn:  ['Rochdale AFC', 'https://rochdaleafc.co.uk/news/2024/may/clubstatement_090524/'],
+  rocOwn2: ['Rochdale Online', 'https://rochdaleonline.co.uk/news-features/4/sport-news/156334/rochdale-afc-fans-meet-new-directors-following-ogden-family-investment'],
+  shrOwn:  ['City AM, Nov 2026', 'https://www.cityam.com/?p=2475564'],
+  shrOwn2: ['bet365 News, Nov 2026', 'https://news.bet365.com/en-gb/article/american-consortium-brad-friedel-completes-shrewsbury-town-takeover/2026110915130907256'],
+  atmOwn:  ['Apollo, Mar 2026', 'https://www.apollo.com/insights-news/pressreleases/2026/03/apollo-sports-capital-completes-transaction-to-become-majority-shareholder-of-atl-tico-de-madrid-3254644'],
+  atmOwn2: ['Reuters via Flashscore, Mar 2026', 'https://www.flashscore.com/news/apollo-sports-capitals-complete-acquisition-of-majority-stake-in-atletico-madrid/xhrvx4zH'],
+  atmOwn3: ['Sportcal', 'https://www.sportcal.com/news/deal-focus-apollo-takes-55-stake-in-atletico-madrid/'],
+  rmaOwn:  ['Insider Sport, Jun 2026', 'https://insidersport.com/2026/06/08/real-madrid-perez-plan-sell-5-stake/'],
+  rmaOwn2: ['Sportcal, Jun 2026', 'https://www.sportcal.com/newsletters/real-madrid-president-perez-wins-first-contested-election-in-20-years'],
+  lilOwn:  ['SportBusiness', 'https://sportbusiness.com/news/luxembourg-based-investment-fund-acquires-ligue-1-leaders-lille'],
+  lilOwn2: ['Loyens & Loeff', 'https://www.loyensloeff.com/insights/news--events/news/loyens--loeff-advised-in-relation-to-the-acquisition-and-financing-of-the-french-football-club-losc-lille/'],
+  lensOwn: ['Inside World Football, Sep 2026', 'https://www.insideworldfootball.com/2026/09/02/tim-leiwekes-eep-buy-stake-in-lens-with-focus-on-developing-stade-bollaert-delelis/'],
+  lensOwn2:['White & Case', 'https://www.whitecase.com/news/press-release/white-case-advises-racing-club-de-lens-and-joseph-oughourlian-changes'],
+  intOwn:  ['CBS Sports', 'https://www.cbssports.com/soccer/news/inter-sale-what-takeover-by-american-fund-oaktree-means-for-the-serie-a-champions'],
+  intOwn2: ['Sportcal', 'https://www.sportcal.com/news/oaktree-capital-takes-control-of-inter-milan-after-suning-default/'],
+  betOwn:  ['Forbes México', 'https://forbes.com.mx/?p=1327776'],
+  sloOwn:  ['TASR', 'https://www.teraz.sk/sport/kmotrik-ml-o-vztahu-s-trenerom-v-we/698252-clanok.html'],
+  sloOwn2: ['Flashscore', 'https://www.flashscore.com/news/nevie-si-predstavit-pokracovanie-ivan-kmotrik-ml-konci-ako-generalny-riaditel-slovana/44i7kvdT/'],
+  laskOwn: ['Weekend, Jun 2026', 'https://www.weekend.at/chefinfo/beliebt-zu-sein-ist-nicht-mein-job'],
+  laskOwn2:['Austria-Forum', 'https://austria-forum.org/af/AustriaWiki/LASK'],
+  feyOwn:  ['Feyenoord, Jun 2026', 'https://www.feyenoord.com/en/news/we-will-soon-be-one-110626'],
+  vfbOwn:  ['VfB Stuttgart', 'https://www.vfb.de/en/vfb/latest/news/club/2024/einstieg-porsche-finalisiert-/'],
+  bvbOwn:  ['Borussia Dortmund annual report 2024-25', 'https://report.bvb.de/annual-report/2024-2025/shareholders/the-shares/share-capital-and-shareholder-structure.html'],
+  bvbOwn2: ['Dr. Web', 'https://www.drweb.de/borussia-dortmund/'],
+  wBAR:    ['Wikipedia, FC Barcelona', 'https://en.wikipedia.org/wiki/FC_Barcelona'],
+  wPSG:    ['Wikipedia, Paris Saint-Germain', 'https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC'],
+  wCOM:    ['Wikipedia, Como 1907', 'https://en.wikipedia.org/wiki/Como_1907'],
+  wSCP:    ['Wikipedia, Sporting CP', 'https://en.wikipedia.org/wiki/Sporting_CP'],
+  wGAL:    ['Wikipedia, Galatasaray', 'https://en.wikipedia.org/wiki/Galatasaray_S.K._(football)'],
+  wPOR:    ['Wikipedia, FC Porto', 'https://en.wikipedia.org/wiki/FC_Porto'],
+  wBRU:    ['Wikipedia, Club Brugge', 'https://en.wikipedia.org/wiki/Club_Brugge_KV'],
+  wVIL:    ['Wikipedia, Villarreal', 'https://en.wikipedia.org/wiki/Villarreal_CF'],
+  wFEN:    ['Wikipedia, Fenerbahçe', 'https://en.wikipedia.org/wiki/Fenerbah%C3%A7e_S.K._(football)'],
+  wFCB:    ['Wikipedia, Bayern Munich', 'https://en.wikipedia.org/wiki/FC_Bayern_Munich'],
+  wSHA:    ['Wikipedia, Shakhtar Donetsk', 'https://en.wikipedia.org/wiki/FC_Shakhtar_Donetsk'],
+  wVIK:    ['Wikipedia, Viking FK', 'https://en.wikipedia.org/wiki/Viking_FK'],
+  wNAP:    ['Wikipedia, Napoli', 'https://en.wikipedia.org/wiki/SSC_Napoli'],
+  wRBL:    ['Wikipedia, RB Leipzig', 'https://en.wikipedia.org/wiki/RB_Leipzig'],
+  wBOD:    ['Wikipedia, Bodø/Glimt', 'https://en.wikipedia.org/wiki/FK_Bod%C3%B8/Glimt'],
+  wROM:    ['Wikipedia, Roma', 'https://en.wikipedia.org/wiki/AS_Roma'],
+  wPSV:    ['Wikipedia, PSV Eindhoven', 'https://en.wikipedia.org/wiki/PSV_Eindhoven'],
+  wSLA:    ['Wikipedia, Slavia Prague', 'https://en.wikipedia.org/wiki/SK_Slavia_Prague'],
+  wAEK:    ['Wikipedia, AEK Athens', 'https://en.wikipedia.org/wiki/AEK_Athens_F.C.'],
+  wFEY:    ['Wikipedia, Feyenoord', 'https://en.wikipedia.org/wiki/Feyenoord'],
+  wSAB:    ['Wikipedia, Sabah FK', 'https://en.wikipedia.org/wiki/Sabah_FC_(Azerbaijan)'],
 };
 
 /* ======================= Flags (drawn, no images) ======================= */
@@ -333,7 +454,33 @@ const FLAGS = {
   ca: ['Canada', `<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#D52B1E"/><rect x="22.5" width="7.5" height="20" fill="#D52B1E"/><path d="M15 3.8L16.1 5.9 17.4 5.4 17 8.6 18.9 6.9 19.3 8 21.3 7.7 20.6 9.6 21.5 10.2 18.4 12.4 18.8 13.5 15.5 12.9 15.6 16.2H14.4L14.5 12.9 11.2 13.5 11.6 12.4 8.5 10.2 9.4 9.6 8.7 7.7 10.7 8 11.1 6.9 13 8.6 12.6 5.4 13.9 5.9Z" fill="#D52B1E"/>`],
   at: ['Austria', hStripes(['#ED2939', '#fff', '#ED2939'])],
   mx: ['Mexico', vStripes(['#006847', '#fff', '#CE1126']) + `<ellipse cx="15" cy="10" rx="1.9" ry="1.7" fill="#8C5A2B"/>`],
-  hr: ['Croatia', hStripes(['#FF0000', '#fff', '#171796']) + (() => { let s = ''; for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) s += `<rect x="${12.5 + c}" y="${5.5 + r}" width="1" height="1" fill="${(r + c) % 2 ? '#fff' : '#FF0000'}"/>`; return s; })()]
+  hr: ['Croatia', hStripes(['#FF0000', '#fff', '#171796']) + (() => { let s = ''; for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) s += `<rect x="${12.5 + c}" y="${5.5 + r}" width="1" height="1" fill="${(r + c) % 2 ? '#fff' : '#FF0000'}"/>`; return s; })()],
+  es: ['Spain', `<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>`],
+  de: ['Germany', hStripes(['#000', '#DD0000', '#FFCE00'])],
+  pt: ['Portugal', `<rect width="30" height="20" fill="#DA291C"/><rect width="12" height="20" fill="#046A38"/><circle cx="12" cy="10" r="3.9" fill="none" stroke="#FFE900" stroke-width="1.2"/><path d="M10.3 7.9h3.4v2.9c0 1.3-1.7 2-1.7 2s-1.7-.7-1.7-2z" fill="#fff" stroke="#DA291C" stroke-width=".7"/>`],
+  nl: ['Netherlands', hStripes(['#AE1C28', '#fff', '#21468B'])],
+  be: ['Belgium', vStripes(['#000', '#FDDA24', '#EF3340'])],
+  ua: ['Ukraine', `<rect width="30" height="10" fill="#0057B7"/><rect y="10" width="30" height="10" fill="#FFD700"/>`],
+  az: ['Azerbaijan', hStripes(['#00B5E2', '#EF3340', '#509E2F']) + `<circle cx="14" cy="10" r="2.6" fill="#fff"/><circle cx="14.75" cy="10" r="2.1" fill="#EF3340"/>` + star(17.4, 10, 1.2, '#fff')],
+  sk: ['Slovakia', hStripes(['#fff', '#0B4EA2', '#EE1C25']) + `<path d="M7.2 4.6h6.6v6.6c0 2.7-3.3 4.1-3.3 4.1s-3.3-1.4-3.3-4.1z" fill="#EE1C25" stroke="#fff" stroke-width=".6"/><path d="M10.5 6v6.4M8.9 7.7h3.2M8.4 9.7h4.2" stroke="#fff" stroke-width=".8"/><path d="M7.9 13.2c.8-1 1.7-1 2.6 0 .9-1 1.8-1 2.6 0" fill="none" stroke="#0B4EA2" stroke-width="1.3"/>`],
+  qa: ['Qatar', `<rect width="30" height="20" fill="#8A1538"/>` + (() => { let d = 'M0 0H7.5'; for (let i = 0; i < 9; i++) d += `L10.6 ${r3((i + .5) * 20 / 9)}L7.5 ${r3((i + 1) * 20 / 9)}`; return `<path d="${d}H0Z" fill="#fff"/>`; })()],
+  id: ['Indonesia', `<rect width="30" height="10" fill="#CE1126"/><rect y="10" width="30" height="10" fill="#fff"/>`],
+  th: ['Thailand', `<rect width="30" height="20" fill="#A51931"/><rect y="3.33" width="30" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="30" height="6.66" fill="#2D2A4A"/>`],
+  lu: ['Luxembourg', hStripes(['#EF3340', '#fff', '#00A3E0'])],
+  il: ['Israel', `<rect width="30" height="20" fill="#fff"/><rect y="2" width="30" height="2.6" fill="#0038B8"/><rect y="15.4" width="30" height="2.6" fill="#0038B8"/><path d="M15 6.1L18.4 11.9H11.6Z M15 13.9L11.6 8.1H18.4Z" fill="none" stroke="#0038B8" stroke-width=".9" stroke-linejoin="round"/>`],
+  ie: ['Ireland', vStripes(['#169B62', '#fff', '#FF883E'])],
+  au: ['Australia', `<rect width="30" height="20" fill="#012169"/><g transform="scale(.5)"><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.3"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6.5"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.8"/></g>` + star(7.5, 15, 2.3, '#fff') + star(22.5, 4.2, 1.05, '#fff') + star(19.2, 9, 1.05, '#fff') + star(25.8, 7.8, 1.05, '#fff') + star(22.5, 16, 1.15, '#fff')],
+  dk: ['Denmark', `<rect width="30" height="20" fill="#C8102E"/><rect x="9" width="3.4" height="20" fill="#fff"/><rect y="8.3" width="30" height="3.4" fill="#fff"/>`],
+  se: ['Sweden', `<rect width="30" height="20" fill="#006AA7"/><rect x="9" width="3.4" height="20" fill="#FECC02"/><rect y="8.3" width="30" height="3.4" fill="#FECC02"/>`],
+  no: ['Norway', `<rect width="30" height="20" fill="#BA0C2F"/><rect x="8.2" width="5" height="20" fill="#fff"/><rect y="7.5" width="30" height="5" fill="#fff"/><rect x="9.45" width="2.5" height="20" fill="#00205B"/><rect y="8.75" width="30" height="2.5" fill="#00205B"/>`],
+  is: ['Iceland', `<rect width="30" height="20" fill="#02529C"/><rect x="8.2" width="5" height="20" fill="#fff"/><rect y="7.5" width="30" height="5" fill="#fff"/><rect x="9.45" width="2.5" height="20" fill="#DC1E35"/><rect y="8.75" width="30" height="2.5" fill="#DC1E35"/>`],
+  fi: ['Finland', `<rect width="30" height="20" fill="#fff"/><rect x="8.5" width="4.2" height="20" fill="#002F6C"/><rect y="7.9" width="30" height="4.2" fill="#002F6C"/>`],
+  jo: ['Jordan', hStripes(['#000', '#fff', '#007A3D']) + `<path d="M0 0L14 10L0 20Z" fill="#CE1126"/>` + star(4.7, 10, 1.35, '#fff')],
+  kw: ['Kuwait', hStripes(['#007A3D', '#fff', '#CE1126']) + `<path d="M0 0L7.5 6.67V13.33L0 20Z" fill="#000"/>`],
+  ge: ['Georgia', `<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#FF0000"/><rect y="8" width="30" height="4" fill="#FF0000"/>` + [[6.5, 4], [23.5, 4], [6.5, 16], [23.5, 16]].map(([x, y]) => `<path d="M${x} ${y - 2}v4M${x - 2} ${y}h4" stroke="#FF0000" stroke-width="1.2"/>`).join('')],
+  kz: ['Kazakhstan', `<rect width="30" height="20" fill="#00AFCA"/><circle cx="15.5" cy="8.6" r="2.8" fill="#FEC50C"/>` + (() => { let s = ''; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; s += `M${r3(15.5 + 3.5 * Math.cos(a))} ${r3(8.6 + 3.5 * Math.sin(a))}L${r3(15.5 + 4.6 * Math.cos(a))} ${r3(8.6 + 4.6 * Math.sin(a))}`; } return `<path d="${s}" stroke="#FEC50C" stroke-width=".7"/>`; })() + `<path d="M11.4 13.8c2.7 1.5 5.5 1.5 8.2 0" fill="none" stroke="#FEC50C" stroke-width="1"/><path d="M2.3 1.5V18.5" stroke="#FEC50C" stroke-width="1.1" stroke-dasharray="1.3 .9"/>`],
+  'gb-sct': ['Scotland', `<rect width="30" height="20" fill="#005EB8"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="3.4"/>`],
+  'gb-wls': ['Wales', `<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#00B140"/><path d="M7.6 6.6L9.9 5.4L11.5 6.1L12.3 8L14 8.1L15 4.1L16.9 6L19.5 3.9L19.1 7.6L21 8.4L23.2 6.7L23.7 8.2L22.1 10.4L20.7 11.6L20.9 14.7L19.5 14.7L19.1 12.4L14.5 12.6L13.5 15L12 15L12.4 12.2L10.8 10.6L9.6 8.5L8.2 8.5Z" fill="#D30731"/>`],
 };
 function flag(code, w = 18) {
   const f = FLAGS[code]; if (!f) return '';
@@ -346,8 +493,11 @@ function flag(code, w = 18) {
    squad:  mv market value £m, mvDate, mvSrc, mvNote, paid = transfer fees paid for current players £m,
            wage = {v £m, season, src}
    spons:  shirt, val, note, sleeve, sleeveVal, kit, src[]
-   rev:    total £m (excludes player sales), md matchday, tv broadcast, com commercial, mdDerived, src[]
+   rev:    total £m (excludes player sales), md matchday, tv broadcast, com commercial, mdDerived, src[],
+           season and div when the accounts are not from 2024-25 or the club was in another division;
+           null when no accounts from 2023-24 or later are published
    div25:  division the club played in during 2024-25 (for the revenue note)
+   Clubs from outside England (lg 'ucl') carry owners only, plus placeNote where the stadium needs explaining.
 */
 const CLUBS = [
 /* ---------------- Premier League ---------------- */
@@ -689,7 +839,394 @@ const CLUBS = [
   ownSrc:['pneOwn','wikiOwn'],
   squad:{mv:47.1, mvDate:'Jun 2026', mvSrc:'tmCH2', mvNote:'Valued before the summer transfer window.', wage:{v:30.0, season:'2024-25', src:'esk'}},
   spons:{shirt:'SpudBros', sleeve:'CPC', kit:'Castore', src:['wikiCH']},
-  rev:{total:20.5, md:5.4, tv:11.8, src:['esk']} }
+  rev:{total:20.5, md:5.4, tv:11.8, src:['esk']} },
+
+/* ---------------- League One ---------------- */
+{ id:'stockport', lg:'l1', name:'Stockport County', short:'Stockport', col:['#0047AB','#FFFFFF'], stadium:'Edgeley Park', wiki:'Edgeley Park', place:'Stockport', cap:10852,
+  owners:[{n:'Mark Stott', c:['gb-eng'], st:'Owner', maj:true, d:'Local businessman who bought the club in 2020.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'VITA', kit:'Puma', src:['wikiL1']}, rev:null },
+
+{ id:'huddersfield', lg:'l1', name:'Huddersfield Town', short:'Huddersfield', col:['#0E63AD','#FFFFFF'], stadium:'Kirklees Stadium', wiki:'Kirklees Stadium', place:'Huddersfield', cap:24121,
+  owners:[{n:'Kevin M. Nagle', c:['us'], st:'Owner', maj:true, d:'American businessman, owner since 2023.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'HEYDUDE', kit:'Castore', src:['wikiL1']}, rev:null },
+
+{ id:'oxford', lg:'l1', name:'Oxford United', short:'Oxford Utd', col:['#FFE200','#002147'], stadium:'Kassam Stadium', wiki:'Kassam Stadium', place:'Oxford', cap:12500,
+  owners:[{n:'Erick Thohir', c:['id'], st:'Owner', maj:true, d:'Indonesian businessman and a former owner of Inter Milan.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'Baxi', kit:'Macron', src:['wikiL1']}, rev:null },
+
+{ id:'luton', lg:'l1', name:'Luton Town', short:'Luton', col:['#F78F1E','#002D62'], stadium:'Kenilworth Road', wiki:'Kenilworth Road', place:'Luton', cap:12056,
+  owners:[{n:'Luton Town Football Club 2020 Ltd', c:['gb-eng'], st:'Owner', maj:true, d:'A consortium of local business people and supporters.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:39.5, season:'2024-25', src:'ssL1'}}, spons:{shirt:'Capital Sky', kit:'Reflo', src:['wikiL1']},
+  rev:{total:132.3, season:'2024-25', div:'ch', src:['ssL1']} },
+
+{ id:'leicester', lg:'l1', name:'Leicester City', short:'Leicester', col:['#003090','#FDBE11'], stadium:'King Power Stadium', wiki:'King Power Stadium', place:'Leicester', cap:32259,
+  owners:[{n:'Srivaddhanaprabha family', c:['th'], st:'Owners', maj:true, d:'Through King Power, the Thai duty-free group. Owners since 2010.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:107.2, season:'2023-24', src:'ssL1'}}, spons:{shirt:'BC.GAME', kit:'Adidas', src:['wikiL1']},
+  rev:{total:105.3, season:'2023-24', div:'ch', src:['ssL1']} },
+
+{ id:'bradford', lg:'l1', name:'Bradford City', short:'Bradford', col:['#8B1538','#F9B000'], stadium:'Valley Parade', wiki:'Valley Parade', place:'Bradford', cap:24840,
+  owners:[{n:'Stefan Rupp', c:['de'], p:77.5, st:'77.5%', maj:true, d:'German businessman, who first invested in the club in 2016.'}],
+  ownSrc:['wikiOwn'], bar:true, squad:{}, spons:{shirt:'JCT600', kit:'Macron', src:['wikiL1']},
+  rev:{total:8.7, season:'2024-25', div:'l2', src:['ssL1']} },
+
+{ id:'sheffwed', lg:'l1', name:'Sheffield Wednesday', short:'Sheffield Wed', col:['#2852A2','#FFFFFF'], stadium:'Hillsborough Stadium', wiki:'Hillsborough Stadium', place:'Sheffield', cap:39732,
+  owners:[{n:'Arise Capital Partners', c:['us'], st:'Owner', maj:true, d:'US consortium led by David Storch, with Michael Storch and Tom Costin. Bought the club out of administration in May 2026, ending Dejphon Chansiri’s time as owner.'}],
+  ownSrc:['swdOwn','swdOwn2'], squad:{wage:{v:21.8, season:'2023-24', src:'ssL1'}}, spons:{shirt:'Fibrely', kit:'Umbro', src:['wikiL1']},
+  rev:{total:26.3, season:'2023-24', div:'ch', src:['ssL1']} },
+
+{ id:'cambridge', lg:'l1', name:'Cambridge United', short:'Cambridge', col:['#FBB800','#1A1A1A'], stadium:'Abbey Stadium', wiki:'Abbey Stadium', place:'Cambridge', cap:7937,
+  owners:[{n:'Paul Barry', c:['gb-eng'], p:75.01, st:'75.01%', maj:true},
+          {n:'Mark Green', c:['us'], p:24.99, st:'24.99%', maj:true}],
+  ownSrc:['wikiOwn'], bar:true, squad:{wage:{v:6.7, season:'2024-25', src:'ssL1'}}, spons:{shirt:'Brooks', kit:'Umbro', src:['wikiL1']},
+  rev:{total:9.2, season:'2024-25', div:'l1', src:['ssL1']} },
+
+{ id:'orient', lg:'l1', name:'Leyton Orient', short:'Leyton Orient', col:['#E2001A','#FFFFFF'], stadium:'Brisbane Road', wiki:'Brisbane Road', place:'Leyton, London', cap:9271,
+  owners:[{n:'GSG LOFC Limited', c:['us'], st:'Owner', maj:true}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'Eastdil Secured', kit:'Meyba', src:['wikiL1']},
+  rev:{total:9.4, season:'2024-25', div:'l1', src:['ssL1']} },
+
+{ id:'reading', lg:'l1', name:'Reading', short:'Reading', col:['#004494','#FFFFFF'], stadium:'Madejski Stadium', wiki:'Madejski Stadium', place:'Reading', cap:24161,
+  owners:[{n:'Rob Couhig', c:['us'], st:'Owner', maj:true, d:'American businessman who bought the club in 2025.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:12.4, season:'2024-25', src:'ssL1'}}, spons:{shirt:'Mr Vegas', kit:'Macron', src:['wikiL1']},
+  rev:{total:9.8, season:'2024-25', div:'l1', src:['ssL1']} },
+
+{ id:'plymouth', lg:'l1', name:'Plymouth Argyle', short:'Plymouth', col:['#00513F','#FFFFFF'], stadium:'Home Park', wiki:'Home Park', place:'Plymouth', cap:17900,
+  owners:[{n:'Simon Hallett', c:['gb-eng'], p:97, st:'97%', maj:true, d:'Chairman.'}],
+  ownSrc:['wikiOwn'], bar:true, squad:{wage:{v:21.2, season:'2024-25', src:'ssL1'}}, spons:{shirt:'Classic Builders', kit:'Puma', src:['wikiL1']},
+  rev:{total:28.8, season:'2024-25', div:'ch', src:['ssL1']} },
+
+{ id:'mkdons', lg:'l1', name:'MK Dons', short:'MK Dons', col:['#FFFFFF','#1A1A1A'], stadium:'Stadium MK', wiki:'Stadium MK', place:'Milton Keynes', cap:30500,
+  owners:[{n:'Fahad Al Ghanim', c:['kw'], st:'Owner', maj:true, d:'Kuwaiti businessman.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:7.5, season:'2024-25', src:'ssL1'}}, spons:{shirt:null, kit:'Reebok', src:['wikiL1']},
+  rev:{total:5.6, season:'2024-25', div:'l2', src:['ssL1']} },
+
+{ id:'stevenage', lg:'l1', name:'Stevenage', short:'Stevenage', col:['#E2001A','#FFFFFF'], stadium:'Broadhall Way', wiki:'Broadhall Way', place:'Stevenage', cap:7318,
+  owners:[{n:'Phil Wallace', c:['gb-eng'], p:91, st:'91%', maj:true, d:'Chairman.'}],
+  ownSrc:['wikiOwn'], bar:true, squad:{}, spons:{shirt:'Xsolla', kit:'Puma', src:['wikiL1']}, rev:null },
+
+{ id:'wycombe', lg:'l1', name:'Wycombe Wanderers', short:'Wycombe', col:['#7FB3E3','#0A2A5C'], stadium:'Adams Park', wiki:'Adams Park', place:'High Wycombe', cap:10446,
+  owners:[{n:'Mikhail Lomtadze', c:['ge','kz'], p:90, st:'90%', maj:true, d:'Co-founder of Kaspi.kz, the Kazakh banking and shopping app.'},
+          {n:'Wycombe Wanderers Supporters Trust', c:['gb-eng'], p:10, st:'10%', maj:true}],
+  ownSrc:['wikiOwn'], bar:true, squad:{}, spons:{shirt:'Origin Doors and Windows', kit:'Hummel', src:['wikiL1']}, rev:null },
+
+{ id:'burton', lg:'l1', name:'Burton Albion', short:'Burton', col:['#FFF200','#1A1A1A'], stadium:'Pirelli Stadium', wiki:'Pirelli Stadium', place:'Burton upon Trent', cap:6912,
+  owners:[{n:'Nordic Football Group', c:['se','no','is','dk','fi'], st:'Owner', maj:true, d:'An investment group with backers from Sweden, Norway, Iceland, Denmark and Finland.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:8.2, season:'2024-25', src:'ssL1'}}, spons:{shirt:'Burton Kia', kit:'Admiral', src:['wikiL1']},
+  rev:{total:6.4, season:'2024-25', div:'l1', src:['ssL1']} },
+
+{ id:'mansfield', lg:'l1', name:'Mansfield Town', short:'Mansfield', col:['#F4B900','#003A80'], stadium:'Field Mill', wiki:'Field Mill', place:'Mansfield', cap:10022,
+  owners:[{n:'John Radford', c:['gb-eng'], st:'Owner', maj:true, d:'Owner with his wife, Carolyn, since 2010.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'One Call Insurance', kit:'Erreà', src:['wikiL1']}, rev:null },
+
+{ id:'wimbledon', lg:'l1', name:'AFC Wimbledon', short:'AFC Wimbledon', col:['#0B2B6B','#F7D117'], stadium:'Plough Lane', wiki:'Plough Lane', place:'Wimbledon, London', cap:9215,
+  owners:[{n:'Wimbledon Football Club Supporters’ Society', c:['gb-eng'], st:'Fan-owned', maj:true, d:'Supporters founded the club in 2002 and still own it.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'Football Manager', kit:'Lotto', src:['wikiL1']},
+  rev:{total:9.8, season:'2024-25', div:'l2', src:['ssL1']} },
+
+{ id:'wigan', lg:'l1', name:'Wigan Athletic', short:'Wigan', col:['#1D59AF','#FFFFFF'], stadium:'Brick Community Stadium', wiki:'Brick Community Stadium', place:'Wigan', cap:25138,
+  owners:[{n:'Mike Danson', c:['gb-eng'], st:'Owner', maj:true, d:'Businessman who took control of the club in 2024.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:11.7, season:'2023-24', src:'ssL1'}}, spons:{shirt:'Smurfit Westrock', kit:'O’Neills', src:['wikiL1']},
+  rev:{total:9.2, season:'2023-24', div:'l1', src:['ssL1']} },
+
+{ id:'notts', lg:'l1', name:'Notts County', short:'Notts County', col:['#1A1A1A','#FFFFFF'], stadium:'Meadow Lane', wiki:'Meadow Lane', place:'Nottingham', cap:19841,
+  owners:[{n:'Alexander and Christoffer Reedtz', c:['dk'], st:'Owners', maj:true, d:'Danish brothers, owners since 2019.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'John Pye Auctions', kit:'Puma', src:['wikiL1']}, rev:null },
+
+{ id:'doncaster', lg:'l1', name:'Doncaster Rovers', short:'Doncaster', col:['#E2001A','#FFFFFF'], stadium:'Eco-Power Stadium', wiki:'Eco-Power Stadium', place:'Doncaster', cap:15231,
+  owners:[{n:'Terry Bramall', c:['gb-eng'], st:'Shareholder', maj:true, d:'Construction businessman and long-time backer of the club.'},
+          {n:'Dick Watson', c:['gb-sct'], p:26, st:'26%', maj:true},
+          {n:'John Ryan', c:['gb-eng'], st:'Shareholder', maj:true, d:'Former chairman.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'Eco-Power Group', kit:'Oxen', src:['wikiL1']}, rev:null },
+
+{ id:'blackpool', lg:'l1', name:'Blackpool', short:'Blackpool', col:['#F68712','#FFFFFF'], stadium:'Bloomfield Road', wiki:'Bloomfield Road', place:'Blackpool', cap:16500,
+  owners:[{n:'Simon Sadler', c:['gb-eng'], p:96.2, st:'96.2%', maj:true, d:'Blackpool-born fund manager, owner since 2019.'}],
+  ownSrc:['wikiOwn'], bar:true, squad:{wage:{v:11.0, season:'2024-25', src:'ssL1'}}, spons:{shirt:'TreadTracker.com', kit:'Puma', src:['wikiL1']},
+  rev:{total:10.9, season:'2024-25', div:'l1', src:['ssL1']} },
+
+{ id:'peterborough', lg:'l1', name:'Peterborough United', short:'Peterborough', col:['#0060A9','#FFFFFF'], stadium:'London Road Stadium', wiki:'London Road Stadium', place:'Peterborough', cap:13512,
+  owners:[{n:'Darragh MacAnthony', c:['ie'], p:50, st:'50%', maj:true, d:'Chairman.'},
+          {n:'Kelgary Sports and Entertainment', c:['ca'], p:50, st:'50%', maj:true}],
+  ownSrc:['wikiOwn'], bar:true, squad:{wage:{v:8.5, season:'2024-25', src:'ssL1'}}, spons:{shirt:'Mick George', kit:'Puma', src:['wikiL1']},
+  rev:{total:15.9, season:'2024-25', div:'l1', src:['ssL1']} },
+
+{ id:'bromley', lg:'l1', name:'Bromley', short:'Bromley', col:['#FFFFFF','#1A1A1A'], stadium:'Hayes Lane', wiki:'Hayes Lane', place:'Bromley, London', cap:6100,
+  owners:[{n:'Robin Stanton-Gleaves', c:['gb-eng'], st:'Owner', maj:true, d:'Chairman.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'LSP Renewables', kit:'Macron', src:['wikiL1']},
+  rev:{total:5.3, season:'2024-25', div:'l2', src:['ssL1']} },
+
+{ id:'barnsley', lg:'l1', name:'Barnsley', short:'Barnsley', col:['#D71920','#FFFFFF'], stadium:'Oakwell', wiki:'Oakwell', place:'Barnsley', cap:23287,
+  owners:[{n:'Neerav Parekh', c:['in'], st:'Shareholder', maj:true},
+          {n:'Cryne family', c:['gb'], st:'Shareholder', maj:true},
+          {n:'Julie-Anne Quay', c:['au'], st:'Shareholder', maj:true},
+          {n:'Chien Lee', c:['us'], st:'Shareholder', maj:true}],
+  ownSrc:['wikiOwn'], ownNote:'The size of each holding isn’t published.',
+  squad:{wage:{v:11.5, season:'2024-25', src:'ssL1'}}, spons:{shirt:'TheInvestmentRoom', kit:'Oxen', src:['wikiL1']},
+  rev:{total:10.3, season:'2024-25', div:'l1', src:['ssL1']} },
+
+/* ---------------- League Two ---------------- */
+{ id:'barnet', lg:'l2', name:'Barnet', short:'Barnet', col:['#F6A01A','#1A1A1A'], stadium:'The Hive Stadium', wiki:'The Hive Stadium', place:'Edgware, London', cap:6500,
+  owners:[{n:'Anthony Kleanthous', c:['gb-eng'], st:'Owner', maj:true, d:'Chairman.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'TIC Health', kit:'Capelli', src:['wikiL2']}, rev:null },
+
+{ id:'salford', lg:'l2', name:'Salford City', short:'Salford', col:['#E2001A','#FFFFFF'], stadium:'Moor Lane', wiki:'Peninsula Stadium', place:'Salford', cap:5108,
+  owners:[{n:'Gary Neville', c:['gb-eng'], st:'Shareholder', maj:true},
+          {n:'David Beckham', c:['gb-eng'], st:'Shareholder', maj:true},
+          {n:'Declan Kelly', c:['us'], st:'Shareholder', maj:true},
+          {n:'Lord Mervyn Davies', c:['gb-eng'], st:'Shareholder', maj:true}],
+  ownSrc:['wikiOwn'], ownNote:'The size of each holding isn’t published.',
+  squad:{}, spons:{shirt:'AIG', kit:'Adidas', src:['wikiL2']}, rev:null },
+
+{ id:'chesterfield', lg:'l2', name:'Chesterfield', short:'Chesterfield', col:['#0047AB','#FFFFFF'], stadium:'SMH Group Stadium', wiki:'SMH Group Stadium', place:'Chesterfield', cap:10292,
+  owners:[{n:'Chesterfield FC Community Trust', c:['gb-eng'], st:'Owner', maj:true, d:'The club is owned by its community trust.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:6.0, season:'2024-25', src:'ssL2'}}, spons:{shirt:'Leengate Valves', kit:'Puma', src:['wikiL2']},
+  rev:{total:7.8, season:'2024-25', div:'l2', src:['ssL2']} },
+
+{ id:'grimsby', lg:'l2', name:'Grimsby Town', short:'Grimsby', col:['#1A1A1A','#FFFFFF'], stadium:'Blundell Park', wiki:'Blundell Park', place:'Cleethorpes', cap:9546,
+  owners:[{n:'1878 Partners', c:['gb-eng'], p:63, st:'63%', maj:true, d:'Jason Stockwood and Andrew Pettit’s company.'},
+          {n:'The Mariners Trust', c:['gb-eng'], p:14, st:'14%', maj:true, d:'Supporters’ trust.'},
+          {n:'Mike Parker', c:['gb-eng'], p:11, st:'11%', maj:true}],
+  ownSrc:['wikiOwn'], bar:true, squad:{}, spons:{shirt:'Blackrow Group', kit:'Lotto', src:['wikiL2']}, rev:null },
+
+{ id:'tranmere', lg:'l2', name:'Tranmere Rovers', short:'Tranmere', col:['#FFFFFF','#0047AB'], stadium:'Prenton Park', wiki:'Prenton Park', place:'Birkenhead', cap:16587,
+  owners:[{n:'Mark Palios', c:['gb-eng'], st:'Owner', maj:true, d:'Former FA chief executive, owner with his wife, Nicola, since 2014.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:4.9, season:'2024-25', src:'ssL2'}}, spons:{shirt:'SURE Solutions', kit:'Mills', src:['wikiL2']},
+  rev:{total:5.8, season:'2024-25', div:'l2', src:['ssL2']} },
+
+{ id:'york', lg:'l2', name:'York City', short:'York', col:['#E2001A','#0A2A5C'], stadium:'York Community Stadium', wiki:'York Community Stadium', place:'York', cap:8500,
+  owners:[{n:'394 Sports Ltd', c:['ca'], p:51, st:'51%', maj:true, d:'Company of Matt Uggla and his mother, Julie-Anne. The London-based family has Canadian roots.'},
+          {n:'FB Sports', c:['us'], p:24, st:'24%', maj:true, d:'Family office of Bill Ford, chief executive of US investment firm General Atlantic.'},
+          {n:'York City Supporters’ Society', c:['gb-eng'], p:25, st:'25%', maj:true}],
+  ownSrc:['yrkOwn','yrkOwn2'], bar:true, squad:{}, spons:{shirt:'Titan Wealth', kit:'Hummel', src:['wikiL2']}, rev:null },
+
+{ id:'walsall', lg:'l2', name:'Walsall', short:'Walsall', col:['#E2001A','#FFFFFF'], stadium:'Bescot Stadium', wiki:'Bescot Stadium', place:'Walsall', cap:11300,
+  owners:[{n:'Benjamin Boycott', c:['ca','us'], st:'Owner', maj:true, d:'Owns the club through Trivela Group.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:5.9, season:'2024-25', src:'ssL2'}}, spons:{shirt:'NoFo Brew Co', kit:'Macron', src:['wikiL2']},
+  rev:{total:8.2, season:'2024-25', div:'l2', src:['ssL2']} },
+
+{ id:'gillingham', lg:'l2', name:'Gillingham', short:'Gillingham', col:['#0047AB','#FFFFFF'], stadium:'Priestfield Stadium', wiki:'Priestfield Stadium', place:'Gillingham', cap:11582,
+  owners:[{n:'Brad and Shannon Galinson', c:['us'], st:'Owners', maj:true, d:'American couple who completed their takeover in December 2022.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:6.8, season:'2024-25', src:'ssL2'}}, spons:{shirt:'MEMS Power Generation', kit:'Macron', src:['wikiL2']},
+  rev:{total:7.5, season:'2024-25', div:'l2', src:['ssL2']} },
+
+{ id:'crewe', lg:'l2', name:'Crewe Alexandra', short:'Crewe', col:['#E2001A','#FFFFFF'], stadium:'Gresty Road', wiki:'Gresty Road', place:'Crewe', cap:10153,
+  owners:[{n:'Norman Hassall', c:['gb-eng'], st:'Shareholder', maj:true},
+          {n:'Daniel Potts', c:['gb-eng'], st:'Shareholder', maj:true}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:4.3, season:'2024-25', src:'ssL2'}}, spons:{shirt:'Whitby Morrison', kit:'Puma', src:['wikiL2']},
+  rev:{total:5.3, season:'2024-25', div:'l2', src:['ssL2']} },
+
+{ id:'portvale', lg:'l2', name:'Port Vale', short:'Port Vale', col:['#FFFFFF','#1A1A1A'], stadium:'Vale Park', wiki:'Vale Park', place:'Burslem, Stoke-on-Trent', cap:16800,
+  owners:[{n:'Carol and Kevin Shanahan', c:['gb-eng'], st:'Owners', maj:true, d:'Local business owners, in charge since 2019.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'Robbie Williams', note:'The singer is a lifelong Vale fan.', kit:'Puma', src:['wikiL2']}, rev:null },
+
+{ id:'exeter', lg:'l2', name:'Exeter City', short:'Exeter', col:['#E2001A','#FFFFFF'], stadium:'St James Park', wiki:'St James Park (Exeter)', place:'Exeter', cap:8219,
+  owners:[{n:'Exeter City Supporters’ Trust', c:['gb-eng'], st:'Fan-owned', maj:true, d:'The supporters’ trust has owned the club since 2003.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:5.1, season:'2023-24', src:'ssL2'}}, spons:{shirt:'Nevada Construction', kit:'Adidas', src:['wikiL2']},
+  rev:{total:6.6, season:'2023-24', div:'l1', src:['ssL2']} },
+
+{ id:'fleetwood', lg:'l2', name:'Fleetwood Town', short:'Fleetwood', col:['#E2001A','#FFFFFF'], stadium:'Highbury Stadium', wiki:'Highbury Stadium', place:'Fleetwood', cap:5327,
+  owners:[{n:'Andy Pilley', c:['gb-eng'], p:98, st:'98%', maj:true}],
+  ownSrc:['wikiOwn'], bar:true, squad:{}, spons:{shirt:'Ruby Energy', kit:'Puma', src:['wikiL2']}, rev:null },
+
+{ id:'cheltenham', lg:'l2', name:'Cheltenham Town', short:'Cheltenham', col:['#E2001A','#FFFFFF'], stadium:'Whaddon Road', wiki:'Whaddon Road', place:'Cheltenham', cap:7066,
+  owners:[{n:'Mike Garlick', c:['gb-eng'], st:'Controlling interest', maj:true, d:'Former Burnley chairman, who took control in August 2025.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'Mira Showers', kit:'Adidas', src:['wikiL2']}, rev:null },
+
+{ id:'newport', lg:'l2', name:'Newport County', short:'Newport', col:['#F6A01A','#1A1A1A'], stadium:'Rodney Parade', wiki:'Rodney Parade', place:'Newport, Wales', cap:7850,
+  owners:[{n:'Newport County AFC Supporters Trust', c:['gb-wls'], st:'Fan-owned', maj:true, d:'The club is owned by its supporters’ trust.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'Pure Vans', kit:'VX3', src:['wikiL2']}, rev:null },
+
+{ id:'accrington', lg:'l2', name:'Accrington Stanley', short:'Accrington', col:['#E2001A','#FFFFFF'], stadium:'Crown Ground', wiki:'Crown Ground', place:'Accrington', cap:5450,
+  owners:[{n:'Andy Holt', c:['gb-eng'], st:'Owner', maj:true, d:'Businessman and chairman.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'Wham', kit:'Macron', src:['wikiL2']}, rev:null },
+
+{ id:'rochdale', lg:'l2', name:'Rochdale', short:'Rochdale', col:['#0047AB','#1A1A1A'], stadium:'Spotland Stadium', wiki:'Spotland Stadium', place:'Rochdale', cap:10249,
+  owners:[{n:'Ogden family', c:['gb-eng'], p:69, st:'69%', maj:true, d:'Sir Peter Ogden’s children Cameron Ogden, Edward Ogden and Tiffany Chawner hold 23% each. Any money made from the shares goes to the Rochdale AFC Community Trust.'},
+          {n:'Simon Gauge', c:['gb-eng'], p:21, st:'21%', maj:true, d:'Co-chairman.'}],
+  ownSrc:['rocOwn','rocOwn2'], bar:true, restLabel:'Other shareholders, including the Dale Supporters Trust',
+  ownNote:'Holdings as announced when the Ogden family bought in, in May 2024.',
+  squad:{}, spons:{shirt:'Crown Oil', kit:'O’Neills', src:['wikiL2']}, rev:null },
+
+{ id:'shrewsbury', lg:'l2', name:'Shrewsbury Town', short:'Shrewsbury', col:['#0047AB','#F6A01A'], stadium:'New Meadow', wiki:'New Meadow', place:'Shrewsbury', cap:9875,
+  owners:[{n:'Biscayne ST LLC', c:['us'], p:87.4, st:'87.4%', maj:true, d:'Controlled by US investor Scott Davidson, who also owns Scottish club Spartans. Bought the stake from Roland Wycherley, owner for 30 years, in November 2026.'},
+          {n:'Atlantic Football Ventures', c:['us'], st:'Shareholder', maj:true}],
+  ownSrc:['shrOwn','shrOwn2','wikiOwn'], bar:true, restLabel:'Atlantic Football Ventures and other shareholders',
+  squad:{wage:{v:5.4, season:'2024-25', src:'ssL2'}}, spons:{shirt:'Shropshire Homes', kit:'Oxen', src:['wikiL2']},
+  rev:{total:7.2, season:'2024-25', div:'l1', src:['ssL2']} },
+
+{ id:'bristolr', lg:'l2', name:'Bristol Rovers', short:'Bristol Rovers', col:['#1D59AF','#FFFFFF'], stadium:'Memorial Stadium', wiki:'Memorial Stadium, Bristol', place:'Bristol', cap:12500,
+  owners:[{n:'Wael al-Qadi', c:['jo'], st:'Owner', maj:true, d:'Jordanian businessman who took full control in 2020.'}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:8.9, season:'2024-25', src:'ssL2'}}, spons:{shirt:'Hotchkins Group', kit:'Puma', src:['wikiL2']},
+  rev:{total:8.1, season:'2024-25', div:'l1', src:['ssL2']} },
+
+{ id:'northampton', lg:'l2', name:'Northampton Town', short:'Northampton', col:['#7B1E3C','#FFFFFF'], stadium:'Sixfields Stadium', wiki:'Sixfields Stadium', place:'Northampton', cap:8203,
+  owners:[{n:'Kelvin Thomas', c:['gb-eng'], st:'Shareholder', maj:true, d:'Chairman.'},
+          {n:'David Bower', c:['gb-eng'], st:'Shareholder', maj:true}],
+  ownSrc:['wikiOwn'], squad:{wage:{v:5.9, season:'2024-25', src:'ssL2'}}, spons:{shirt:'University of Northampton', kit:'Puma', src:['wikiL2']},
+  rev:{total:6.8, season:'2024-25', div:'l1', src:['ssL2']} },
+
+{ id:'swindon', lg:'l2', name:'Swindon Town', short:'Swindon', col:['#E2001A','#FFFFFF'], stadium:'County Ground', wiki:'County Ground, Swindon', place:'Swindon', cap:14753,
+  owners:[{n:'Clem Morfuni', c:['au'], st:'Owner', maj:true, d:'Australian businessman, owner since 2021.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'Pro:Direct Sport', kit:'Adidas', src:['wikiL2']}, rev:null },
+
+{ id:'colchester', lg:'l2', name:'Colchester United', short:'Colchester', col:['#0047AB','#FFFFFF'], stadium:'Colchester Community Stadium', wiki:'Colchester Community Stadium', place:'Colchester', cap:10105,
+  owners:[{n:'Robbie Cowling', c:['gb-eng'], st:'Owner', maj:true, d:'Chairman and owner since 2006.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'The MEL Group', kit:'Macron', src:['wikiL2']}, rev:null },
+
+{ id:'crawley', lg:'l2', name:'Crawley Town', short:'Crawley', col:['#E2001A','#FFFFFF'], stadium:'Broadfield Stadium', wiki:'Broadfield Stadium', place:'Crawley', cap:6134,
+  owners:[{n:'KB Sports and Leisure', c:['gb'], st:'Majority', maj:true, d:'Raphael Khalili’s company, which took control in the summer of 2025 by buying the American group WAGMI United.'}],
+  ownSrc:['crwOwn'], squad:{}, spons:{shirt:'Uptime', kit:'Erreà', src:['wikiL2']}, rev:null },
+
+{ id:'oldham', lg:'l2', name:'Oldham Athletic', short:'Oldham', col:['#0047AB','#FFFFFF'], stadium:'Boundary Park', wiki:'Boundary Park', place:'Oldham', cap:13186,
+  owners:[{n:'Frank Rothwell', c:['gb-eng'], st:'Owner', maj:true, d:'Local businessman who bought the club in 2022.'}],
+  ownSrc:['wikiOwn'], squad:{}, spons:{shirt:'Bunkabin', kit:'Puma', src:['wikiL2']}, rev:null },
+
+{ id:'rotherham', lg:'l2', name:'Rotherham United', short:'Rotherham', col:['#E2001A','#FFFFFF'], stadium:'New York Stadium', wiki:'New York Stadium', place:'Rotherham', cap:12021,
+  owners:[{n:'Tony Stewart', c:['gb-eng'], p:49, st:'49%', maj:true, d:'Chairman.'},
+          {n:'Joan Stewart', c:['gb-eng'], p:46, st:'46%', maj:true}],
+  ownSrc:['wikiOwn'], bar:true, squad:{}, spons:{shirt:'Rotherham Hospice', kit:'Hummel', src:['wikiL2']},
+  rev:{total:10.5, season:'2024-25', div:'l1', src:['ssL2']} },
+
+/* ---------------- Champions League clubs from outside England (ownership only) ---------------- */
+{ id:'realmadrid', lg:'ucl', name:'Real Madrid', short:'Real Madrid', col:['#FFFFFF','#00529F'], stadium:'Santiago Bernabéu', wiki:'Santiago Bernabéu Stadium', place:'Madrid, Spain',
+  owners:[{n:'Club members (socios)', c:['es'], st:'Member-owned', maj:true, d:'Nearly 100,000 members own the club and elect its president. Florentino Pérez, re-elected in June 2026, plans to sell about 5% to an outside investor, which needs a members’ vote.'}],
+  ownSrc:['rmaOwn','rmaOwn2'] },
+
+{ id:'barcelona', lg:'ucl', name:'Barcelona', short:'Barcelona', col:['#A50044','#004D98'], stadium:'Spotify Camp Nou', wiki:'Camp Nou', place:'Barcelona, Spain',
+  owners:[{n:'Club members (socis)', c:['es'], st:'Member-owned', maj:true, d:'The club is owned by its members, who elect the president.'}],
+  ownSrc:['wBAR'] },
+
+{ id:'psg', lg:'ucl', name:'Paris Saint-Germain', short:'Paris SG', col:['#004170','#DA291C'], stadium:'Parc des Princes', wiki:'Parc des Princes', place:'Paris, France',
+  owners:[{n:'Qatar Sports Investments', c:['qa'], p:87.5, st:'87.5%', maj:true, d:'Qatar’s state-backed sports investor, owner since 2011. Its chairman, Nasser Al-Khelaifi, is club president.'},
+          {n:'Arctos Partners', c:['us'], p:12.5, st:'12.5%', maj:true, d:'US investment firm that bought in in 2023.'}],
+  ownSrc:['wPSG'], bar:true },
+
+{ id:'como', lg:'ucl', name:'Como', short:'Como', col:['#1C3F94','#FFFFFF'], stadium:'Stadio Giuseppe Sinigaglia', wiki:'Stadio Giuseppe Sinigaglia', place:'Como, Italy',
+  owners:[{n:'Hartono family', c:['id'], st:'Owners', maj:true, d:'Indonesian brothers Robert Budi and Michael Bambang Hartono, of the Djarum group, owners since 2019.'}],
+  ownSrc:['wCOM'] },
+
+{ id:'betis', lg:'ucl', name:'Real Betis', short:'Real Betis', col:['#00954C','#FFFFFF'], stadium:'Estadio de La Cartuja', wiki:'Estadio de La Cartuja', place:'Seville, Spain', placeNote:'while the Benito Villamarín is rebuilt',
+  owners:[{n:'Ángel Haro and José Miguel López Catalán', c:['es'], p:39, st:'About 39%', maj:true, d:'President and vice-president, who hold about 39% between them.'}],
+  ownSrc:['betOwn'], bar:true, restLabel:'Other shareholders' },
+
+{ id:'dortmund', lg:'ucl', name:'Borussia Dortmund', short:'Dortmund', col:['#FDE100','#1A1A1A'], stadium:'Signal Iduna Park', wiki:'Westfalenstadion', place:'Dortmund, Germany',
+  owners:[{n:'Ballspielverein Borussia 09 e.V. Dortmund', c:['de'], st:'Controls the club', maj:true, d:'The members’ club owns the company that runs the listed football club, so it keeps control with 5.45% of the shares.'},
+          {n:'Bernd Geske', c:['de'], st:'8.30%', maj:false},
+          {n:'Evonik Industries', c:['de'], st:'8.20%', maj:false, d:'Chemicals group.'},
+          {n:'Signal Iduna', c:['de'], st:'5.98%', maj:false, d:'Insurer whose name is on the stadium.'},
+          {n:'Puma', c:['de'], st:'5.32%', maj:false, d:'Kit maker.'},
+          {n:'Ralph Dommermuth', c:['de'], st:'5.03%', maj:false, d:'Founder of United Internet, through his investment company.'}],
+  ownSrc:['bvbOwn','bvbOwn2'], ownNote:'The other 61.72% of shares trade on the stock exchange. Figures as at 30 June 2025.' },
+
+{ id:'sporting', lg:'ucl', name:'Sporting CP', short:'Sporting CP', col:['#008057','#FFFFFF'], stadium:'Estádio José Alvalade', wiki:'Estádio José Alvalade', place:'Lisbon, Portugal',
+  owners:[{n:'Sporting Clube de Portugal (members)', c:['pt'], st:'Majority', maj:true, d:'The members’ club holds most of the shares in Sporting SAD, the company that runs the team.'}],
+  ownSrc:['wSCP'] },
+
+{ id:'galatasaray', lg:'ucl', name:'Galatasaray', short:'Galatasaray', col:['#A90432','#FDB912'], stadium:'Rams Park', wiki:'Rams Park', place:'Istanbul, Turkey',
+  owners:[{n:'Galatasaray Sports Club (members)', c:['tr'], st:'Majority', maj:true, d:'The members’ club controls Galatasaray Sportif, which is listed on the Istanbul stock exchange.'}],
+  ownSrc:['wGAL'] },
+
+{ id:'inter', lg:'ucl', name:'Inter Milan', short:'Inter', col:['#0068A8','#1A1A1A'], stadium:'San Siro', wiki:'San Siro', place:'Milan, Italy',
+  owners:[{n:'Oaktree Capital Management', c:['us'], st:'Owner', maj:true, d:'US investment firm that took over in May 2024 when the previous owner, Suning, failed to repay a €395m loan.'}],
+  ownSrc:['intOwn','intOwn2'] },
+
+{ id:'porto', lg:'ucl', name:'Porto', short:'Porto', col:['#003893','#FFFFFF'], stadium:'Estádio do Dragão', wiki:'Estádio do Dragão', place:'Porto, Portugal',
+  owners:[{n:'FC Porto (members)', c:['pt'], st:'Majority', maj:true, d:'The members’ club holds most of the shares in FC Porto SAD, the company that runs the team. André Villas-Boas has been president since 2024.'}],
+  ownSrc:['wPOR'] },
+
+{ id:'brugge', lg:'ucl', name:'Club Brugge', short:'Club Brugge', col:['#0D4E9F','#1A1A1A'], stadium:'Jan Breydel Stadium', wiki:'Jan Breydel Stadium', place:'Bruges, Belgium',
+  owners:[{n:'Bart Verhaeghe', c:['be'], st:'Majority', maj:true, d:'Belgian property developer, chairman and main shareholder since 2011.'}],
+  ownSrc:['wBRU'] },
+
+{ id:'villarreal', lg:'ucl', name:'Villarreal', short:'Villarreal', col:['#FFE667','#005187'], stadium:'Estadio de la Cerámica', wiki:'Estadio de la Cerámica', place:'Vila-real, Spain',
+  owners:[{n:'Fernando Roig', c:['es'], st:'Majority', maj:true, d:'Businessman behind the tile maker Pamesa, chairman and main shareholder since 1997.'}],
+  ownSrc:['wVIL'] },
+
+{ id:'fenerbahce', lg:'ucl', name:'Fenerbahçe', short:'Fenerbahçe', col:['#163962','#FFED00'], stadium:'Şükrü Saracoğlu Stadium', wiki:'Şükrü Saracoğlu Stadium', place:'Istanbul, Turkey',
+  owners:[{n:'Fenerbahçe Sports Club (members)', c:['tr'], st:'Majority', maj:true, d:'The members’ club controls Fenerbahçe Futbol, which is listed on the Istanbul stock exchange.'}],
+  ownSrc:['wFEN'] },
+
+{ id:'bayern', lg:'ucl', name:'Bayern Munich', short:'Bayern', col:['#DC052D','#FFFFFF'], stadium:'Allianz Arena', wiki:'Allianz Arena', place:'Munich, Germany',
+  owners:[{n:'FC Bayern München e.V.', c:['de'], p:75.01, st:'75.01%', maj:true, d:'The members’ club.'},
+          {n:'Adidas', c:['de'], p:8.33, st:'8.33%', maj:false},
+          {n:'Allianz', c:['de'], p:8.33, st:'8.33%', maj:false},
+          {n:'Audi', c:['de'], p:8.33, st:'8.33%', maj:false}],
+  ownSrc:['wFCB'], bar:true, barLabel:'Shares in FC Bayern München AG' },
+
+{ id:'atletico', lg:'ucl', name:'Atlético Madrid', short:'Atlético', col:['#CB3524','#272E61'], stadium:'Riyadh Air Metropolitano', wiki:'Metropolitano Stadium', place:'Madrid, Spain',
+  owners:[{n:'Apollo Sports Capital', c:['us'], p:55, st:'About 55%', maj:true, d:'Part of US investment firm Apollo. Completed its purchase in March 2026.'},
+          {n:'Quantum Pacific Group', c:['il'], p:25, st:'About 25%', maj:true, d:'Idan Ofer’s investment group, the second-largest shareholder.'},
+          {n:'Miguel Ángel Gil and Enrique Cerezo', c:['es'], st:'Minority', maj:false, d:'Chief executive and chairman, who kept shares, as did funds run by Ares.'}],
+  ownSrc:['atmOwn','atmOwn2','atmOwn3'], bar:true, restLabel:'Gil, Cerezo, Ares funds and other shareholders' },
+
+{ id:'shakhtar', lg:'ucl', name:'Shakhtar Donetsk', short:'Shakhtar', col:['#F37021','#1A1A1A'], stadium:'Donbas Arena', wiki:'Donbas Arena', place:'Donetsk, Ukraine', placeNote:'unused since 2014 because of the war, so home games are played abroad',
+  owners:[{n:'Rinat Akhmetov', c:['ua'], st:'Owner', maj:true, d:'Ukrainian businessman, club president since 1996.'}],
+  ownSrc:['wSHA'] },
+
+{ id:'lask', lg:'ucl', name:'LASK', short:'LASK', col:['#1A1A1A','#FFFFFF'], stadium:'Raiffeisen Arena', wiki:'Raiffeisen Arena (Linz)', place:'Linz, Austria',
+  owners:[{n:'LASK (members’ club)', c:['at'], st:'100%', maj:true, d:'The club owns LASK GmbH, which runs the professional team. Siegmund Gruber, now chief executive, and a group of local business people took charge in December 2013.'}],
+  ownSrc:['laskOwn','laskOwn2'] },
+
+{ id:'stuttgart', lg:'ucl', name:'VfB Stuttgart', short:'Stuttgart', col:['#E32219','#FFFFFF'], stadium:'MHPArena', wiki:'MHPArena', place:'Stuttgart, Germany',
+  owners:[{n:'VfB Stuttgart 1893 e.V.', c:['de'], p:78.2, st:'78.2%', maj:true, d:'The members’ club.'},
+          {n:'Mercedes-Benz', c:['de'], p:10.4, st:'10.4%', maj:true},
+          {n:'Porsche', c:['de'], p:10.4, st:'10.4%', maj:true},
+          {n:'Jako', c:['de'], p:1, st:'1%', maj:false}],
+  ownSrc:['vfbOwn'], bar:true, barLabel:'Shares in VfB Stuttgart 1893 AG' },
+
+{ id:'viking', lg:'ucl', name:'Viking', short:'Viking', col:['#1D3A8A','#FFFFFF'], stadium:'Viking Stadion', wiki:'Viking Stadion', place:'Stavanger, Norway',
+  owners:[{n:'Viking FK (members’ club)', c:['no'], st:'Club-run', maj:true, d:'Owned by its members, like most Norwegian clubs.'}],
+  ownSrc:['wVIK'] },
+
+{ id:'napoli', lg:'ucl', name:'Napoli', short:'Napoli', col:['#12A0D7','#003C82'], stadium:'Stadio Diego Armando Maradona', wiki:'Stadio Diego Armando Maradona', place:'Naples, Italy',
+  owners:[{n:'Aurelio De Laurentiis', c:['it'], st:'Owner', maj:true, d:'Film producer who bought the club in 2004 through his company Filmauro.'}],
+  ownSrc:['wNAP'] },
+
+{ id:'leipzig', lg:'ucl', name:'RB Leipzig', short:'RB Leipzig', col:['#DD0741','#FFFFFF'], stadium:'Red Bull Arena', wiki:'Red Bull Arena (Leipzig)', place:'Leipzig, Germany',
+  owners:[{n:'Red Bull GmbH', c:['at'], st:'99%', maj:true, d:'The Austrian drinks company holds 99% of the club’s company. The club’s association keeps the rest and the voting control that German rules require.'}],
+  ownSrc:['wRBL'] },
+
+{ id:'lille', lg:'ucl', name:'Lille', short:'Lille', col:['#E01E13','#24216A'], stadium:'Decathlon Arena', wiki:'Stade Pierre-Mauroy', place:'Villeneuve-d’Ascq, France',
+  owners:[{n:'Merlyn Partners', c:['lu'], st:'Owner', maj:true, d:'Luxembourg-based investment fund, owner since December 2020 through its subsidiary Callisto Sporting. Olivier Létang runs the club as president.'}],
+  ownSrc:['lilOwn','lilOwn2'] },
+
+{ id:'bodo', lg:'ucl', name:'Bodø/Glimt', short:'Bodø/Glimt', col:['#FFD700','#1A1A1A'], stadium:'Aspmyra Stadion', wiki:'Aspmyra Stadion', place:'Bodø, Norway',
+  owners:[{n:'FK Bodø/Glimt (members’ club)', c:['no'], st:'Club-run', maj:true, d:'Owned by its members, like most Norwegian clubs.'}],
+  ownSrc:['wBOD'] },
+
+{ id:'roma', lg:'ucl', name:'Roma', short:'Roma', col:['#8E1F2F','#F0BC42'], stadium:'Stadio Olimpico', wiki:'Stadio Olimpico', place:'Rome, Italy',
+  owners:[{n:'The Friedkin Group', c:['us'], st:'Owner', maj:true, d:'Dan Friedkin’s company, owner since 2020. It also owns Everton.'}],
+  ownSrc:['wROM'] },
+
+{ id:'lens', lg:'ucl', name:'Lens', short:'Lens', col:['#EC1C24','#FFE500'], stadium:'Stade Bollaert-Delelis', wiki:'Stade Bollaert-Delelis', place:'Lens, France',
+  owners:[{n:'Joseph Oughourlian', c:['fr'], p:69.1, st:'69.1%', maj:true, d:'Club president.'},
+          {n:'Entrepreneur Equity Partners', c:['us'], p:13.93, st:'13.93%', maj:true, d:'Tim Leiweke’s US investment fund, which bought in at the end of August 2026.'},
+          {n:'Side Invest', c:[], p:13.56, st:'13.56%', maj:true},
+          {n:'Jean-Paul Lempereur', c:['fr'], p:2.79, st:'2.79%', maj:false, d:'Founder of Groupe Lempereur and a board member since 2025.'}],
+  ownSrc:['lensOwn','lensOwn2'], bar:true, restLabel:'Seko Fofana, former Lens captain' },
+
+{ id:'psv', lg:'ucl', name:'PSV Eindhoven', short:'PSV', col:['#ED1C24','#FFFFFF'], stadium:'Philips Stadion', wiki:'Philips Stadion', place:'Eindhoven, Netherlands',
+  owners:[{n:'PSV association and foundation', c:['nl'], st:'Club-owned', maj:true, d:'The members’ club and its foundation set up PSV N.V. in 1999 and hold its shares. PSV began in 1913 as the works team of Philips.'}],
+  ownSrc:['wPSV'] },
+
+{ id:'slavia', lg:'ucl', name:'Slavia Prague', short:'Slavia', col:['#E30613','#FFFFFF'], stadium:'Fortuna Arena', wiki:'Fortuna Arena', place:'Prague, Czech Republic',
+  owners:[{n:'Pavel Tykač', c:['cz'], st:'Majority', maj:true, d:'Czech energy businessman.'}],
+  ownSrc:['wSLA'] },
+
+{ id:'aek', lg:'ucl', name:'AEK Athens', short:'AEK', col:['#F9D71C','#1A1A1A'], stadium:'OPAP Arena', wiki:'Agia Sophia Stadium', place:'Athens, Greece',
+  owners:[{n:'Marios Iliopoulos', c:['gr'], st:'Majority', maj:true, d:'Greek shipping businessman and main shareholder.'}],
+  ownSrc:['wAEK'] },
+
+{ id:'feyenoord', lg:'ucl', name:'Feyenoord', short:'Feyenoord', col:['#E3001B','#FFFFFF'], stadium:'De Kuip', wiki:'De Kuip', place:'Rotterdam, Netherlands',
+  owners:[{n:'Feyenoord Rotterdam N.V.', c:['nl'], st:'Club company', maj:true, d:'Runs the team. Vrienden van Feyenoord, a group of wealthy supporters, has backed it since the club’s money troubles of 2009-10. In June 2026 the club took more than 95% of the company that owns De Kuip.'}],
+  ownSrc:['wFEY','feyOwn'] },
+
+{ id:'sabah', lg:'ucl', name:'Sabah', short:'Sabah', col:['#1A1A1A','#E6007E'], stadium:'Bank Respublika Arena', wiki:'Bank Respublika Arena', place:'Masazır, Azerbaijan',
+  owners:[{n:'Yagub Huseynov', c:['az'], st:'Founder', maj:true, d:'Founded the club in 2017. No owner or parent company is published; Magsud Adigozalov is president.'}],
+  ownSrc:['wSAB'] },
+
+{ id:'slovan', lg:'ucl', name:'Slovan Bratislava', short:'Slovan', col:['#6CACE4','#0B2A5B'], stadium:'Tehelné pole', wiki:'Tehelné pole', place:'Bratislava, Slovakia',
+  owners:[{n:'Ivan Kmotrík', c:['sk'], st:'Owner', maj:true, d:'Slovak businessman, who is also club president. His son, Ivan Kmotrík Jr, is general director.'}],
+  ownSrc:['sloOwn','sloOwn2'] }
 ];
 
 /* ======================= League tables =======================
@@ -709,24 +1246,62 @@ const TABLES = {
     ['westham',20,7,7,6,40,28,28],['norwich',20,8,4,8,39,30,28],['bolton',20,8,3,9,31,37,27],['charlton',20,6,5,9,20,29,23],
     ['millwall',20,6,4,10,28,34,22],['cardiff',20,5,7,8,32,39,22],['lincoln',20,5,4,11,19,34,19],['bristol',20,5,4,11,19,35,19],
     ['watford',20,4,5,11,17,33,17],['burnley',20,2,10,8,27,37,16],['derby',20,3,6,11,18,36,15],['preston',20,3,5,12,20,34,14]
+  ],
+  l1: [
+    ['stockport',18,11,2,5,35,17,35],['huddersfield',17,10,5,2,32,15,35],['oxford',17,9,7,1,31,18,34],['luton',17,9,4,4,33,24,31],
+    ['leicester',18,8,5,5,27,23,29],['bradford',17,7,7,3,18,13,28],['sheffwed',19,7,6,6,29,23,27],['cambridge',17,7,6,4,26,25,27],
+    ['orient',16,8,2,6,27,17,26],['reading',18,7,4,7,31,22,25],['plymouth',18,7,4,7,24,27,25],['mkdons',17,5,9,3,30,24,24],
+    ['stevenage',16,5,6,5,18,14,21],['wycombe',17,4,9,4,29,32,21],['burton',18,5,6,7,25,30,21],['mansfield',16,5,5,6,21,22,20],
+    ['wimbledon',17,5,5,7,14,26,20],['wigan',18,5,4,9,17,26,19],['notts',15,3,7,5,14,16,16],['doncaster',16,4,4,8,20,28,16],
+    ['blackpool',17,3,5,9,19,27,14],['peterborough',17,3,5,9,16,28,14],['bromley',17,3,5,9,17,39,14],['barnsley',17,2,4,11,16,33,10]
+  ],
+  l2: [
+    ['barnet',17,9,6,2,34,21,33],['salford',18,10,3,5,29,21,33],['chesterfield',19,9,5,5,33,22,32],['grimsby',19,8,7,4,33,22,31],
+    ['tranmere',19,7,8,4,26,21,29],['york',19,7,7,5,30,24,28],['walsall',17,6,9,2,26,16,27],['gillingham',18,7,6,5,26,25,27],
+    ['crewe',18,6,9,3,26,25,27],['portvale',17,7,4,6,22,21,25],['exeter',18,6,6,6,13,11,24],['fleetwood',18,6,6,6,22,21,24],
+    ['cheltenham',18,7,3,8,27,32,24],['newport',18,5,8,5,28,24,23],['accrington',18,4,9,5,27,25,21],['rochdale',18,6,3,9,23,32,21],
+    ['shrewsbury',18,6,3,9,22,34,21],['bristolr',18,6,2,10,21,28,20],['northampton',18,4,7,7,14,18,19],['swindon',18,5,4,9,16,26,19],
+    ['colchester',17,4,6,7,18,24,18],['crawley',17,4,5,8,17,25,17],['oldham',18,4,5,9,17,27,17],['rotherham',17,3,7,7,23,28,16]
+  ],
+  ucl: [
+    ['realmadrid',6,6,0,0,22,10,18],['barcelona',6,5,0,1,20,8,15],['psg',6,4,2,0,23,8,14],['como',6,4,1,1,20,6,13],
+    ['betis',6,4,1,1,10,6,13],['dortmund',6,4,1,1,10,7,13],['liverpool',6,4,0,2,18,12,12],['sporting',6,3,2,1,10,6,11],
+    ['arsenal',6,3,2,1,11,8,11],['villa',6,3,1,2,13,8,10],['mancity',6,3,1,2,15,11,10],['galatasaray',6,3,1,2,12,12,10],
+    ['inter',6,3,0,3,11,8,9],['porto',6,3,0,3,9,8,9],['brugge',6,3,0,3,12,12,9],['villarreal',6,3,0,3,13,16,9],
+    ['fenerbahce',6,2,3,1,9,13,9],['bayern',6,2,2,2,16,12,8],['atletico',6,2,2,2,7,6,8],['manutd',6,2,2,2,11,11,8],
+    ['shakhtar',6,2,1,3,7,5,7],['lask',6,2,1,3,12,12,7],['stuttgart',6,2,1,3,7,7,7],['viking',6,2,1,3,12,14,7],
+    ['napoli',6,2,1,3,10,14,7],['leipzig',6,2,1,3,9,13,7],['lille',6,2,1,3,7,11,7],['bodo',6,2,1,3,5,13,7],
+    ['roma',6,1,3,2,12,10,6],['lens',6,2,0,4,9,19,6],['psv',6,1,2,3,5,10,5],['slavia',6,1,1,4,10,13,4],
+    ['aek',6,1,1,4,8,15,4],['feyenoord',6,1,0,5,6,15,3],['sabah',6,1,0,5,7,18,3],['slovan',6,0,0,6,1,22,0]
   ]
 };
 const DEDUCTIONS = { southampton: 4 };
 const LEAGUES = {
-  pl: { name:'Premier League', asOf:AS_OF.pl, src:'tblPL', cuts:[4,17], key:'Lines mark the top four, who qualify for the Champions League, and the bottom three, who go down.' },
-  ch: { name:'Championship', asOf:AS_OF.ch, src:'tblCH', cuts:[2,8,21], key:'The top two go up, third to eighth go into the play-offs and the bottom three go down.' }
+  pl:  { name:'Premier League', the:'the Premier League', inName:'the Premier League', asOf:AS_OF.pl, src:'tblPL', cuts:[4,17],
+         key:'Lines mark the top four, who qualify for the Champions League, and the bottom three, who go down.' },
+  ch:  { name:'Championship', the:'the Championship', inName:'the Championship', asOf:AS_OF.ch, src:'tblCH', cuts:[2,8,21],
+         key:'The top two go up, third to eighth go into the play-offs and the bottom three go down.' },
+  l1:  { name:'League One', the:'League One', inName:'League One', asOf:AS_OF.l1, src:'tblL1', cuts:[2,6,20],
+         key:'The top two go up, third to sixth go into the play-offs and the bottom four go down.' },
+  l2:  { name:'League Two', the:'League Two', inName:'League Two', asOf:AS_OF.l2, src:'tblL2', cuts:[3,7,22],
+         key:'The top three go up, fourth to seventh go into the play-offs and the bottom two go down to the National League.' },
+  ucl: { name:'Champions League', the:'the Champions League', inName:'the Champions League league phase', asOf:AS_OF.ucl, src:'tblUCL', cuts:[8,24],
+         key:'The top eight go straight into the last 16, ninth to 24th go into a knockout play-off round and the bottom 12 go out.' }
 };
-const DIV = { pl:'Premier League', ch:'Championship', l1:'League One' };
 
 /* ======================= Ownership changes in 2026 ======================= */
 const CHANGES = [
   { d:'7 Dec 2026', id:'liverpool', t:'1892 Holdings, led by Amit Bhatia and backed by the Mittal family trusts, Jeff Bezos’s K5 Sports and Eduardo Saverin’s EE Capital, is cleared to buy 38%.' },
+  { d:'Nov 2026', id:'shrewsbury', t:'Biscayne ST, the US group of investor Scott Davidson, buys 87.4% from Roland Wycherley, ending his 30 years as owner.' },
   { d:'16 Sep 2026', id:'chelsea', t:'Clearlake Capital takes full control by buying out Todd Boehly and Mark Walter.' },
   { d:'Sep 2026', id:'westham', t:'Daniel Křetínský becomes the largest shareholder, with about 46%.' },
+  { d:'31 Aug 2026', id:'lens', t:'Tim Leiweke’s Entrepreneur Equity Partners and local businessman Jean-Paul Lempereur buy 16.72% between them.' },
   { d:'19 Aug 2026', id:'sheffutd', t:'The company the owners used to buy the club is wound up by the High Court over money owed to the previous owner.' },
   { d:'12 Aug 2026', id:'bolton', t:'Entrepreneur Equity Partners takes a 16.67% stake.' },
   { d:'10 Aug 2026', id:'derby', t:'Turki Alalshikh’s Lion Sport pulls out of a takeover. Talks reopened in December.' },
   { d:'21 Jul 2026', id:'qpr', t:'Amit Bhatia hands his stake to majority owner Ruben Gnanalingam.' },
+  { d:'2 May 2026', id:'sheffwed', t:'Arise Capital Partners, a US consortium led by David Storch, buys the club out of administration.' },
+  { d:'12 Mar 2026', id:'atletico', t:'Apollo Sports Capital completes its purchase of a majority stake, reported as about 55%.' },
   { d:'4 Feb 2026', id:'lincoln', t:'Ron Fowler’s Liquid Investments takes control and Fowler becomes chairman.' }
 ];
 
@@ -751,13 +1326,13 @@ const crest = c => `<svg class="crest" viewBox="0 0 20 24" aria-hidden="true">`
   + `<path d="M1.5 1.5H18.5V10.5C18.5 16.6 14.9 20.6 10 22.6C5.1 20.6 1.5 16.6 1.5 10.5Z" fill="none" stroke="#102a1f" stroke-opacity=".45" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
 const srcLink = k => SRC[k] ? `<a href="${esc(SRC[k][1])}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>` : '';
 const srcList = ks => [...new Set(ks)].map(srcLink).filter(Boolean).join(', ');
-function standing(id) {
-  for (const lg of ['pl', 'ch']) {
-    const i = TABLES[lg].findIndex(r => r[0] === id);
-    if (i > -1) { const r = TABLES[lg][i]; return { lg, pos: i + 1, p: r[1], w: r[2], d: r[3], l: r[4], gf: r[5], ga: r[6], pts: r[7] }; }
-  }
-  return null;
+function standing(id, lg) {
+  const t = TABLES[lg], i = t ? t.findIndex(r => r[0] === id) : -1;
+  if (i < 0) return null;
+  const r = t[i]; return { lg, pos: i + 1, p: r[1], w: r[2], d: r[3], l: r[4], gf: r[5], ga: r[6], pts: r[7] };
 }
+const compClubs = lg => TABLES[lg].map(r => BY_ID[r[0]]);
+const inComp = (id, lg) => TABLES[lg].some(r => r[0] === id);
 const SLOTS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
 const LIST = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' });
 const gdText = gd => gd > 0 ? '+' + gd : gd < 0 ? '\u2212' + Math.abs(gd) : '0';
@@ -767,49 +1342,61 @@ function tableFlags(c) {
   const seen = []; for (const o of c.owners) { if (!o.maj) continue; const f = o.c[0]; if (f && !seen.includes(f)) seen.push(f); if (seen.length === 2) break; }
   return seen.map(f => flag(f, 18)).join('');
 }
-function renderTables() {
-  const out = [];
-  for (const lg of ['pl', 'ch']) {
-    const L = LEAGUES[lg];
-    let rows = `<div class="trow head" aria-hidden="true"><span class="pos"></span><span></span><span>Club</span><span>Owners</span><span class="num">P</span><span class="num">GD</span><span class="num">Pts</span></div>`;
-    TABLES[lg].forEach((r, i) => {
-      const c = BY_ID[r[0]], gd = r[5] - r[6], pos = i + 1;
-      const ded = DEDUCTIONS[c.id] ? `<span class="ded" title="${DEDUCTIONS[c.id]} points deducted"> −${DEDUCTIONS[c.id]}</span>` : '';
-      const label = `${ordinal(pos)}, ${c.name}, ${r[7]} points from ${r[1]} games, goal difference ${gd > 0 ? '+' + gd : gd}`;
-      rows += `<a class="trow${L.cuts.includes(pos) ? ' cut' : ''}" href="#/club/${c.id}" data-id="${c.id}" style="${kitStyle(c)}" aria-label="${esc(label)}">
-        <span class="pos">${pos}</span>${crest(c)}<span class="nm">${esc(c.short)}</span><span class="fl">${tableFlags(c)}</span>
-        <span class="num">${r[1]}</span><span class="num">${gdText(gd)}</span><span class="num pts">${r[7]}${ded}</span></a>`;
-    });
-    out.push(`<section class="league" aria-labelledby="h-${lg}">
-      <div class="league-head"><h2 id="h-${lg}">${L.name}</h2><span>${esc(L.asOf)}</span></div>
-      <div>${rows}</div>
-      <p class="league-key">${L.key}</p>
-    </section>`);
-  }
-  $('#tables').innerHTML = out.join('');
+function tableHTML(lg) {
+  const L = LEAGUES[lg];
+  let rows = `<div class="trow head" aria-hidden="true"><span class="pos"></span><span></span><span>Club</span><span>Owners</span><span class="num">P</span><span class="num">GD</span><span class="num">Pts</span></div>`;
+  TABLES[lg].forEach((r, i) => {
+    const c = BY_ID[r[0]], gd = r[5] - r[6], pos = i + 1;
+    const ded = DEDUCTIONS[c.id] && lg === c.lg ? `<span class="ded" title="${DEDUCTIONS[c.id]} points deducted"> −${DEDUCTIONS[c.id]}</span>` : '';
+    const label = `${ordinal(pos)}, ${c.name}, ${r[7]} points from ${r[1]} games, goal difference ${gd > 0 ? '+' + gd : gd}`;
+    rows += `<a class="trow${L.cuts.includes(pos) ? ' cut' : ''}" href="#/club/${c.id}" data-id="${c.id}" style="${kitStyle(c)}" aria-label="${esc(label)}">
+      <span class="pos">${pos}</span>${crest(c)}<span class="nm">${esc(c.short)}</span><span class="fl">${tableFlags(c)}</span>
+      <span class="num">${r[1]}</span><span class="num">${gdText(gd)}</span><span class="num pts">${r[7]}${ded}</span></a>`;
+  });
+  return `<section class="league" aria-labelledby="h-${lg}">
+    <div class="league-head"><h2 id="h-${lg}">${L.name}</h2><span>${esc(L.asOf)}</span></div>
+    <div>${rows}</div>
+    <p class="league-key">${L.key}</p>
+  </section>`;
+}
+const PICK = {
+  dom: 'a club to see who owns it, what the squad is worth, its shirt deal and the money it makes.',
+  ucl: 'a club to see who owns it. Clubs from England also show their squad, shirt deal and money.'
+};
+let sideComp = null;
+function renderSide(lg) {
+  const L = LEAGUES[lg];
+  $('#comp-title').textContent = `Who owns ${L.the}?`;
+  $('#dek').textContent = 'Pick ' + (lg === 'ucl' ? PICK.ucl : PICK.dom);
+  $('#tables').innerHTML = tableHTML(lg);
+  $('#side').setAttribute('aria-label', `${L.name} table`);
+  $('#side').scrollTop = 0;
+  sideComp = lg;
 }
 function markCurrent(id) {
   document.querySelectorAll('a.trow').forEach(a => { if (a.dataset.id === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 
 /* ======================= Home ======================= */
-const GROUP = { 'gb-eng': 'gb' };
-function countryCounts() {
+const GROUP = { 'gb-eng': 'gb', 'gb-sct': 'gb', 'gb-wls': 'gb' };
+const THE = new Set(['us', 'gb', 'ae', 'nl', 'cz']);
+function countryCounts(clubs) {
   const m = new Map();
-  CLUBS.forEach(c => {
+  clubs.forEach(c => {
     const set = new Set();
     c.owners.forEach(o => { if (o.maj) (o.count || o.c).forEach(cc => set.add(GROUP[cc] || cc)); });
     set.forEach(cc => { if (!m.has(cc)) m.set(cc, []); m.get(cc).push(c); });
   });
-  return [...m.entries()].map(([cc, clubs]) => ({ cc, clubs }))
+  return [...m.entries()].map(([cc, list]) => ({ cc, clubs: list }))
     .sort((a, b) => b.clubs.length - a.clubs.length || FLAGS[a.cc][0].localeCompare(FLAGS[b.cc][0]));
 }
-function renderHome() {
-  const counts = countryCounts();
-  const us = counts.find(x => x.cc === 'us'), uk = counts.find(x => x.cc === 'gb');
-  const usPL = us ? us.clubs.filter(c => c.lg === 'pl').length : 0;
-  const max = counts[0].clubs.length;
-  const rows = counts.map((x, i) => {
+function renderHome(lg) {
+  const L = LEAGUES[lg], clubs = compClubs(lg), counts = countryCounts(clubs);
+  const from = x => `owners from ${THE.has(x.cc) ? 'the ' : ''}${FLAGS[x.cc][0]}`;
+  const [a, b] = counts;
+  const lede = a ? `Owners from ${THE.has(a.cc) ? 'the ' : ''}${FLAGS[a.cc][0]} hold a stake in ${a.clubs.length} of the ${clubs.length} ${L.name} clubs${b ? `, and ${from(b)} in ${b.clubs.length}` : ''}.` : '';
+  const max = a ? a.clubs.length : 1;
+  const rows = counts.map(x => {
     const n = x.clubs.length, name = FLAGS[x.cc][0];
     const chips = x.clubs.map(c => `<a class="chip" href="#/club/${c.id}">${crest(c)}${esc(c.short)}</a>`).join('');
     return `<li><button class="nat-btn" type="button" aria-expanded="false" aria-controls="nat-${x.cc}">
@@ -818,34 +1405,34 @@ function renderHome() {
         <span class="nat-n">${n}<span class="vh"> ${n === 1 ? 'club' : 'clubs'}</span></span></button>
       <div class="nat-clubs" id="nat-${x.cc}" hidden>${chips}</div></li>`;
   }).join('');
-  const changes = CHANGES.map(ch => { const c = BY_ID[ch.id]; return `<li><time>${esc(ch.d)}</time><a href="#/club/${c.id}">${esc(c.name)}</a><p>${esc(ch.t)}</p></li>`; }).join('');
+  const changes = CHANGES.filter(ch => inComp(ch.id, lg)).map(ch => { const c = BY_ID[ch.id]; return `<li><time>${esc(ch.d)}</time><a href="#/club/${c.id}">${esc(c.name)}</a><p>${esc(ch.t)}</p></li>`; }).join('');
   $('#main').innerHTML = `<section class="home" aria-labelledby="home-title">
-    <h1 class="home-title display" id="home-title">Who owns football?</h1>
-    <p class="lede">Americans hold a stake in ${us ? us.clubs.length : 0} of the ${CLUBS.length} clubs in the Premier League and Championship, including ${usPL} of the 20 in the top flight. British owners have ${uk ? uk.clubs.length : 0}.</p>
+    <h1 class="home-title display" id="home-title">Who owns ${L.the}?</h1>
+    <p class="lede">${esc(lede)}</p>
     <div class="card">
     <h2>Where the owners come from</h2>
     <p class="note">Clubs with an owner from each country holding control or at least 10%. A club with owners from two countries counts for both. Tap a country to see its clubs.</p>
     <ul class="nat">${rows}</ul>
     </div>
-    <div class="card">
+    ${changes ? `<div class="card">
     <h2>Changed hands in 2026</h2>
     <ol class="changes">${changes}</ol>
-    </div>
-    <p class="pick">Choose a club from the tables to see who owns it, what the squad is worth, its shirt deal and the money it makes.</p>
+    </div>` : ''}
+    <p class="pick">Choose ${lg === 'ucl' ? PICK.ucl : PICK.dom}</p>
     ${footer()}
   </section>`;
-  $('#main').querySelectorAll('.nat-btn').forEach(b => b.addEventListener('click', () => {
-    const open = b.getAttribute('aria-expanded') === 'true';
-    b.setAttribute('aria-expanded', String(!open));
-    document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+  $('#main').querySelectorAll('.nat-btn').forEach(btn => btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
   }));
 }
 
 /* ======================= Footer ======================= */
 function footer(lead = '') {
   return `<footer class="foot">${lead}
-    <p>Tables from Football Web Pages: the Premier League ${esc(AS_OF.pl)}, the Championship ${esc(AS_OF.ch)}. Owners from club statements and news reports, checked on ${esc(AS_OF.owners)}; stakes are approximate and shown where they have been reported.</p>
-    <p>Squad values are Transfermarkt estimates. Shirt sponsors come from Wikipedia’s season pages, and most deal values are press reports that clubs have not confirmed. Revenue is from each club’s latest filed accounts and leaves out player sales. Stadium photos load from Wikipedia and Wikimedia Commons.</p>
+    <p>Tables from Football Web Pages, and from ESPN for the Champions League; each table shows when it was last updated. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)}. Stakes are approximate and shown where they have been reported. For clubs outside England the site covers ownership only.</p>
+    <p>Squad values are Transfermarkt estimates. Shirt sponsors come from Wikipedia’s season pages; most deal values are press reports that clubs have not confirmed. Revenue and wage bills come from each club’s latest filed accounts and leave out player sales. Stadium photos load from Wikipedia and Wikimedia Commons.</p>
     <canvas class="credit" data-left="${esc(CREDIT)}" data-right="v${APP_VERSION}" role="img" aria-label="${esc(CREDIT)}, version ${APP_VERSION}"></canvas>
   </footer>`;
 }
@@ -861,6 +1448,8 @@ function segBar(parts, label) {
 /* ======================= Stadium art (fallback, drawn in club colours) ======================= */
 const lumOf = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(u => u <= .03928 ? u / 12.92 : Math.pow((u + .055) / 1.055, 2.4));
   return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+// A white first colour (Real Madrid, Tranmere, Port Vale) would vanish on the white card, so the drawing uses the second one
+const paintOf = c => lumOf(c.col[0]) > .9 ? c.col[1] : c.col[0];
 
 /* Floodlight pylon: a tapered lattice tower carrying a bank of 4 × 3 lamps, angled towards the pitch.
    x, base y and top y are in drawing units; s scales the tower's width and the lamp bank (near pylons draw larger). */
@@ -892,9 +1481,9 @@ function floodlight(x, yb, yt, s, tilt, ink, gid) {
 }
 
 function stadiumArt(c) {
-  const a = c.col[0], cx = 400, cy = 214, RX = 320, RY = 128;
-  // Thin steelwork needs a darker ink than a pale kit colour (Watford yellow, City sky blue)
-  const ink = lumOf(a) > .35 ? c.col[1] : a, gid = 'glow-' + c.id;
+  const a = paintOf(c), cx = 400, cy = 214, RX = 320, RY = 128;
+  // Thin steelwork needs a dark ink: the club colour if it is dark, else a dark second colour, else a neutral green-black
+  const ink = lumOf(a) <= .35 ? a : lumOf(c.col[1]) < .25 ? c.col[1] : '#30443b', gid = 'glow-' + c.id;
   const ell = (rx, ry, y, extra) => `<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" ${extra}/>`;
   let stairs = '';
   for (let k = 0; k < 360; k += 10) {
@@ -979,12 +1568,12 @@ function ownersBox(c) {
     return `<li class="${o.maj ? '' : 'minor'}">
       <span class="ofl">${o.c.map(cc => flag(cc, o.maj ? 30 : 24)).join('')}</span>
       <span class="onm">${sw}${esc(o.n)}</span><span class="ost">${esc(o.st)}</span>
-      ${countries ? `<span class="ocountry">${esc(countries)}</span>` : ''}
+      <span class="ocountry">${esc(countries || 'Country not published')}</span>
       ${o.d ? `<span class="odetail">${esc(o.d)}</span>` : ''}</li>`;
   }).join('');
   const rest = c.bar && numbered.length && (100 - numbered.reduce((a, o) => a + o.p, 0) > .5)
     ? `<p class="note"><span class="sw" style="background:var(--rest)" aria-hidden="true"></span>${esc(c.restLabel || 'Other shareholders')}</p>` : '';
-  return `<section class="box owners" aria-labelledby="b-own">${engrave(c.col[0])}
+  return `<section class="box owners" aria-labelledby="b-own">${engrave(paintOf(c))}
     <h2 id="b-own">Owners</h2>${bar}<ul class="olist">${items}</ul>${rest}
     ${c.ownNote ? `<p class="note">${esc(c.ownNote)}</p>` : ''}</section>`;
 }
@@ -1006,25 +1595,33 @@ function squadBox(c) {
     if (s.wage) kv.push(`<dt>Wage bill</dt><dd>${money(s.wage.v)}<small>a year, ${esc(s.wage.season)} accounts</small></dd>`);
     if (kv.length) body += `<dl class="kv">${kv.join('')}</dl>`;
   } else if (s.wage) {
-    body += `<p class="fig">${money(s.wage.v)}<small> a year</small></p><p class="figsub">Wage bill from the ${esc(s.wage.season)} accounts, the yearly cost of the players and staff.</p>
+    const wdiv = s.wage.div || (c.rev && c.rev.div && c.rev.season === s.wage.season ? c.rev.div : null);
+    const divNote = wdiv && wdiv !== c.lg ? ` That season the club was in ${LEAGUES[wdiv].the}.` : '';
+    body += `<p class="fig">${money(s.wage.v)}<small> a year</small></p><p class="figsub">Wage bill from the ${esc(s.wage.season)} accounts, the yearly cost of the players and staff.${divNote}</p>
       <p class="note">This squad’s current Transfermarkt value isn’t in our sources yet.</p>`;
+  } else {
+    body += `<p class="fig none">No figures yet</p><p class="figsub">Our sources have no squad value or wage bill for this club.</p>`;
   }
   return `<section class="box squad" aria-labelledby="b-squad"><h2 id="b-squad">Cost of the squad</h2>${body}</section>`;
 }
 
 function sponsorBox(c) {
   const s = c.spons;
-  const val = s.val ? `<p class="sponsor-val">${esc(s.val[0].toUpperCase() + s.val.slice(1))}</p>` : `<p class="sponsor-val">Value not disclosed</p>`;
+  const name = s.shirt ? `<p class="sponsor-name">${esc(s.shirt)}</p>` : `<p class="sponsor-name none">No shirt sponsor</p>`;
+  const val = !s.shirt ? '' : s.val ? `<p class="sponsor-val">${esc(s.val[0].toUpperCase() + s.val.slice(1))}</p>` : `<p class="sponsor-val">Value not disclosed</p>`;
   const kv = [];
   if (s.sleeve) kv.push(`<dt>Sleeve</dt><dd>${esc(s.sleeve)}${s.sleeveVal ? `<small>${esc(s.sleeveVal)}</small>` : ''}</dd>`);
   if (s.kit) kv.push(`<dt>Kit maker</dt><dd>${esc(s.kit)}</dd>`);
   return `<section class="box sponsor" aria-labelledby="b-spons"><h2 id="b-spons">Shirt sponsor</h2>
-    <p class="sponsor-name">${esc(s.shirt)}</p>${val}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
+    ${name}${val}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     <dl class="kv" style="margin-top:12px">${kv.join('')}</dl></section>`;
 }
 
 function moneyBox(c) {
-  const r = c.rev, t = r.total;
+  const r = c.rev;
+  if (!r) return `<section class="box money empty" aria-labelledby="b-money"><h2 id="b-money">Ticket sales and other income</h2>
+    <p class="fig none">No figures yet</p><p class="figsub">Our sources have no accounts for this club from 2023-24 or later.</p></section>`;
+  const t = r.total;
   const parts = [];
   if (r.md != null) parts.push({ key:'md', name: r.mdLabel || 'Matchday and tickets', v: r.md, color:'var(--s1)', derived: r.mdDerived });
   if (r.tv != null) parts.push({ key:'tv', name:'TV and broadcasting', v: r.tv, color:'var(--s2)' });
@@ -1040,9 +1637,10 @@ function moneyBox(c) {
   } else {
     split = `<p class="note">Our sources give the total only, not how much came from tickets, TV and sponsors.</p>`;
   }
-  const divNote = c.div25 !== c.lg ? ` That season the club was in ${DIV[c.div25] === 'League One' ? 'League One' : 'the ' + DIV[c.div25]}.` : '';
+  const season = r.season || '2024-25', div = r.div || c.div25;
+  const divNote = div && div !== c.lg ? ` That season the club was in ${LEAGUES[div].the}.` : '';
   return `<section class="box money" aria-labelledby="b-money"><h2 id="b-money">Ticket sales and other income</h2>
-    <p class="fig">${money(t, 1)}</p><p class="figsub">Total revenue in 2024-25, not counting player sales.${divNote}</p>${split}</section>`;
+    <p class="fig">${money(t, 1)}</p><p class="figsub">Total revenue in ${esc(season)}, not counting player sales.${divNote}</p>${split}</section>`;
 }
 
 let currentClub = null;
@@ -1050,29 +1648,38 @@ function renderClub(id) {
   const c = BY_ID[id];
   if (!c) { location.hash = '#/'; return; }
   currentClub = id;
-  const st = standing(id), L = LEAGUES[st.lg];
-  const ded = DEDUCTIONS[id] ? ` (${DEDUCTIONS[id]} points deducted)` : '';
+  const english = c.lg !== 'ucl';
+  const homeSt = standing(id, c.lg), uclSt = english ? standing(id, 'ucl') : null;
+  const stLine = (st, lg) => {
+    const ded = DEDUCTIONS[id] && lg === c.lg ? ` (${DEDUCTIONS[id]} points deducted)` : '';
+    return `<strong>${ordinal(st.pos)} in ${LEAGUES[lg].inName}</strong>, ${st.pts} points from ${st.p} games${ded}.`;
+  };
+  const where = `${esc(c.stadium)}, ${esc(c.place)}${c.cap ? `, holds ${c.cap.toLocaleString('en-GB')}` : ''}${c.placeNote ? `, ${esc(c.placeNote)}` : ''}.`;
+  const meta = [homeSt ? stLine(homeSt, c.lg) : '', uclSt ? stLine(uclSt, 'ucl') : '', where].filter(Boolean).join(' ');
+  const squadSrc = english && c.squad ? [c.squad.mv != null ? (c.squad.mvSrc || 'tmPL') : null, c.squad.wage ? c.squad.wage.src : null].filter(Boolean) : [];
+  const tableSrc = [c.lg].concat(uclSt ? ['ucl'] : []).map(lg => LEAGUES[lg].src);
   const sources = [
     `Owners: ${srcList(c.ownSrc)}`,
-    `squad: ${srcList([c.squad.mv != null ? (c.squad.mvSrc || 'tmPL') : null, c.squad.wage ? c.squad.wage.src : null].filter(Boolean))}`,
-    `sponsors: ${srcList(c.spons.src)}`,
-    `revenue: ${srcList(c.rev.src)}`,
-    `table: ${srcLink(L.src)}`
-  ].join('; ');
+    squadSrc.length ? `squad: ${srcList(squadSrc)}` : '',
+    english && c.spons ? `sponsors: ${srcList(c.spons.src)}` : '',
+    english && c.rev ? `revenue: ${srcList(c.rev.src)}` : '',
+    `${tableSrc.length > 1 ? 'tables' : 'table'}: ${srcList(tableSrc)}`
+  ].filter(Boolean).join('; ');
+  const boxes = english ? ownersBox(c) + squadBox(c) + sponsorBox(c) + moneyBox(c) : ownersBox(c);
   $('#main').innerHTML = `<article class="club" style="${kitStyle(c)}" aria-labelledby="club-name">
     <canvas class="credit-top" data-center="${esc(CREDIT)}" aria-hidden="true"></canvas>
-    <a class="back" href="#/">Tables</a>
+    <a class="back" href="#/league/${comp}">${esc(LEAGUES[comp].name)}</a>
     <header class="club-head">
       <h1 class="club-name display" id="club-name">${esc(c.name)}</h1>
       <div class="kitbar" aria-hidden="true"><i></i><i></i></div>
-      <p class="club-meta"><strong>${ordinal(st.pos)} in the ${L.name}</strong>, ${st.pts} points from ${st.p} games${ded}. ${esc(c.stadium)}, ${esc(c.place)}, holds ${c.cap.toLocaleString('en-GB')}.</p>
+      <p class="club-meta">${meta}</p>
     </header>
     <figure class="stadium" id="stadium" style="margin-bottom:0">
       <div class="art"></div>
       <img alt="" decoding="async" referrerpolicy="no-referrer">
       <figcaption id="photo-credit" hidden></figcaption>
     </figure>
-    <div class="boxes">${ownersBox(c)}${squadBox(c)}${sponsorBox(c)}${moneyBox(c)}</div>
+    <div class="boxes${english ? '' : ' solo'}">${boxes}</div>
     ${footer(`<p class="sources">Sources. ${sources}.</p>`)}
   </article>`;
   showStadium(c);
@@ -1080,8 +1687,8 @@ function renderClub(id) {
 
 /* ======================= Stadium photos from Wikipedia ======================= */
 // Wikimedia only serves thumbnails at its standard widths (…960, 1280, 1920…) and turns other sizes away, so ask for 1280.
-// The cache key moved to v2 so a browser holding the old 1600px links fetches fresh ones.
-const STADIA_KEY = 'wof-stadia-v2';
+// The cache key moved to v3 with the extra leagues, so a browser holding the shorter v2 list fetches the full one.
+const STADIA_KEY = 'wof-stadia-v3';
 let stadiaPromise = null;
 function loadStadia() {
   if (stadiaPromise) return stadiaPromise;
@@ -1091,18 +1698,32 @@ function loadStadia() {
       if (raw) { const o = JSON.parse(raw); if (o && o.v && Date.now() - o.t < 14 * 864e5) return o.v; }
     } catch (e) { /* storage unavailable */ }
     try {
-      const qs = new URLSearchParams({ action:'query', format:'json', formatversion:'2', origin:'*', redirects:'1',
-        prop:'pageimages', piprop:'thumbnail|name', pithumbsize:'1280', pilimit:'50', titles: CLUBS.map(c => c.wiki).join('|') });
+      // The API takes at most 50 titles a request, so ask in batches
+      const titles = [...new Set(CLUBS.map(c => c.wiki))], batches = [];
+      for (let i = 0; i < titles.length; i += 50) batches.push(titles.slice(i, i + 50));
       const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 9000);
-      const res = await fetch('https://en.wikipedia.org/w/api.php?' + qs, { signal: ctl.signal });
+      const got = await Promise.allSettled(batches.map(async list => {
+        const qs = new URLSearchParams({ action:'query', format:'json', formatversion:'2', origin:'*', redirects:'1',
+          prop:'pageimages', piprop:'thumbnail|name', pithumbsize:'1280', pilimit:'50', titles: list.join('|') });
+        const res = await fetch('https://en.wikipedia.org/w/api.php?' + qs, { signal: ctl.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return (await res.json()).query || {};
+      }));
       clearTimeout(timer);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const q = (await res.json()).query || {};
-      const resolve = t => { (q.normalized || []).forEach(n => { if (n.from === t) t = n.to; }); (q.redirects || []).forEach(r => { if (r.from === t) t = r.to; }); return t; };
-      const pages = {}; (q.pages || []).forEach(p => { pages[p.title] = p; });
+      const moved = new Map(), pages = {};
+      let ok = 0;
+      got.forEach(g => {
+        if (g.status !== 'fulfilled') return;
+        ok++;
+        (g.value.normalized || []).forEach(n => moved.set(n.from, n.to));
+        (g.value.redirects || []).forEach(r => moved.set(r.from, r.to));
+        (g.value.pages || []).forEach(p => { pages[p.title] = p; });
+      });
+      const resolve = t => { for (let k = 0; k < 3 && moved.has(t); k++) t = moved.get(t); return t; };
       const out = {};
       CLUBS.forEach(c => { const p = pages[resolve(c.wiki)]; if (p && p.thumbnail && p.thumbnail.source) out[c.id] = { src: p.thumbnail.source, file: p.pageimage || '' }; });
-      if (Object.keys(out).length) { try { localStorage.setItem(STADIA_KEY, JSON.stringify({ t: Date.now(), v: out })); } catch (e) {} }
+      if (ok === batches.length && Object.keys(out).length) { try { localStorage.setItem(STADIA_KEY, JSON.stringify({ t: Date.now(), v: out })); } catch (e) {} }
+      if (ok < batches.length) stadiaPromise = null;   // a later page asks again for the batches that failed
       return out;
     } catch (e) { stadiaPromise = null; return {}; }
   })();
@@ -1137,7 +1758,7 @@ function showStadium(c) {
 
 /* ======================= Keep display type inside its column ======================= */
 function fitDisplay() {
-  document.querySelectorAll('.club-name, .home-title, .wordmark').forEach(el => {
+  document.querySelectorAll('.club-name, .home-title, .comp-title').forEach(el => {
     el.style.fontSize = '';
     let size = parseFloat(getComputedStyle(el).fontSize), guard = 0;
     while (el.scrollWidth > el.clientWidth + 1 && size > 22 && guard++ < 40) { size *= .94; el.style.fontSize = size.toFixed(1) + 'px'; }
@@ -1187,25 +1808,50 @@ window.addEventListener('scroll', () => {
   if (r.bottom < 0 || r.top > window.innerHeight) hideTip(); else showTip(tipFor, r.left + r.width / 2, r.top);
 }, { passive: true });
 
+/* ======================= Top bar menu ======================= */
+const tbNav = $('#tb-nav'), tbBtn = $('#tb-btn');
+function setMenu(open) { tbNav.classList.toggle('open', open); tbBtn.setAttribute('aria-expanded', String(open)); }
+tbBtn.addEventListener('click', () => setMenu(!tbNav.classList.contains('open')));
+document.addEventListener('click', e => { if (tbNav.classList.contains('open') && !tbNav.contains(e.target)) setMenu(false); });
+$('#tb-list').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && tbNav.classList.contains('open')) { setMenu(false); tbBtn.focus(); } });
+function updateTopbar(view) {
+  document.querySelectorAll('#tb-list a').forEach(a => {
+    if (a.dataset.lg === comp) a.setAttribute('aria-current', view === 'home' ? 'page' : 'true'); else a.removeAttribute('aria-current');
+  });
+  $('#tb-cur').textContent = LEAGUES[comp].name;
+}
+
 /* ======================= Router ======================= */
-let lastView = null, homeScroll = 0, firstRoute = true;
+// #/ shows the competition last chosen, #/league/<id> picks one, #/club/<id> opens a club.
+// A club keeps the chosen competition when it plays in it (Arsenal from the Champions League table), otherwise its own league.
+const COMP_KEY = 'wof-comp';
+let comp = 'pl';
+try { const v = localStorage.getItem(COMP_KEY); if (v && LEAGUES[v]) comp = v; } catch (e) { /* storage unavailable */ }
+let lastView = null, lastComp = null, homeScroll = 0, firstRoute = true;
 function route() {
-  const m = location.hash.match(/^#\/club\/([a-z0-9-]+)/);
-  hideTip();
+  const mc = location.hash.match(/^#\/club\/([a-z0-9-]+)/), ml = location.hash.match(/^#\/league\/([a-z0-9]+)/);
+  hideTip(); setMenu(false);
   if (lastView === 'home') homeScroll = window.scrollY;
-  if (m && BY_ID[m[1]]) {
-    document.body.dataset.view = 'club';
-    renderClub(m[1]); markCurrent(m[1]);
-    document.title = `${BY_ID[m[1]].name}: who owns it | Who Owns Football`;
+  const club = mc && BY_ID[mc[1]] ? mc[1] : null;
+  if (club) { if (!inComp(club, comp)) comp = BY_ID[club].lg; }
+  else if (ml && LEAGUES[ml[1]]) comp = ml[1];
+  try { localStorage.setItem(COMP_KEY, comp); } catch (e) {}
+  if (sideComp !== comp) renderSide(comp);
+  const view = club ? 'club' : 'home';
+  document.body.dataset.view = view;
+  if (club) {
+    renderClub(club); markCurrent(club);
+    document.title = `${BY_ID[club].name}: who owns it | Who Owns Football`;
   } else {
     currentClub = null;
-    document.body.dataset.view = 'home';
-    renderHome(); markCurrent(null);
-    document.title = 'Who Owns Football';
+    renderHome(comp); markCurrent(null);
+    document.title = `${LEAGUES[comp].name} owners | Who Owns Football`;
   }
+  updateTopbar(view);
   const isMobile = window.matchMedia('(max-width: 899.98px)').matches;
-  window.scrollTo(0, document.body.dataset.view === 'home' && lastView === 'club' && isMobile ? homeScroll : 0);
-  lastView = document.body.dataset.view;
+  window.scrollTo(0, view === 'home' && lastView === 'club' && lastComp === comp && isMobile ? homeScroll : 0);
+  lastView = view; lastComp = comp;
   if (!firstRoute && window.goatcounter && typeof window.goatcounter.count === 'function') {
     try { window.goatcounter.count({ path: location.pathname + location.hash, title: document.title }); } catch (e) {}
   }
@@ -1227,7 +1873,6 @@ if (locked()) {
   document.body.innerHTML = `<div class="lock"><div><p class="display">Who owns football</p><p>This is an unofficial copy. ${HOME_URL ? `See the real one at <a href="${esc(HOME_URL)}">${esc(HOME_URL)}</a>.` : ''}</p></div></div>`;
   return;
 }
-renderTables();
 window.addEventListener('hashchange', route);
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fitDisplay(); drawCredits(); }, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDisplay);
