@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.3
+  Who Owns Football  v1.0.4
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.3·2026-12-12·7f3c9d">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.4·2026-12-12·7f3c9e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.3">
+<meta name="app-version" content="1.0.4">
 <meta name="theme-color" content="#155a38">
 <meta name="description" content="Who owns every Premier League and Championship club: the owners and where they are from, what each squad is worth, the shirt deal and the money each club makes.">
 <title>Who Owns Football</title>
@@ -78,10 +78,10 @@ button{font:inherit;color:inherit}
 .league-head{position:sticky;top:0;z-index:3;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:14px 20px 9px;border-bottom:1px solid var(--rule-2);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .league-head h2{margin:0;font:700 17px/1.2 var(--sans)}
 .league-head span{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
-.trow{display:grid;grid-template-columns:1.6em 6px minmax(0,1fr) auto 1.7em 2.4em 2.2em;align-items:center;column-gap:9px;padding:0 20px;min-height:44px;text-decoration:none;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.2}
+.trow{display:grid;grid-template-columns:1.6em 15px minmax(0,1fr) auto 1.7em 2.4em 2.2em;align-items:center;column-gap:9px;padding:0 20px;min-height:44px;text-decoration:none;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.2}
 .trow.head{min-height:30px;font-size:12px;color:var(--ink-2);border-bottom-color:var(--rule-2);position:static}
 .trow .pos{font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right;font-size:13.5px}
-.kit{display:block;width:6px;height:24px;border-radius:2px;background:linear-gradient(var(--c1) 0 58%,var(--c2) 58% 100%)}
+.crest{display:block;flex:none;width:15px;height:18px}
 .trow .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .trow .fl{display:flex;gap:3px;align-items:center}
 .trow .num{text-align:right;font-variant-numeric:tabular-nums}
@@ -122,7 +122,7 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .nat-clubs[hidden]{display:none}
 .chip{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 11px 4px 8px;border:1px solid var(--rule-2);border-radius:999px;font-size:13.5px;text-decoration:none;background:#fff}
 .chip:hover{border-color:var(--ink)}
-.chip .kit{height:15px;width:5px}
+.chip .crest{width:12px;height:14.4px}
 .changes{list-style:none;margin:8px 0 0;padding:0 0 0 2px}
 .changes li{position:relative;padding:0 0 18px 22px;border-left:2px solid var(--ink)}
 .changes li:last-child{border-left-color:transparent}
@@ -152,12 +152,12 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .stadium .art,.stadium img{position:absolute;inset:0;width:100%;height:100%}
 .stadium .art{display:flex;align-items:center;justify-content:center;transition:opacity .6s ease;bottom:calc(var(--tuck) * .4);height:auto}
 .stadium .art svg{width:min(100%,900px);height:100%}
-.stadium img{object-fit:cover;object-position:center 55%;opacity:0;transition:opacity .6s ease;
-  -webkit-mask-image:radial-gradient(ellipse 60% 58% at 50% 52%,#000 40%,rgba(0,0,0,.5) 62%,transparent 82%);
-          mask-image:radial-gradient(ellipse 60% 58% at 50% 52%,#000 40%,rgba(0,0,0,.5) 62%,transparent 82%)}
+/* The photo sits on the white card with a white margin; its lower edge tucks under the boxes */
+.stadium img{left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 10px - var(--tuck) * .55);border-radius:7px;
+  object-fit:cover;object-position:center 50%;opacity:0;transition:opacity .5s ease}
 .stadium.has-photo img{opacity:1}
 .stadium.has-photo .art{opacity:0}
-.stadium figcaption{position:absolute;right:12px;top:10px;font-size:11.5px;color:var(--ink-2);background:rgba(255,255,255,.8);padding:2px 6px;border-radius:3px}
+.stadium figcaption{position:absolute;right:18px;top:18px;font-size:11.5px;color:var(--ink-2);background:rgba(255,255,255,.9);padding:2px 6px;border-radius:3px}
 
 .boxes{position:relative;z-index:2;max-width:1180px;margin-top:calc(-1 * var(--tuck));display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:start;container-type:inline-size}
 @container (min-width:614px){ .box.owners,.box.money{grid-column:span 2} }
@@ -214,7 +214,7 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .lock p{font-size:18px;max-width:30ch;margin:14px auto 0}
 .lock .display{font-size:56px}
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
-@media (forced-colors:active){ .seg span,.nat-bar,.kit{forced-color-adjust:none} }
+@media (forced-colors:active){ .seg span,.nat-bar,.crest{forced-color-adjust:none} }
 </style>
 <script data-goatcounter="https://s77ffy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -237,8 +237,8 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.3';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.3·2026-12-12·7f3c9d';
+const APP_VERSION = '1.0.4';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.4·2026-12-12·7f3c9e';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -743,6 +743,12 @@ function money(m, dp) {
 }
 const pct = (v, t) => Math.round(v / t * 100) + '%';
 const kitStyle = c => `--c1:${c.col[0]};--c2:${c.col[1]}`;
+// Club colours as a shield split down the middle: main colour on the left, second on the right.
+// The outline keeps a white half visible on the white table.
+const crest = c => `<svg class="crest" viewBox="0 0 20 24" aria-hidden="true">`
+  + `<path d="M10 1.5H1.5V10.5C1.5 16.6 5.1 20.6 10 22.6Z" fill="${c.col[0]}"/>`
+  + `<path d="M10 1.5H18.5V10.5C18.5 16.6 14.9 20.6 10 22.6Z" fill="${c.col[1]}"/>`
+  + `<path d="M1.5 1.5H18.5V10.5C18.5 16.6 14.9 20.6 10 22.6C5.1 20.6 1.5 16.6 1.5 10.5Z" fill="none" stroke="#102a1f" stroke-opacity=".45" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
 const srcLink = k => SRC[k] ? `<a href="${esc(SRC[k][1])}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>` : '';
 const srcList = ks => [...new Set(ks)].map(srcLink).filter(Boolean).join(', ');
 function standing(id) {
@@ -771,7 +777,7 @@ function renderTables() {
       const ded = DEDUCTIONS[c.id] ? `<span class="ded" title="${DEDUCTIONS[c.id]} points deducted"> −${DEDUCTIONS[c.id]}</span>` : '';
       const label = `${ordinal(pos)}, ${c.name}, ${r[7]} points from ${r[1]} games, goal difference ${gd > 0 ? '+' + gd : gd}`;
       rows += `<a class="trow${L.cuts.includes(pos) ? ' cut' : ''}" href="#/club/${c.id}" data-id="${c.id}" style="${kitStyle(c)}" aria-label="${esc(label)}">
-        <span class="pos">${pos}</span><span class="kit"></span><span class="nm">${esc(c.short)}</span><span class="fl">${tableFlags(c)}</span>
+        <span class="pos">${pos}</span>${crest(c)}<span class="nm">${esc(c.short)}</span><span class="fl">${tableFlags(c)}</span>
         <span class="num">${r[1]}</span><span class="num">${gdText(gd)}</span><span class="num pts">${r[7]}${ded}</span></a>`;
     });
     out.push(`<section class="league" aria-labelledby="h-${lg}">
@@ -805,7 +811,7 @@ function renderHome() {
   const max = counts[0].clubs.length;
   const rows = counts.map((x, i) => {
     const n = x.clubs.length, name = FLAGS[x.cc][0];
-    const chips = x.clubs.map(c => `<a class="chip" href="#/club/${c.id}" style="${kitStyle(c)}"><span class="kit"></span>${esc(c.short)}</a>`).join('');
+    const chips = x.clubs.map(c => `<a class="chip" href="#/club/${c.id}">${crest(c)}${esc(c.short)}</a>`).join('');
     return `<li><button class="nat-btn" type="button" aria-expanded="false" aria-controls="nat-${x.cc}">
         ${flag(x.cc, 30)}<span class="nat-name">${esc(name)}</span>
         <span class="nat-track" aria-hidden="true"><span class="nat-bar" style="width:${(n / max * 100).toFixed(1)}%"></span></span>
@@ -1062,14 +1068,14 @@ function renderClub(id) {
       <p class="club-meta"><strong>${ordinal(st.pos)} in the ${L.name}</strong>, ${st.pts} points from ${st.p} games${ded}. ${esc(c.stadium)}, ${esc(c.place)}, holds ${c.cap.toLocaleString('en-GB')}.</p>
     </header>
     <figure class="stadium" id="stadium" style="margin-bottom:0">
-      <div class="art">${stadiumArt(c)}</div>
-      <img alt="${esc(c.stadium)}" decoding="async" referrerpolicy="no-referrer">
-      <figcaption id="photo-credit">Illustration</figcaption>
+      <div class="art"></div>
+      <img alt="" decoding="async" referrerpolicy="no-referrer">
+      <figcaption id="photo-credit" hidden></figcaption>
     </figure>
     <div class="boxes">${ownersBox(c)}${squadBox(c)}${sponsorBox(c)}${moneyBox(c)}</div>
     ${footer(`<p class="sources">Sources. ${sources}.</p>`)}
   </article>`;
-  loadStadia().then(map => { if (currentClub === id) applyPhoto(map[id]); });
+  showStadium(c);
 }
 
 /* ======================= Stadium photos from Wikipedia ======================= */
@@ -1102,15 +1108,31 @@ function loadStadia() {
   })();
   return stadiaPromise;
 }
-function applyPhoto(ph) {
-  const fig = $('#stadium'); if (!fig || !ph) return;
-  const img = fig.querySelector('img');
-  img.onload = () => {
-    fig.classList.add('has-photo');
-    const file = ph.file ? 'https://en.wikipedia.org/wiki/File:' + encodeURIComponent(ph.file.replace(/ /g, '_')) : 'https://commons.wikimedia.org/';
-    $('#photo-credit').innerHTML = `Photo: <a href="${esc(file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+// Photo first. The drawing appears only when a club has no photo, the photo fails to load,
+// or nothing has arrived after 5 seconds on a slow connection (a late photo then replaces it).
+function showStadium(c) {
+  const fig = $('#stadium'); if (!fig) return;
+  const img = fig.querySelector('img'), art = fig.querySelector('.art'), cap = $('#photo-credit');
+  const live = () => fig.isConnected;
+  const draw = () => {
+    if (!live() || fig.classList.contains('has-photo') || art.firstChild) return;
+    art.innerHTML = stadiumArt(c); cap.textContent = 'Illustration'; cap.hidden = false;
   };
-  img.src = ph.src;
+  const slow = setTimeout(draw, 5000);
+  loadStadia().then(map => {
+    if (!live()) return clearTimeout(slow);
+    const ph = map[c.id];
+    if (!ph) { clearTimeout(slow); draw(); return; }
+    img.onload = () => {
+      clearTimeout(slow); if (!live()) return;
+      img.alt = c.stadium; fig.classList.add('has-photo');
+      const file = ph.file ? 'https://en.wikipedia.org/wiki/File:' + encodeURIComponent(ph.file.replace(/ /g, '_')) : 'https://commons.wikimedia.org/';
+      cap.innerHTML = `Photo: <a href="${esc(file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`; cap.hidden = false;
+      setTimeout(() => { if (live() && fig.classList.contains('has-photo')) art.innerHTML = ''; }, 700);
+    };
+    img.onerror = () => { clearTimeout(slow); draw(); };
+    img.src = ph.src;
+  });
 }
 
 /* ======================= Keep display type inside its column ======================= */
