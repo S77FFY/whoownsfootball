@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.6
+  Who Owns Football  v1.0.8
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.6·2026-12-13·7f3ca0">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.8·2026-12-13·7f3ca2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.6">
-<meta name="theme-color" content="#0f4a2e">
+<meta name="app-version" content="1.0.8">
+<meta name="theme-color" content="#08251a">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102a1f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M32 15v34M15 32h34' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
@@ -25,21 +25,37 @@
   --rule-2:#c4cfc9;
   --wash:#f2f6f4;
   --accent:#0b6b4c;       /* links, focus, the one data hue on the home chart */
-  --pitch:#155a38;        /* wallpaper green: white text keeps 4.5:1 even where it crosses a ball */
-  --wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cdefs%3E%3CclipPath id='c0'%3E%3Ccircle cx='22' cy='22' r='8'/%3E%3C/clipPath%3E%3CclipPath id='c1'%3E%3Ccircle cx='66' cy='66' r='8'/%3E%3C/clipPath%3E%3Cmask id='m'%3E%3Crect width='88' height='88' fill='%23fff'/%3E%3Cg clip-path='url(%23c0)'%3E%3Cpath d='M22 18.6L25.23 20.95L24 24.75L20 24.75L18.77 20.95ZM22 16.4L18.96 14.19L20.12 10.61L23.88 10.61L25.04 14.19ZM27.33 20.27L28.49 16.69L32.25 16.69L33.41 20.27L30.37 22.48ZM25.29 26.53L29.05 26.53L30.22 30.11L27.17 32.32L24.13 30.11ZM18.71 26.53L19.87 30.11L16.83 32.32L13.78 30.11L14.95 26.53ZM16.67 20.27L13.63 22.48L10.59 20.27L11.75 16.69L15.51 16.69Z'/%3E%3Cpath d='M22 18.6L22 16.4M25.23 20.95L27.33 20.27M24 24.75L25.29 26.53M20 24.75L18.71 26.53M18.77 20.95L16.67 20.27' fill='none' stroke='%23000' stroke-width='0.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg clip-path='url(%23c1)'%3E%3Cpath d='M67.8 63.12L69.3 66.82L66.24 69.39L62.85 67.27L63.81 63.4ZM68.97 61.25L67.56 57.76L70.44 55.34L73.63 57.34L72.72 60.99ZM71.43 67.35L74.32 64.94L77.51 66.93L76.6 70.58L72.84 70.84ZM66.39 71.59L69.58 73.58L68.67 77.23L64.92 77.49L63.51 74ZM60.81 68.1L59.9 71.75L56.15 72.01L54.74 68.52L57.62 66.1ZM62.4 61.71L58.65 61.97L57.24 58.48L60.12 56.07L63.31 58.06Z'/%3E%3Cpath d='M67.8 63.12L68.97 61.25M69.3 66.82L71.43 67.35M66.24 69.39L66.39 71.59M62.85 67.27L60.81 68.1M63.81 63.4L62.4 61.71' fill='none' stroke='%23000' stroke-width='0.9' stroke-linecap='round'/%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)' fill='%23fff' fill-opacity='.22'%3E%3Ccircle cx='22' cy='22' r='10'/%3E%3Ccircle cx='66' cy='66' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  /* The page is a pitch at night: wide mown bands, the halfway line and centre circle in faint chalk, lit from above */
+  --turf:#0d3826;         /* night turf: white text on it is about 12:1 */
+  --turf-2:#11402c;       /* the next mown band, a shade lighter */
+  --chalk:rgba(255,255,255,.07);   /* faint on phones, where the halfway line runs behind the text */
+  --band:clamp(80px,10vmax,160px);   /* one mown band */
+  --ring:clamp(140px,18vmax,300px);  /* centre circle radius */
+  --cx:50vw;              /* where the halfway line runs */
+  --cy:36vh;              /* the centre spot */
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --rest:#c8d0cc;
-  --display:"Futura-CondensedExtraBold","Futura Condensed ExtraBold","AvenirNextCondensed-Heavy","Avenir Next Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
-  --sans:"Avenir Next","Avenir","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* Stadium signage: DIN Condensed on Apple devices, Bahnschrift (also DIN) on Windows, Roboto Condensed on Android */
+  --display:"DIN Condensed","DINCondensed-Bold","Bahnschrift","Roboto Condensed",sans-serif-condensed,"Arial Narrow","Liberation Sans Narrow",sans-serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --aside-w:360px;
   --tuck:clamp(70px,15vh,170px);   /* how far the boxes ride up over the stadium */
   --gutter:16px;
-  --bar:#0f4a2e;          /* top bar: one shade darker than the wallpaper green */
+  --bar:rgba(6,31,21,.84);   /* top bar: smoked glass over the pitch */
   --bar-h:calc(52px + env(safe-area-inset-top));
 }
 @media (min-width:1280px){ :root{ --aside-w:400px; } }
+@media (min-width:900px){ :root{ --cx:calc(var(--aside-w) + (100vw - var(--aside-w)) / 2); --cy:44vh; --chalk:rgba(255,255,255,.085); } }   /* centre the pitch on the main column */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 8px)}
-body{margin:0;background:var(--pitch) var(--wall) 0 0/88px 88px;color:var(--ink);font:400 16px/1.5 var(--sans);font-kerning:normal}
+body{margin:0;background:var(--turf);color:var(--ink);font:400 16px/1.5 var(--sans);font-kerning:normal}
+/* Fixed, so the pitch stays put while the tables and panels scroll over it */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(140% 80% at 50% -18%,rgba(214,250,229,.2),rgba(214,250,229,0) 60%),
+  linear-gradient(rgba(2,16,10,0) 50%,rgba(2,16,10,.34)),
+  radial-gradient(circle at var(--cx) var(--cy),rgba(255,255,255,.16) 0 3.5px,rgba(255,255,255,0) 4.5px),
+  radial-gradient(circle at var(--cx) var(--cy),rgba(255,255,255,0) calc(var(--ring) - 1px),var(--chalk) calc(var(--ring) - 1px) calc(var(--ring) + 1px),rgba(255,255,255,0) calc(var(--ring) + 1px)),
+  linear-gradient(var(--chalk),var(--chalk)) calc(var(--cx) - 1px) 0/2px 100% no-repeat,
+  linear-gradient(90deg,var(--turf) 50%,var(--turf-2) 50%) var(--cx) 0/calc(var(--band) * 2) 100% repeat-x}
 a{color:inherit;text-underline-offset:2px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
@@ -47,8 +63,9 @@ button{font:inherit;color:inherit}
 .skip:focus{left:8px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Display type: condensed, heavy, set like kit lettering. Used for names, never for labels. */
-.display{font-family:var(--display);font-weight:800;font-stretch:condensed;text-transform:uppercase;line-height:.86;letter-spacing:0;text-wrap:balance}
+/* Display type: DIN-style condensed, like stadium signage. Used for names, never for labels.
+   Trimmed to the capitals so spacing holds whichever font the device has. */
+.display{font-family:var(--display);font-weight:700;font-stretch:condensed;text-transform:uppercase;line-height:.9;letter-spacing:.005em;text-wrap:balance;text-box-trim:trim-both;text-box-edge:cap alphabetic}
 
 /* ---------- Frame ---------- */
 .app{min-height:100vh}
@@ -65,19 +82,19 @@ button{font:inherit;color:inherit}
 }
 
 /* ---------- Top bar: wordmark + competition menu ---------- */
-.topbar{position:sticky;top:0;z-index:40;background:var(--bar);color:#fff;padding-top:env(safe-area-inset-top);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.topbar{position:sticky;top:0;z-index:40;background:var(--bar);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);color:#fff;padding-top:env(safe-area-inset-top);box-shadow:inset 0 -1px 0 rgba(255,255,255,.1)}
 .tb-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-.tb-word{flex:none;font-size:22px;color:#fff;text-decoration:none;white-space:nowrap;padding:6px 0}
-@media (max-width:599.98px){ .tb-word{font-size:17px;line-height:.9} .tb-word span{display:block} }   /* a two-line badge leaves the menu button its full label */
+.tb-word{flex:none;font-size:25px;color:#fff;text-decoration:none;white-space:nowrap;padding:6px 0}
+@media (max-width:599.98px){ .tb-word{font-size:22px;line-height:.92} .tb-word span{display:block} }   /* a two-line badge leaves the menu button its full label */
 .topbar :focus-visible{outline-color:#fff}
 .tb-nav{position:relative;min-width:0}
-.tb-btn{display:inline-flex;align-items:center;gap:9px;max-width:100%;height:38px;padding:0 14px 0 15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.42);border-radius:999px;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
-.tb-btn:hover{background:rgba(255,255,255,.16)}
+.tb-btn{display:inline-flex;align-items:center;gap:9px;max-width:100%;height:38px;padding:0 14px 0 15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.tb-btn:hover{background:rgba(255,255,255,.2)}
 @media (max-width:340px){ .tb-btn{padding:0 11px 0 12px;gap:7px;font-size:14px} }
 .tb-cur{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-chev{flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s ease}
 .tb-nav.open .tb-chev{transform:translateY(2px) rotate(225deg)}
-.tb-list{list-style:none;margin:0;padding:6px 0;position:absolute;right:0;top:calc(100% + 8px);width:min(250px,calc(100vw - 32px));background:#fff;color:var(--ink);border-radius:10px;box-shadow:0 12px 32px rgba(4,30,18,.35);display:none}
+.tb-list{list-style:none;margin:0;padding:6px 0;position:absolute;right:0;top:calc(100% + 8px);width:min(250px,calc(100vw - 32px));background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 14px 36px rgba(2,18,11,.45);display:none}
 .tb-nav.open .tb-list{display:block}
 .tb-list a{display:flex;align-items:center;min-height:48px;padding:0 20px;text-decoration:none;font-size:16px;font-weight:600}
 .tb-list a:hover{background:var(--wash)}
@@ -103,20 +120,22 @@ button{font:inherit;color:inherit}
 
 /* ---------- Sidebar: competition title + table ---------- */
 .brand{padding:20px 16px 14px}
-.comp-title{font-size:clamp(40px,12.5vw,64px);margin:0;color:#fff}
-.brand .dek{margin:12px 0 0;color:#fff;font-size:15px;max-width:34ch}
+.comp-title{font-size:clamp(46px,14vw,76px);margin:0;color:#fff}
+.brand .dek{margin:16px 0 0;color:rgba(255,255,255,.88);font-size:17px;font-weight:500;max-width:34ch}
 .back:focus-visible{outline-color:#fff}
 @media (min-width:900px){
   .brand{padding:20px 14px 12px}
   .comp-title{display:none}
-  .brand .dek{margin:0;font-size:13.5px}
+  .brand .dek{margin:0 2px;font-size:15px}
   .league{margin:0 14px 14px}
 }
-.league{background:#fff;border-radius:10px;margin:0 16px 14px;padding:0 0 14px;overflow:clip}
+.league{background:#fff;border-radius:16px;margin:0 16px 14px;padding:0 0 14px;overflow:clip}
 .league-head{position:sticky;top:var(--bar-h);z-index:3;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:14px 20px 9px;border-bottom:1px solid var(--rule-2);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:12px;row-gap:2px}
 @media (min-width:900px){ .league-head{top:0} }   /* inside the sidebar, which scrolls on its own */
 .league-head h2{margin:0;font:700 17px/1.2 var(--sans)}
 .league-head span{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.league-head .asof.live::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#15a05a;vertical-align:1px}
+div.trow.guest .nm{color:var(--ink-2)}
 .trow{display:grid;grid-template-columns:1.6em 15px minmax(0,1fr) auto 1.7em 2.4em 2.2em;align-items:center;column-gap:9px;padding:0 20px;min-height:44px;text-decoration:none;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.2}
 .trow.head{min-height:30px;font-size:12px;color:var(--ink-2);border-bottom-color:var(--rule-2);position:static}
 .trow .pos{font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right;font-size:13.5px}
@@ -136,9 +155,9 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 
 /* ---------- Home ---------- */
 .home{padding-top:34px;max-width:920px}
-.home-title{font-size:clamp(56px,10.5cqi,140px);margin:0;color:#fff}
+.home-title{font-size:clamp(60px,11.5cqi,150px);margin:0;color:#fff}
 .lede{font-size:clamp(18px,1.2cqi + 15px,24px);line-height:1.38;max-width:34ch;margin:20px 0 24px;color:#fff}
-.card{background:#fff;border-radius:10px;padding:18px 18px 20px;margin:0 0 14px}
+.card{background:#fff;border-radius:18px;padding:18px 18px 20px;margin:0 0 14px}
 @media (min-width:900px){ .card{padding:22px 26px 24px} }
 .card > h2:first-child{margin-top:0}
 @media (max-width:899.98px){
@@ -169,8 +188,6 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .changes time{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:1px}
 .changes a{font-weight:700}
 .changes p{margin:2px 0 0;max-width:62ch;font-size:15px}
-.pick{margin:18px 0 0;font-size:15px;color:#fff}
-@media (max-width:899.98px){ .pick{display:none} }
 
 /* ---------- Club page ---------- */
 .club{position:relative;padding-top:6px}
@@ -178,21 +195,21 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .back{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;text-decoration:none;padding-right:12px;color:#fff}
 .back::before{content:"";width:10px;height:10px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin-left:4px}
 .club-head{position:relative;z-index:3;margin-top:4px}
-.club-name{font-size:clamp(50px,11.5cqi,150px);margin:0;max-width:16ch;color:#fff}
-.kitbar{display:flex;height:8px;width:min(240px,45%);margin:14px 0 0;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.club-name{font-size:clamp(54px,12.5cqi,164px);margin:0;max-width:16ch;color:#fff}
+.kitbar{display:flex;height:6px;width:min(220px,42%);margin:18px 0 0;border-radius:99px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .kitbar i{flex:1;background:var(--c1)}
 .kitbar i + i{background:var(--c2)}
 .club-meta{margin:12px 0 0;color:#fff;font-size:15px;max-width:62ch}
 .club-meta strong{color:#fff;font-weight:700}
 
-.stadium{position:relative;margin:18px 0 0;max-width:1180px;height:clamp(250px,50vh,580px);overflow:hidden;background:#fff;border-radius:12px;
+.stadium{position:relative;margin:18px 0 0;max-width:1180px;height:clamp(250px,50vh,580px);overflow:hidden;background:#fff;border-radius:20px;
   -webkit-mask-image:linear-gradient(#000 calc(100% - var(--tuck)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--tuck)),transparent)}
 @media (max-width:899.98px){ .stadium{height:clamp(230px,40vh,420px)} }
 .stadium .art,.stadium img{position:absolute;inset:0;width:100%;height:100%}
 .stadium .art{display:flex;align-items:center;justify-content:center;transition:opacity .6s ease;bottom:calc(var(--tuck) * .4);height:auto}
 .stadium .art svg{width:min(100%,900px);height:100%}
 /* The photo sits on the white card with a white margin; its lower edge tucks under the boxes */
-.stadium img{left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 10px - var(--tuck) * .55);border-radius:7px;
+.stadium img{left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 10px - var(--tuck) * .55);border-radius:12px;
   object-fit:cover;object-position:center 50%;opacity:0;transition:opacity .5s ease}
 .stadium.has-photo img{opacity:1}
 .stadium.has-photo .art{opacity:0}
@@ -200,11 +217,11 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 
 .boxes{position:relative;z-index:2;max-width:1180px;margin-top:calc(-1 * var(--tuck));display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:start;container-type:inline-size}
 @container (min-width:614px){ .box.owners,.box.money{grid-column:span 2} }
-.box{container-type:inline-size;min-width:0;background:#fff;border:1px solid rgba(16,42,31,.14);border-radius:10px;padding:16px 18px 18px}
+.box{container-type:inline-size;min-width:0;background:#fff;border-radius:16px;padding:18px 20px 20px}
 .box h2{margin:0 0 8px;font:700 15px/1.25 var(--sans)}
-.box.owners{padding-top:0;overflow:hidden;border-color:rgba(16,42,31,.3)}
-.engrave{display:block;height:14px;margin:0 -18px 14px;width:calc(100% + 36px)}
-.fig{font:600 clamp(32px,14cqi,56px)/1.02 var(--sans);letter-spacing:-.01em;margin:4px 0 6px}
+.box.owners{padding-top:0;overflow:hidden}
+.engrave{display:block;height:14px;margin:0 -20px 16px;width:calc(100% + 40px)}
+.fig{font:700 clamp(34px,14cqi,58px)/1.02 var(--sans);letter-spacing:-.025em;margin:4px 0 6px}
 .fig small{font-size:.42em;font-weight:600;color:var(--ink-2);letter-spacing:0}
 .figsub{font-size:13.5px;color:var(--ink-2);margin:0 0 12px}
 .rank{font-size:14.5px;margin:0 0 12px}
@@ -212,7 +229,7 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .kv dt{color:var(--ink-2)}
 .kv dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .kv dd small{display:block;font-weight:400;color:var(--ink-2);font-size:12.5px;max-width:15ch;margin-left:auto}
-.sponsor-name{font:700 clamp(25px,10cqi,40px)/1.08 var(--sans);margin:2px 0 6px;overflow-wrap:anywhere}
+.sponsor-name{font:700 clamp(25px,10cqi,40px)/1.08 var(--sans);letter-spacing:-.015em;margin:2px 0 6px;overflow-wrap:anywhere}
 .sponsor-val{font-size:15px;margin:0 0 4px;font-weight:600}
 .box .note{font-size:13.5px;color:var(--ink-2);margin:10px 0 0}
 .box .note + .note{margin-top:6px}
@@ -276,16 +293,24 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .mrows li:first-child{border-top:0}
 .mrows b{font-weight:600;font-variant-numeric:tabular-nums}
 
-.sources{margin:0 0 12px;font-size:13px;color:var(--ink-2);max-width:80ch}
-.sources a{color:var(--ink-2)}
+.sources{margin:0 0 10px;max-width:80ch}
 
 /* ---------- Tooltip, footer, lock ---------- */
-.tip{white-space:pre-line;position:fixed;z-index:60;left:0;top:0;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;border-radius:4px;max-width:250px;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
+.tip{white-space:pre-line;position:fixed;z-index:60;left:0;top:0;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;border-radius:8px;max-width:250px;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
 .tip.on{opacity:1;transform:none}
-.foot{margin-top:22px;padding:16px 18px 12px;background:#fff;border-radius:10px;font-size:13px;color:var(--ink-2)}
-.foot p{max-width:76ch;margin:0 0 8px}
-.foot a{color:var(--ink-2)}
-.credit{display:block;width:100%;height:22px;margin-top:12px;color:var(--ink-2)}
+/* Footer: on the pitch, with the sources and notes folded away until asked for */
+.foot{margin-top:30px;font-size:13.5px;color:rgba(255,255,255,.8)}
+.foot-more{border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.foot-more summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-weight:600;font-size:15px;color:#fff}
+.foot-more summary::-webkit-details-marker{display:none}
+.foot-more summary::before{content:'';width:7px;height:7px;margin-left:2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s ease}
+.foot-more[open] summary::before{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){ .foot-more summary::before{transition:none} }
+.foot-body{padding:0 0 6px}
+.foot p{max-width:76ch;margin:0 0 10px}
+.foot a{color:#fff}
+.foot :focus-visible{outline-color:#fff}
+.credit{display:block;width:100%;height:22px;margin-top:12px;color:rgba(255,255,255,.62)}
 .lock{position:fixed;inset:0;z-index:300;background:#fff;display:grid;place-items:center;padding:24px;text-align:center}
 .lock p{font-size:18px;max-width:30ch;margin:14px auto 0}
 .lock .display{font-size:56px}
@@ -328,8 +353,8 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.6';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.6·2026-12-13·7f3ca0';
+const APP_VERSION = '1.0.8';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.8·2026-12-13·7f3ca2';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -1260,7 +1285,9 @@ const CLUBS = [
 ];
 
 /* ======================= League tables =======================
-   [club id, played, won, drawn, lost, goals for, goals against, points] in position order */
+   [club id, played, won, drawn, lost, goals for, goals against, points] in position order.
+   This is the saved copy: it shows straight away, live tables from ESPN replace it as they load (see "Live tables"),
+   and it stays whenever ESPN can't be reached. */
 const TABLES = {
   pl: [
     ['arsenal',14,9,4,1,21,11,31],['mancity',14,8,3,3,27,17,27],['liverpool',14,7,4,3,21,15,25],['brighton',14,7,3,4,26,10,24],
@@ -1376,28 +1403,30 @@ function tableHTML(lg) {
   const L = LEAGUES[lg];
   let rows = `<div class="trow head" aria-hidden="true"><span class="pos"></span><span></span><span>Club</span><span>Owners</span><span class="num">P</span><span class="num">GD</span><span class="num">Pts</span></div>`;
   TABLES[lg].forEach((r, i) => {
-    const c = BY_ID[r[0]], gd = r[5] - r[6], pos = i + 1;
-    const ded = DEDUCTIONS[c.id] && lg === c.lg ? `<span class="ded" title="${DEDUCTIONS[c.id]} points deducted"> −${DEDUCTIONS[c.id]}</span>` : '';
+    const c = BY_ID[r[0]], gd = r[5] - r[6], pos = i + 1, dd = dedOf(r, lg), cut = L.cuts.includes(pos) ? ' cut' : '';
+    const ded = dd > 0 ? `<span class="ded" title="${dd} points deducted"> −${dd}</span>` : '';
+    const cells = `<span class="pos">${pos}</span>${crest(c)}<span class="nm">${esc(c.short)}</span><span class="fl">${tableFlags(c)}</span>
+      <span class="num">${r[1]}</span><span class="num">${gdText(gd)}</span><span class="num pts">${r[7]}${ded}</span>`;
+    // A club ESPN lists that this site has no page for yet (a new arrival next season) gets a plain row
+    if (c.guest) { rows += `<div class="trow guest${cut}" style="${kitStyle(c)}">${cells}</div>`; return; }
     const label = `${ordinal(pos)}, ${c.name}, ${r[7]} points from ${r[1]} games, goal difference ${gd > 0 ? '+' + gd : gd}`;
-    rows += `<a class="trow${L.cuts.includes(pos) ? ' cut' : ''}" href="#/club/${c.id}" data-id="${c.id}" style="${kitStyle(c)}" aria-label="${esc(label)}">
-      <span class="pos">${pos}</span>${crest(c)}<span class="nm">${esc(c.short)}</span><span class="fl">${tableFlags(c)}</span>
-      <span class="num">${r[1]}</span><span class="num">${gdText(gd)}</span><span class="num pts">${r[7]}${ded}</span></a>`;
+    rows += `<a class="trow${cut}" href="#/club/${c.id}" data-id="${c.id}" style="${kitStyle(c)}" aria-label="${esc(label)}">${cells}</a>`;
   });
   return `<section class="league" aria-labelledby="h-${lg}">
-    <div class="league-head"><h2 id="h-${lg}">${L.name}</h2><span>${esc(L.asOf)}</span></div>
+    <div class="league-head"><h2 id="h-${lg}">${L.name}</h2><span class="asof${LIVE[lg] ? ' live' : ''}">${esc(asOfText(lg))}</span></div>
     <div>${rows}</div>
     <p class="league-key">${L.key}</p>
   </section>`;
 }
 const PICK = {
-  dom: 'a club to see who owns it, what the squad is worth, its shirt deal and the money it makes.',
-  ucl: 'a club to see who owns it. Clubs from England also show their squad, shirt deal and money.'
+  dom: 'Pick a club and follow the money.',
+  ucl: 'Pick a club to see who owns it.'
 };
 let sideComp = null;
 function renderSide(lg) {
   const L = LEAGUES[lg];
   $('#comp-title').textContent = `Who owns ${L.the}?`;
-  $('#dek').textContent = 'Pick ' + (lg === 'ucl' ? PICK.ucl : PICK.dom);
+  $('#dek').textContent = lg === 'ucl' ? PICK.ucl : PICK.dom;
   $('#tables').innerHTML = tableHTML(lg);
   $('#side').setAttribute('aria-label', `${L.name} table`);
   $('#side').scrollTop = 0;
@@ -1448,7 +1477,6 @@ function renderHome(lg) {
     <h2>Changed hands in 2026</h2>
     <ol class="changes">${changes}</ol>
     </div>` : ''}
-    <p class="pick">Choose ${lg === 'ucl' ? PICK.ucl : PICK.dom}</p>
     ${footer()}
   </section>`;
   $('#main').querySelectorAll('.nat-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -1460,9 +1488,11 @@ function renderHome(lg) {
 
 /* ======================= Footer ======================= */
 function footer(lead = '') {
-  return `<footer class="foot">${lead}
-    <p>Tables from Football Web Pages, and from ESPN for the Champions League; each table shows when it was last updated. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)}. Stakes are approximate and shown where they have been reported. For clubs outside England the site covers ownership only.</p>
+  return `<footer class="foot">
+    <details class="foot-more"><summary>Sources and notes</summary><div class="foot-body">${lead}
+    <p>Tables load live from ESPN and refresh every five minutes while the page is open; each table says when it was last updated. If ESPN can’t be reached you see the last saved tables, with the date they were taken. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)}. Stakes are approximate and shown where they have been reported. For clubs outside England the site covers ownership only.</p>
     <p>Squad values are Transfermarkt estimates. Shirt sponsors come from Wikipedia’s season pages; most deal values are press reports that clubs have not confirmed. Revenue and wage bills come from the clubs’ filed accounts and leave out player sales; the wage history since 2015-16 is from Salary Sport and league finishes from Wikipedia. Stadium photos load from Wikipedia and Wikimedia Commons.</p>
+    </div></details>
     <canvas class="credit" data-left="${esc(CREDIT)}" data-right="v${APP_VERSION}" role="img" aria-label="${esc(CREDIT)}, version ${APP_VERSION}"></canvas>
   </footer>`;
 }
@@ -1926,29 +1956,40 @@ function drawHist(force) {
   }
 }
 
-function renderClub(id) {
-  const c = BY_ID[id];
-  if (!c) { location.hash = '#/'; return; }
-  currentClub = id;
+// Under the club name: where it stands in its league (and the Champions League), and where it plays
+function clubMeta(c) {
   const english = c.lg !== 'ucl';
-  const homeSt = standing(id, c.lg), uclSt = english ? standing(id, 'ucl') : null;
+  const homeSt = standing(c.id, c.lg), uclSt = english ? standing(c.id, 'ucl') : null;
   const stLine = (st, lg) => {
-    const ded = DEDUCTIONS[id] && lg === c.lg ? ` (${DEDUCTIONS[id]} points deducted)` : '';
-    return `<strong>${ordinal(st.pos)} in ${LEAGUES[lg].inName}</strong>, ${st.pts} points from ${st.p} games${ded}.`;
+    const dd = lg === 'ucl' ? 0 : 3 * st.w + st.d - st.pts;
+    return `<strong>${ordinal(st.pos)} in ${LEAGUES[lg].inName}</strong>, ${st.pts} points from ${st.p} games${dd > 0 ? ` (${dd} points deducted)` : ''}.`;
   };
   const where = `${esc(c.stadium)}, ${esc(c.place)}${c.cap ? `, holds ${c.cap.toLocaleString('en-GB')}` : ''}${c.placeNote ? `, ${esc(c.placeNote)}` : ''}.`;
-  const meta = [homeSt ? stLine(homeSt, c.lg) : '', uclSt ? stLine(uclSt, 'ucl') : '', where].filter(Boolean).join(' ');
+  return [homeSt ? stLine(homeSt, c.lg) : '', uclSt ? stLine(uclSt, 'ucl') : '', where].filter(Boolean).join(' ');
+}
+function clubSources(c) {
+  const english = c.lg !== 'ucl';
   const squadSrc = english && c.squad ? [c.squad.mv != null ? (c.squad.mvSrc || 'tmPL') : null, c.squad.wage ? c.squad.wage.src : null].filter(Boolean) : [];
-  const tableSrc = [c.lg].concat(uclSt ? ['ucl'] : []).map(lg => LEAGUES[lg].src);
-  const sources = [
+  const tables = [c.lg].concat(english && standing(c.id, 'ucl') ? ['ucl'] : []);
+  const live = tables.filter(lg => LIVE[lg]), saved = tables.filter(lg => !LIVE[lg]);
+  const tableSrc = [live.length ? `<a href="${espnPage(live[0])}" target="_blank" rel="noopener">ESPN</a> (live)` : '', saved.length ? srcList(saved.map(lg => LEAGUES[lg].src)) : ''].filter(Boolean).join(', ');
+  return 'Sources. ' + [
     `Owners: ${srcList(c.ownSrc)}`,
     squadSrc.length ? `squad: ${srcList(squadSrc)}` : '',
     english && c.spons ? `sponsors: ${srcList(c.spons.src)}` : '',
     english && c.rev ? `revenue: ${srcList(c.rev.src)}` : '',
     english && HIST[c.id] && HIST[c.id].s && HIST[c.id].w.some(v => v != null) ? `wage history: <a href="https://salarysport.com/football/${esc(HIST[c.id].s)}/finances/" target="_blank" rel="noopener">Salary Sport</a>` : '',
     english && HIST[c.id] ? `league finishes: <a href="https://en.wikipedia.org/wiki/2025%E2%80%9326_in_English_football" target="_blank" rel="noopener">Wikipedia’s season articles</a>` : '',
-    `${tableSrc.length > 1 ? 'tables' : 'table'}: ${srcList(tableSrc)}`
-  ].filter(Boolean).join('; ');
+    `${tables.length > 1 ? 'tables' : 'table'}: ${tableSrc}`
+  ].filter(Boolean).join('; ') + '.';
+}
+
+function renderClub(id) {
+  const c = BY_ID[id];
+  if (!c || c.guest) { location.hash = '#/'; return; }
+  currentClub = id;
+  const english = c.lg !== 'ucl';
+  const meta = clubMeta(c);
   const boxes = english ? ownersBox(c) + squadBox(c) + sponsorBox(c) + moneyBox(c) + histBox(c) : ownersBox(c);
   $('#main').innerHTML = `<article class="club" style="${kitStyle(c)}" aria-labelledby="club-name">
     <canvas class="credit-top" data-center="${esc(CREDIT)}" aria-hidden="true"></canvas>
@@ -1956,7 +1997,7 @@ function renderClub(id) {
     <header class="club-head">
       <h1 class="club-name display" id="club-name">${esc(c.name)}</h1>
       <div class="kitbar" aria-hidden="true"><i></i><i></i></div>
-      <p class="club-meta">${meta}</p>
+      <p class="club-meta" id="club-meta">${meta}</p>
     </header>
     <figure class="stadium" id="stadium" style="margin-bottom:0">
       <div class="art"></div>
@@ -1964,7 +2005,7 @@ function renderClub(id) {
       <figcaption id="photo-credit" hidden></figcaption>
     </figure>
     <div class="boxes${english ? '' : ' solo'}">${boxes}</div>
-    ${footer(`<p class="sources">Sources. ${sources}.</p>`)}
+    ${footer(`<p class="sources" id="club-sources">${clubSources(c)}</p>`)}
   </article>`;
   showStadium(c);
   drawHist(true);
@@ -2093,6 +2134,138 @@ window.addEventListener('scroll', () => {
   if (r.bottom < 0 || r.top > window.innerHeight) hideTip(); else showTip(tipFor, r.left + r.width / 2, r.top);
 }, { passive: true });
 
+/* ======================= Live tables ======================= */
+// After the saved tables show, the page asks ESPN's public standings feed for each competition: the same feed
+// ESPN's own site uses, with no key needed. A complete, sensible table replaces the saved one; anything else is
+// ignored and the saved table stays. The page checks again every five minutes while it is open, and keeps the last
+// live tables on the device so a reload shows them straight away.
+const ESPN_LG = { pl: 'eng.1', ch: 'eng.2', l1: 'eng.3', l2: 'eng.4', ucl: 'uefa.champions' };
+// ESPN team id -> club id on this site
+const ESPN_ID = {
+  83:'barcelona',86:'realmadrid',102:'villarreal',104:'roma',110:'inter',114:'napoli',124:'dortmund',132:'bayern',134:'stuttgart',142:'feyenoord',
+  148:'psv',160:'psg',166:'lille',175:'lens',244:'betis',279:'doncaster',280:'barnet',285:'stevenage',301:'luton',302:'shrewsbury',
+  303:'rochdale',304:'mansfield',306:'hull',307:'plymouth',308:'bristolr',309:'orient',311:'oxford',314:'lincoln',315:'york',318:'swansea',
+  320:'cheltenham',324:'exeter',331:'brighton',332:'oldham',333:'bristol',334:'qpr',335:'huddersfield',336:'stoke',337:'brentford',338:'reading',
+  339:'colchester',340:'notts',341:'swindon',342:'peterborough',343:'chesterfield',344:'wycombe',345:'tranmere',346:'blackpool',347:'cardiff',348:'portvale',
+  349:'bournemouth',350:'wigan',351:'cambridge',352:'wrexham',353:'northampton',357:'leeds',358:'bolton',359:'arsenal',360:'manutd',361:'newcastle',
+  362:'villa',363:'chelsea',364:'liverpool',365:'blackburn',366:'sunderland',367:'spurs',368:'everton',369:'boro',370:'fulham',371:'westham',
+  372:'charlton',373:'ipswich',374:'derby',375:'leicester',376:'southampton',379:'burnley',380:'wolves',381:'norwich',382:'mancity',383:'wba',
+  384:'palace',385:'portsmouth',386:'grimsby',387:'bradford',388:'coventry',389:'gillingham',390:'mkdons',391:'millwall',392:'birmingham',393:'forest',
+  394:'preston',395:'watford',396:'crewe',397:'barnsley',398:'sheffutd',399:'sheffwed',400:'stockport',401:'walsall',402:'rotherham',432:'galatasaray',
+  436:'fenerbahce',437:'porto',493:'shakhtar',494:'slavia',510:'viking',521:'slovan',570:'brugge',635:'newport',887:'aek',1068:'atletico',
+  2250:'sporting',2567:'burton',2572:'como',2594:'crawley',2731:'accrington',2980:'bodo',3129:'bromley',3802:'wimbledon',3891:'fleetwood',4411:'lask',
+  4703:'salford',11420:'leipzig',21922:'sabah'
+};
+const SAVED = Object.assign({}, TABLES);
+const SAVED_AT = Date.parse('2026-12-12T00:00:00Z');   // when the saved tables were taken
+const LIVE_KEY = 'wof-live-v1', LIVE_TTL = 5 * 60e3;
+const LIVE = {}, liveTried = {};
+const espnPage = lg => `https://www.espn.com/soccer/standings/_/league/${ESPN_LG[lg]}`;
+const dedOf = (r, lg) => lg === 'ucl' ? 0 : Math.max(0, 3 * r[2] + r[3] - r[7]);
+const T_HM = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
+const T_DM = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+function asOfText(lg) {
+  const t = LIVE[lg];
+  if (!t) return LEAGUES[lg].asOf;
+  const d = new Date(t), today = d.toDateString() === new Date().toDateString();
+  return `From ESPN, updated ${today ? '' : T_DM.format(d) + ', '}${T_HM.format(d)}`;
+}
+// A club ESPN lists under an id we don't know: try its name before treating it as new
+const normName = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/&/g, ' and ').replace(/\b(fc|afc|cf|sc|fk|club|the)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+let nameIdx = null;
+function clubFromTeam(t) {
+  if (ESPN_ID[t.id]) return ESPN_ID[t.id];
+  if (!nameIdx) { nameIdx = new Map(); CLUBS.forEach(c => [c.name, c.short].forEach(n => { const k = normName(n); if (k && !nameIdx.has(k)) nameIdx.set(k, c.id); })); }
+  return nameIdx.get(normName(t.displayName)) || nameIdx.get(normName(t.shortDisplayName)) || null;
+}
+// ESPN's JSON -> rows like the saved ones, or null unless it is a full table whose numbers add up
+function parseLive(lg, j) {
+  let entries = null;
+  for (const ch of (j && Array.isArray(j.children) ? j.children : [])) {
+    const e = ch && ch.standings && ch.standings.entries;
+    if (Array.isArray(e) && (!entries || e.length > entries.length)) entries = e;
+  }
+  if (!entries || entries.length !== SAVED[lg].length) return null;
+  const val = (e, n) => { const s = Array.isArray(e.stats) ? e.stats.find(x => x && x.name === n) : null; return s && s.value != null && s.value !== '' ? Number(s.value) : NaN; };
+  const rows = entries.map((e, i) => {
+    const t = (e && e.team) || {};
+    return { t, i, rank: val(e, 'rank'), r: [clubFromTeam(t), val(e, 'gamesPlayed'), val(e, 'wins'), val(e, 'ties'), val(e, 'losses'), val(e, 'pointsFor'), val(e, 'pointsAgainst'), val(e, 'points')] };
+  });
+  for (const x of rows) {
+    const [, p, w, d, l, gf, ga, pts] = x.r;
+    if (![p, w, d, l, gf, ga, pts].every(Number.isFinite) || p !== w + d + l || Math.min(w, d, l, gf, ga) < 0) return null;
+    if (!x.r[0]) { if (!x.t.id || !x.t.displayName) return null; x.r[0] = 'espn-' + x.t.id; x.guest = { name: String(x.t.displayName), short: String(x.t.shortDisplayName || x.t.displayName) }; }
+  }
+  if (new Set(rows.map(x => x.r[0])).size !== rows.length) return null;
+  rows.sort((a, b) => (Number.isFinite(a.rank) && Number.isFinite(b.rank) ? a.rank - b.rank : 0) || a.i - b.i);
+  return rows.map(x => x.guest ? x.r.concat([x.guest]) : x.r);
+}
+function applyLive(lg, rows, t) {
+  rows.forEach(r => {
+    if (r[8] && !BY_ID[r[0]]) BY_ID[r[0]] = { id: r[0], lg, guest: true, name: r[8].name, short: r[8].short, col: ['#c9d1cd', '#e3e8e5'], owners: [] };
+    const c = BY_ID[r[0]];
+    if (lg !== 'ucl' && c && !c.guest) c.lg = lg;   // promoted or relegated since the club list was written
+  });
+  TABLES[lg] = rows.map(r => r.slice(0, 8));
+  LIVE[lg] = t;
+}
+function saveLive() {
+  try {
+    const out = {};
+    for (const lg in LIVE) out[lg] = { t: LIVE[lg], rows: TABLES[lg].map(r => { const c = BY_ID[r[0]]; return c.guest ? r.concat([{ name: c.name, short: c.short }]) : r; }) };
+    localStorage.setItem(LIVE_KEY, JSON.stringify(out));
+  } catch (e) { /* storage full or unavailable */ }
+}
+function loadSavedLive() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(LIVE_KEY) || 'null'); } catch (e) { return; }
+  if (!s || typeof s !== 'object') return;
+  for (const lg of Object.keys(ESPN_LG)) {
+    const x = s[lg];
+    if (!x || !(x.t > SAVED_AT) || !Array.isArray(x.rows) || x.rows.length !== SAVED[lg].length) continue;
+    if (!x.rows.every(r => Array.isArray(r) && r.length >= 8 && (BY_ID[r[0]] || (r[8] && r[8].name)))) continue;
+    applyLive(lg, x.rows, x.t);
+    liveTried[lg] = x.t;
+  }
+}
+// Redraw only what shows a table: the sidebar, and the standing line and sources on a club page
+function liveUpdated(lg) {
+  if (lg === sideComp) {
+    const side = $('#side'), top = side.scrollTop;
+    $('#tables').innerHTML = tableHTML(sideComp);
+    side.scrollTop = top;
+    markCurrent(currentClub);
+  }
+  const c = currentClub && BY_ID[currentClub];
+  if (c && (lg === c.lg || lg === 'ucl')) {
+    const m = $('#club-meta'); if (m) m.innerHTML = clubMeta(c);
+    const s = $('#club-sources'); if (s) s.innerHTML = clubSources(c);
+  }
+}
+async function fetchLive(lg) {
+  liveTried[lg] = Date.now();
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), 12000) : 0;
+  try {
+    const res = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${ESPN_LG[lg]}/standings`, ctl ? { signal: ctl.signal } : {});
+    if (!res.ok) return false;
+    const rows = parseLive(lg, await res.json());
+    if (!rows) return false;
+    applyLive(lg, rows, Date.now());
+    liveUpdated(lg);
+    return true;
+  } catch (e) { return false; }
+  finally { clearTimeout(timer); }
+}
+async function refreshLive() {
+  if (document.visibilityState === 'hidden') return;
+  const due = Object.keys(ESPN_LG).filter(lg => Date.now() - (liveTried[lg] || 0) >= LIVE_TTL);
+  if (!due.length) return;
+  const got = await Promise.all(due.map(fetchLive));
+  if (got.some(Boolean)) saveLive();
+}
+
 /* ======================= Top bar menu ======================= */
 const tbNav = $('#tb-nav'), tbBtn = $('#tb-btn');
 function setMenu(open) { tbNav.classList.toggle('open', open); tbBtn.setAttribute('aria-expanded', String(open)); }
@@ -2118,7 +2291,7 @@ function route() {
   const mc = location.hash.match(/^#\/club\/([a-z0-9-]+)/), ml = location.hash.match(/^#\/league\/([a-z0-9]+)/);
   hideTip(); setMenu(false);
   if (lastView === 'home') homeScroll = window.scrollY;
-  const club = mc && BY_ID[mc[1]] ? mc[1] : null;
+  const club = mc && BY_ID[mc[1]] && !BY_ID[mc[1]].guest ? mc[1] : null;
   if (club) { if (!inComp(club, comp)) comp = BY_ID[club].lg; }
   else if (ml && LEAGUES[ml[1]]) comp = ml[1];
   try { localStorage.setItem(COMP_KEY, comp); } catch (e) {}
@@ -2161,7 +2334,11 @@ if (locked()) {
 window.addEventListener('hashchange', route);
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fitDisplay(); drawCredits(); drawHist(); }, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDisplay);
+loadSavedLive();
 route();
+refreshLive();
+setInterval(refreshLive, 60e3);
+document.addEventListener('visibilitychange', refreshLive);
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => loadStadia());
 })();
 </script>
