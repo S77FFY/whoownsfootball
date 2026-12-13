@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.10
+  Who Owns Football  v1.0.11
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.10·2026-12-13·7f3ca4">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.11·2026-12-13·7f3ca5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.10">
+<meta name="app-version" content="1.0.11">
 <meta name="theme-color" content="#08251a">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
@@ -293,6 +293,33 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .hist-table td:nth-child(3),.hist-table td:nth-child(4){white-space:nowrap}
 .hist-table thead th{font-weight:600;color:var(--ink-2);font-size:12.5px;vertical-align:bottom}
 .hist-table tbody th{font-weight:600;white-space:nowrap}
+/* Scores on the home page: live games, the latest results and what's coming up */
+.home .scores h2{margin:0}
+.sc-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.sc-tv{font-size:13.5px;font-weight:600;color:var(--accent);text-underline-offset:2px}
+.sc-sec{font:700 15px/1.3 var(--sans);margin:18px 0 0}
+.sc-day{font:600 12.5px/1.3 var(--sans);color:var(--ink-2);margin:10px 0 2px}
+.sc-list{list-style:none;margin:0;padding:0;max-width:640px}   /* keeps the two teams close to the score on wide screens */
+.sc-row{display:grid;grid-template-columns:minmax(0,1fr) 4.6em minmax(0,1fr);align-items:center;gap:8px;min-height:42px;border-bottom:1px solid var(--rule);font-size:14.5px}
+.sc-row:last-child{border-bottom:0}
+.sc-team{display:flex;align-items:center;gap:7px;min-width:0;color:var(--ink);text-decoration:none}
+.sc-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-team.sc-h{justify-content:flex-end;text-align:right}
+.sc-team.win{font-weight:700}
+a.sc-team:hover span{text-decoration:underline}
+.sc-mid{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.sc-mid small{display:block;font:500 11px/1.25 var(--sans);color:var(--ink-2)}
+.sc-row.live .sc-mid small{color:#b4232b;font-weight:700}
+.sc-empty{font-size:14px;color:var(--ink-2);margin:12px 0 2px}
+/* Club news */
+.box.news{grid-column:1 / -1}
+.news-list{list-style:none;margin:8px 0 0;padding:0}
+.news-list li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);line-height:1.35}
+.news-list li:last-child{border-bottom:0}
+.news-list time{font-size:12.5px;color:var(--ink-2);padding-top:2px;font-variant-numeric:tabular-nums}
+.news-list a{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.news-list a:hover{text-decoration:underline}
+.hist-plot .bv{font-weight:700;fill:var(--ink)}
 .boxes.solo .olist,.boxes.solo .seg,.boxes.solo .seg-label,.boxes.solo .note{max-width:760px}
 
 .olist{list-style:none;margin:0;padding:0}
@@ -378,8 +405,8 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.10';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.10·2026-12-13·7f3ca4';
+const APP_VERSION = '1.0.11';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.11·2026-12-13·7f3ca5';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -1493,6 +1520,7 @@ function renderHome(lg) {
   $('#main').innerHTML = `<section class="home" aria-labelledby="home-title">
     <h1 class="home-title display" id="home-title">Who owns ${L.the}?</h1>
     <p class="lede">${esc(lede)}</p>
+    <section class="card scores" id="scores" data-lg="${lg}" aria-labelledby="h-scores">${scoresHTML(lg)}</section>
     <div class="card">
     <h2>Where the owners come from</h2>
     <p class="note">Clubs with an owner from each country holding control or at least 10%. A club with owners from two countries counts for both. Tap a country to see its clubs.</p>
@@ -1515,7 +1543,7 @@ function renderHome(lg) {
 function footer(lead = '') {
   return `<footer class="foot">
     <details class="foot-more"><summary>Sources and notes</summary><div class="foot-body">${lead}
-    <p>Tables load live from ESPN and refresh every five minutes while the page is open; each table says when it was last updated. If ESPN can’t be reached you see the last saved tables, with the date they were taken. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)}. Stakes are approximate and shown where they have been reported. For clubs outside England the site covers ownership only.</p>
+    <p>Tables load live from ESPN and refresh every five minutes while the page is open; each table says when it was last updated. If ESPN can’t be reached you see the last saved tables, with the date they were taken. Scores and club news also come from ESPN, with times in UK time. ESPN’s feed doesn’t say which UK channel shows a game, so the scores link to Live Football On TV’s listings for that. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)}. Stakes are approximate and shown where they have been reported. For clubs outside England the site covers ownership only.</p>
     <p>Squad values are Transfermarkt estimates. Shirt sponsors come from Wikipedia’s season pages; most deal values are press reports that clubs have not confirmed. Revenue and wage bills come from the clubs’ filed accounts and leave out player sales; the wage history since 2015-16 is from Salary Sport and league finishes from Wikipedia. Stadium photos load from Wikipedia and Wikimedia Commons.</p>
     </div></details>
     <canvas class="credit" data-left="${esc(CREDIT)}" data-right="v${APP_VERSION}" role="img" aria-label="${esc(CREDIT)}, version ${APP_VERSION}"></canvas>
@@ -1941,20 +1969,32 @@ function drawHist(force) {
   // Wage bill: one bar per season with published accounts
   if (hasW) {
     const YW = v => top2 + HW - v / wTop * HW;
-    s += `<text class="hl" x="0" y="${top2 - 16}">Wage bill</text>`;
+    s += `<text class="hl" x="0" y="${top2 - 26}">Wage bill</text>`;
     wTicks.forEach(v => {
       const y = YW(v);
       s += `<line class="grid${v ? '' : ' base'}" x1="${G}" x2="${W - R}" y1="${f(y)}" y2="${f(y)}"/><text class="bl" x="${G - 8}" y="${f(y + 4)}" text-anchor="end">${tickMoney(v)}</text>`;
     });
-    const bw = Math.min(24, S * .6);
+    // The bars take the club's two colours in turn, season by season, like kit stripes; a white or very pale bar
+    // gets a black outline so it still shows on the white card. Tops are fully rounded, and every bar carries its
+    // figure in millions, sized down to fit the gap between bars on a phone.
+    const club = BY_ID[currentClub], kit = [club.col[0], club.col[1] || club.col[0]];
+    const bw = Math.min(24, S * .6), cap = bw / 2, base = top2 + HW, wide = S >= 46;
+    const mLabel = v => (wide ? '£' : '') + (v >= 10 ? Math.round(v) : +v.toFixed(1)) + 'm';
+    const fs = S < 34 ? 9.5 : S < 46 ? 10.5 : 11.5;
+    let prev = null;   // the last label placed, so a neighbour that would touch it sits one line higher
     h.w.forEach((v, i) => {
       if (v == null) return;
-      const x = X(i) - bw / 2, y = YW(v), bh = top2 + HW - y, r = Math.min(4, bh, bw / 2);
-      s += `<path class="bar" d="M${f(x)} ${f(y + bh)}V${f(y + r)}Q${f(x)} ${f(y)} ${f(x + r)} ${f(y)}H${f(x + bw - r)}Q${f(x + bw)} ${f(y)} ${f(x + bw)} ${f(y + r)}V${f(y + bh)}Z"/>`;
+      const col = kit[i % 2], x = X(i) - bw / 2, y = YW(v), bh = base - y;
+      const d = bh >= cap
+        ? `M${f(x)} ${f(base)}V${f(y + cap)}A${f(cap)} ${f(cap)} 0 0 1 ${f(x + bw)} ${f(y + cap)}V${f(base)}Z`
+        : `M${f(x)} ${f(base)}V${f(y + bh)}Q${f(x)} ${f(y)} ${f(x + bh)} ${f(y)}H${f(x + bw - bh)}Q${f(x + bw)} ${f(y)} ${f(x + bw)} ${f(y + bh)}V${f(base)}Z`;
+      s += `<path class="bar" d="${d}" style="fill:${col}${lumOf(col) > .7 ? ';stroke:#000;stroke-width:1.25' : ''}"/>`;
+      const lbl = mLabel(v), half = textW(lbl, 700) * fs / 11.5 / 2;
+      let ly = y - 5;
+      if (prev && prev.right + 2 > X(i) - half && Math.abs(prev.y - ly) < fs + 1) ly = Math.min(ly, prev.y - fs - 1);
+      prev = { right: X(i) + half, y: ly };
+      s += `<text class="bv" x="${f(X(i))}" y="${f(ly)}" text-anchor="middle" style="font-size:${fs}px">${lbl}</text>`;
     });
-    let li = -1; h.w.forEach((v, i) => { if (v != null) li = i; });
-    const label = money(h.w[li]), half = textW(label, 700) / 2 + 1;
-    s += `<text class="vl" x="${f(Math.min(Math.max(X(li), G + half), W - R - half))}" y="${f(YW(h.w[li]) - 7)}" text-anchor="middle">${label}</text>`;
   }
   h.p.forEach((p, i) => { if (!narrow || i % 2 === 0) s += `<text class="xl" x="${f(X(i))}" y="${axisY}" text-anchor="middle">${seasonTick(i)}</text>`; });
   // One hit column per season covers both charts; arrow keys move between seasons
@@ -2015,7 +2055,7 @@ function renderClub(id) {
   currentClub = id;
   const english = c.lg !== 'ucl';
   const meta = clubMeta(c);
-  const boxes = english ? ownersBox(c) + squadBox(c) + sponsorBox(c) + moneyBox(c) + histBox(c) : ownersBox(c);
+  const boxes = english ? ownersBox(c) + squadBox(c) + sponsorBox(c) + moneyBox(c) + newsBox(c) + histBox(c) : ownersBox(c) + newsBox(c);
   $('#main').innerHTML = `<article class="club" style="${kitStyle(c)}" aria-labelledby="club-name">
     <canvas class="credit-top" data-center="${esc(CREDIT)}" aria-hidden="true"></canvas>
     <a class="back" href="#/league/${comp}">${esc(LEAGUES[comp].name)}</a>
@@ -2034,6 +2074,7 @@ function renderClub(id) {
   </article>`;
   showStadium(c);
   drawHist(true);
+  showNews(c);
 }
 
 /* ======================= Stadium photos from Wikipedia ======================= */
@@ -2291,6 +2332,150 @@ async function refreshLive() {
   if (got.some(Boolean)) saveLive();
 }
 
+/* ======================= Scores ======================= */
+// Live games, the latest results and the next fixtures for the competition on the home page, from ESPN's scoreboard
+// feed. ESPN only names US channels, so for UK TV the panel links to Live Football On TV's listings instead.
+const TV_PAGE = {
+  pl: 'https://www.live-footballontv.com/live-premier-league-football-on-tv.html',
+  ch: 'https://www.live-footballontv.com/live-championship-football-on-tv.html',
+  l1: 'https://www.live-footballontv.com/live-league-one-football-on-tv.html',
+  l2: 'https://www.live-footballontv.com/live-league-two-football-on-tv.html',
+  ucl: 'https://www.live-footballontv.com/live-champions-league-football-on-tv.html'
+};
+const ESPN_SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer/';
+const UK_DAY = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', day: 'numeric', month: 'short' });
+const UK_DM = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short' });
+const UK_HM = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' });
+const UK_YMD = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' });
+const ukYmd = d => UK_YMD.format(d).replace(/\D/g, '');
+const SCORES = {};      // competition -> { t, events } once loaded, events null if it failed
+let homeComp = null;    // the competition on the home page, null on a club page
+async function getJSON(url) {
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), 12000) : 0;
+  try { const res = await fetch(url, ctl ? { signal: ctl.signal } : {}); if (!res.ok) throw new Error('HTTP ' + res.status); return await res.json(); }
+  finally { clearTimeout(timer); }
+}
+const calDates = c => typeof c === 'string' ? [c] : c && Array.isArray(c.entries) ? c.entries.flatMap(calDates) : c && c.startDate ? [c.startDate] : [];
+function sbEvent(e) {
+  const comp = e && Array.isArray(e.competitions) ? e.competitions[0] : null;
+  if (!comp || !e.id || !e.date || isNaN(Date.parse(e.date))) return null;
+  const st = ((e.status || comp.status || {}).type) || {};
+  const side = ha => {
+    const x = (comp.competitors || []).find(k => k && k.homeAway === ha);
+    if (!x || !x.team) return null;
+    return { id: clubFromTeam(x.team), name: String(x.team.shortDisplayName || x.team.displayName || ''), score: x.score == null ? '' : String(x.score), win: x.winner === true };
+  };
+  const home = side('home'), away = side('away');
+  if (!home || !away) return null;
+  const state = st.state === 'in' || st.state === 'post' ? st.state : 'pre';
+  return { id: String(e.id), date: e.date, state, detail: String(st.shortDetail || st.detail || ''), off: /postpon|cancel|abandon/i.test(`${st.name || ''} ${st.detail || ''} ${st.shortDetail || ''}`), home, away };
+}
+async function loadScores(lg) {
+  const url = ESPN_SITE + ESPN_LG[lg] + '/scoreboard';
+  const first = await getJSON(url);   // today's games, and the season's match dates
+  const info = first && Array.isArray(first.leagues) ? first.leagues[0] : null;
+  const cal = [...new Set((info && Array.isArray(info.calendar) ? info.calendar : []).flatMap(calDates)
+    .map(d => String(d).slice(0, 10).replace(/-/g, '')).filter(d => /^\d{8}$/.test(d)))].sort();
+  const today = ukYmd(new Date());
+  const want = cal.filter(d => d < today).slice(-3).concat(cal.filter(d => d > today).slice(0, 3));
+  const more = await Promise.allSettled(want.map(d => getJSON(url + '?dates=' + d)));
+  const byId = new Map();
+  [first].concat(more.filter(x => x.status === 'fulfilled').map(x => x.value))
+    .forEach(j => (j && Array.isArray(j.events) ? j.events : []).forEach(raw => { const ev = sbEvent(raw); if (ev) byId.set(ev.id, ev); }));
+  return [...byId.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+}
+async function refreshScores() {
+  const lg = homeComp;
+  if (!lg || document.visibilityState === 'hidden') return;
+  const s = SCORES[lg];
+  const due = !s || Date.now() - s.t >= (s.events && s.events.some(e => e.state === 'in') ? 60e3 : 5 * 60e3);
+  if (!due || (s && s.busy)) return;
+  SCORES[lg] = Object.assign({ t: 0, events: undefined }, s, { busy: true });
+  let events = null;
+  try { events = await loadScores(lg); } catch (e) { events = s && s.events ? s.events : null; }
+  SCORES[lg] = { t: Date.now(), events };
+  const el = document.getElementById('scores');
+  if (el && el.dataset.lg === lg && homeComp === lg) el.innerHTML = scoresHTML(lg);
+}
+function scTeam(t, side) {
+  const c = t.id && BY_ID[t.id];
+  const name = `<span>${esc(c ? c.short : t.name)}</span>`, cr = c ? crest(c) : '';
+  const inner = side === 'home' ? name + cr : cr + name, cls = `sc-team ${side === 'home' ? 'sc-h' : 'sc-a'}${t.win ? ' win' : ''}`;
+  return c && !c.guest ? `<a class="${cls}" href="#/club/${c.id}" style="${kitStyle(c)}">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
+}
+function scRow(e) {
+  const score = `${esc(e.home.score)}–${esc(e.away.score)}`;
+  const mid = e.off ? `<small>${esc(e.detail || 'Postponed')}</small>`
+    : e.state === 'pre' ? UK_HM.format(new Date(e.date))
+    : `${score}<small>${esc(e.detail || (e.state === 'post' ? 'FT' : ''))}</small>`;
+  const said = e.state === 'pre' ? `kick-off ${UK_HM.format(new Date(e.date))}` : e.off ? e.detail : `${e.home.score}–${e.away.score}, ${e.detail}`;
+  return `<li class="sc-row${e.state === 'in' ? ' live' : ''}" aria-label="${esc(`${e.home.name} v ${e.away.name}, ${said}`)}">${scTeam(e.home, 'home')}<span class="sc-mid">${mid}</span>${scTeam(e.away, 'away')}</li>`;
+}
+function scDays(list, newestFirst) {
+  const days = new Map();
+  list.forEach(e => { const k = ukYmd(new Date(e.date)); if (!days.has(k)) days.set(k, []); days.get(k).push(e); });
+  const keys = [...days.keys()].sort();
+  if (newestFirst) keys.reverse();
+  return keys.map(k => `<h4 class="sc-day">${esc(UK_DAY.format(new Date(days.get(k)[0].date)))}</h4><ul class="sc-list">${days.get(k).map(scRow).join('')}</ul>`).join('');
+}
+function scoresHTML(lg) {
+  const s = SCORES[lg];
+  const head = `<div class="sc-head"><h2 id="h-scores">Scores</h2><a class="sc-tv" href="${TV_PAGE[lg]}" target="_blank" rel="noopener">Which channel? Live Football On TV</a></div>`;
+  if (!s || s.events === undefined) return head + '<p class="sc-empty">Loading scores…</p>';
+  if (!s.events) return head + '<p class="sc-empty">Scores couldn’t load from ESPN just now.</p>';
+  const live = s.events.filter(e => e.state === 'in');
+  const done = s.events.filter(e => e.state === 'post').slice(-12);
+  const next = s.events.filter(e => e.state === 'pre').slice(0, 12);
+  if (!live.length && !done.length && !next.length) return head + '<p class="sc-empty">No games in the last or next few days.</p>';
+  return head
+    + (live.length ? `<h3 class="sc-sec">Live</h3>${scDays(live)}` : '')
+    + (done.length ? `<h3 class="sc-sec">Latest results</h3>${scDays(done, true)}` : '')
+    + (next.length ? `<h3 class="sc-sec">Coming up</h3>${scDays(next)}` : '');
+}
+
+/* ======================= Club news ======================= */
+// The club's latest stories from ESPN's news feed. Transfer stories show when there are any; otherwise the latest
+// news, saying there's no transfer story. Headlines only, each linking to the story on ESPN.
+const ESPN_REV = Object.fromEntries(Object.entries(ESPN_ID).map(([e, id]) => [id, e]));
+const TRANSFER_RE = /\b(transfers?|sign(s|ed|ing)?|loan(s|ed)?|bids?|fee|swoop|joins?|joined|release clause|contract|targets?|targeted|linked|deal)\b/i;
+const NEWS = {};   // club id -> { t, items } (items null if it failed)
+function newsBox(c) {
+  if (!ESPN_REV[c.id]) return '';
+  return `<section class="box news" id="news-box" aria-labelledby="b-news"><h2 id="b-news">Transfer news</h2><p class="note">Loading the latest stories…</p></section>`;
+}
+async function loadNews(c) {
+  const eid = ESPN_REV[c.id], slug = c.lg === 'ucl' ? 'uefa.champions' : ESPN_LG[c.lg];
+  const j = await getJSON(`${ESPN_SITE}${slug}/news?team=${eid}&limit=30`);
+  const okUrl = u => typeof u === 'string' && /^https:\/\/([a-z0-9-]+\.)*espn\.(com|co\.uk)\//i.test(u);
+  return (j && Array.isArray(j.articles) ? j.articles : []).map(a => {
+    const url = a && a.links && a.links.web && a.links.web.href, cats = Array.isArray(a && a.categories) ? a.categories : [];
+    if (!a || !a.headline || !okUrl(url)) return null;
+    if (!cats.some(k => String(k.teamId || (k.team && k.team.id) || '') === String(eid))) return null;   // stories about this club
+    const text = `${a.headline} ${a.description || ''} ${cats.map(k => k.description || '').join(' ')}`;
+    return { title: String(a.headline), url, date: a.published || a.lastModified || '', transfer: TRANSFER_RE.test(text) };
+  }).filter(Boolean).sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+}
+async function showNews(c) {
+  if (!ESPN_REV[c.id]) return;
+  const n = NEWS[c.id];
+  if (!n || Date.now() - n.t > 10 * 60e3) {
+    let items = null;
+    try { items = await loadNews(c); } catch (e) { items = n ? n.items : null; }
+    NEWS[c.id] = { t: Date.now(), items };
+  }
+  const box = document.getElementById('news-box');
+  if (!box || currentClub !== c.id) return;
+  const items = NEWS[c.id].items;
+  if (!items || !items.length) { box.remove(); return; }   // nothing to show: leave no empty box behind
+  const transfers = items.filter(a => a.transfer), list = (transfers.length ? transfers : items).slice(0, 6);
+  const day = d => isNaN(Date.parse(d)) ? '' : UK_DM.format(new Date(d));
+  box.innerHTML = `<h2 id="b-news">${transfers.length ? 'Transfer news' : 'Latest news'}</h2>
+    ${transfers.length ? '' : '<p class="note">No transfer stories about the club right now.</p>'}
+    <ul class="news-list">${list.map(a => `<li><time datetime="${esc(a.date)}">${esc(day(a.date))}</time><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></li>`).join('')}</ul>
+    <p class="note">From ESPN.</p>`;
+}
+
 /* ======================= Top bar menu ======================= */
 const tbNav = $('#tb-nav'), tbBtn = $('#tb-btn');
 function setMenu(open) { tbNav.classList.toggle('open', open); tbBtn.setAttribute('aria-expanded', String(open)); }
@@ -2324,11 +2509,14 @@ function route() {
   const view = club ? 'club' : 'home';
   document.body.dataset.view = view;
   if (club) {
+    homeComp = null;
     renderClub(club); markCurrent(club);
     document.title = `${BY_ID[club].name}: who owns it | Who Owns Football`;
   } else {
     currentClub = null;
+    homeComp = comp;
     renderHome(comp); markCurrent(null);
+    refreshScores();
     document.title = `${LEAGUES[comp].name} owners | Who Owns Football`;
   }
   updateTopbar(view);
@@ -2362,8 +2550,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDisplay
 loadSavedLive();
 route();
 refreshLive();
-setInterval(refreshLive, 60e3);
-document.addEventListener('visibilitychange', refreshLive);
+setInterval(() => { refreshLive(); refreshScores(); }, 60e3);
+document.addEventListener('visibilitychange', () => { refreshLive(); refreshScores(); });
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => loadStadia());
 })();
 </script>
