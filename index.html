@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.8
+  Who Owns Football  v1.0.10
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.8·2026-12-13·7f3ca2">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.10·2026-12-13·7f3ca4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.8">
+<meta name="app-version" content="1.0.10">
 <meta name="theme-color" content="#08251a">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
@@ -90,7 +90,7 @@ button{font:inherit;color:inherit}
 .tb-nav{position:relative;min-width:0}
 .tb-btn{display:inline-flex;align-items:center;gap:9px;max-width:100%;height:38px;padding:0 14px 0 15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
 .tb-btn:hover{background:rgba(255,255,255,.2)}
-@media (max-width:340px){ .tb-btn{padding:0 11px 0 12px;gap:7px;font-size:14px} }
+@media (max-width:389.98px){ .tb-btn{padding:0 11px 0 12px;gap:7px;font-size:14px} }
 .tb-cur{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-chev{flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s ease}
 .tb-nav.open .tb-chev{transform:translateY(2px) rotate(225deg)}
@@ -101,12 +101,34 @@ button{font:inherit;color:inherit}
 .tb-list a[aria-current]{box-shadow:inset 4px 0 0 var(--ink);font-weight:700}
 .tb-list a:focus-visible{outline-color:var(--accent);outline-offset:-3px}
 .tb-list .eu{border-top:1px solid var(--rule);margin-top:6px;padding-top:6px}
-@media (min-width:900px){
-  .tb-in{display:grid;grid-template-columns:var(--aside-w) minmax(0,1fr);gap:0;padding:0}
-  .tb-word{padding-left:16px;justify-self:start}   /* lines up with the table card below */
-  .tb-nav{justify-self:end;margin-right:var(--gutter)}
+/* Buy me a coffee: a round mug button beside the menu on phones, the mug and its words at the far right on wide screens */
+.tb-coffee{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;min-width:38px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.tb-coffee:hover{background:rgba(255,255,255,.2)}
+.tb-coffee svg{display:block;flex:none;width:21px;height:21px}
+.tb-coffee span{display:none}
+@media (max-width:899.98px){
+  .tb-in{gap:8px}
+  .tb-nav{margin-left:auto}   /* the menu and the mug sit together on the right */
 }
-@media (min-width:1100px){
+@media (max-width:389.98px){
+  .tb-word{font-size:19px}
+  .tb-coffee{height:34px;min-width:34px;padding:0 6px}
+  .tb-coffee svg{width:19px;height:19px}
+  .tb-btn{height:34px}
+}
+@media (max-width:340px){ .tb-in{gap:6px} .tb-word{font-size:17px} .tb-btn{padding:0 10px 0 11px;gap:6px;font-size:13.5px} .tb-coffee{height:32px;min-width:32px;padding:0 5px} .tb-coffee svg{width:18px;height:18px} }   /* the oldest, narrowest phones */
+@media (min-width:900px){
+  .tb-in{display:grid;grid-template-columns:var(--aside-w) minmax(0,1fr) auto;gap:0;padding:0}
+  .tb-word{padding-left:16px;justify-self:start}   /* lines up with the table card below */
+  .tb-nav{justify-self:end;margin-right:10px}
+  .tb-coffee{margin-right:var(--gutter)}
+}
+@media (min-width:1160px){
+  .tb-coffee{height:52px;padding:0 4px;background:none;border:0;border-radius:0;color:rgba(255,255,255,.8);font-size:14.5px}
+  .tb-coffee:hover{background:none;color:#fff}
+}
+@media (min-width:1360px){ .tb-coffee span{display:inline} }
+@media (min-width:1160px){
   .tb-btn{display:none}
   .tb-nav{justify-self:start;margin:0 0 0 calc(var(--gutter) - 14px)}
   .tb-list{display:flex;position:static;width:auto;background:none;color:#fff;box-shadow:none;padding:0;border-radius:0}
@@ -147,8 +169,10 @@ div.trow.guest .nm{color:var(--ink-2)}
 .trow .ded{font-size:11px;color:var(--ink-2);font-weight:400}
 a.trow:hover{background:var(--wash)}
 a.trow[aria-current="page"]{background:var(--wash);box-shadow:inset 4px 0 0 var(--ink)}
-.trow.cut{border-bottom:2px solid var(--ink)}
-.league-key{padding:10px 20px 0;font-size:12.5px;color:var(--ink-2);margin:0;max-width:44ch}
+/* Where the table splits (Europe, promotion, play-offs, relegation): a fine dotted rule in place of the row line */
+.trow.cut{position:relative;border-bottom-color:transparent}
+.trow.cut::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:radial-gradient(circle,var(--ink-2) 0 .9px,rgba(78,97,88,0) 1.2px) 0 0/5px 2px repeat-x}
+.league-key{padding:10px 20px 0;font-size:11.5px;line-height:1.45;font-style:italic;color:var(--ink-2);margin:0;max-width:48ch}
 
 /* ---------- Flags ---------- */
 svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 0 0 .5px rgba(16,42,31,.28)}
@@ -334,6 +358,7 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
         <li class="eu"><a href="#/league/ucl" data-lg="ucl">Champions League</a></li>
       </ul>
     </nav>
+    <a class="tb-coffee" href="https://buymeacoffee.com/benstiffi" target="_blank" rel="noopener" aria-label="Buy me a coffee" title="Buy me a coffee" data-goatcounter-click="buymeacoffee" data-goatcounter-title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5h13v4.6a5.9 5.9 0 0 1-5.9 5.9H9.4a5.9 5.9 0 0 1-5.9-5.9Z" fill="currentColor"/><path d="M16.6 11.2h1.3a2.75 2.75 0 0 1 0 5.5h-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.6 3.4c-1 1.1-1 2.3 0 3.4M11.6 3.4c-1 1.1-1 2.3 0 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Buy me a coffee</span></a>
   </div>
 </header>
 <div class="app">
@@ -353,8 +378,8 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.8';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.8·2026-12-13·7f3ca2';
+const APP_VERSION = '1.0.10';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.10·2026-12-13·7f3ca4';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -1335,7 +1360,7 @@ const TABLES = {
 const DEDUCTIONS = { southampton: 4 };
 const LEAGUES = {
   pl:  { name:'Premier League', the:'the Premier League', inName:'the Premier League', asOf:AS_OF.pl, src:'tblPL', cuts:[4,17],
-         key:'Lines mark the top four, who qualify for the Champions League, and the bottom three, who go down.' },
+         key:'Dotted lines mark the top four, who qualify for the Champions League, and the bottom three, who go down.' },
   ch:  { name:'Championship', the:'the Championship', inName:'the Championship', asOf:AS_OF.ch, src:'tblCH', cuts:[2,8,21],
          key:'The top two go up, third to eighth go into the play-offs and the bottom three go down.' },
   l1:  { name:'League One', the:'League One', inName:'League One', asOf:AS_OF.l1, src:'tblL1', cuts:[2,6,20],
