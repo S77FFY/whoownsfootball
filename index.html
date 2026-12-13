@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.5
+  Who Owns Football  v1.0.6
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.5·2026-12-12·7f3c9f">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.6·2026-12-13·7f3ca0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.5">
+<meta name="app-version" content="1.0.6">
 <meta name="theme-color" content="#0f4a2e">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
@@ -222,6 +222,36 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 /* Clubs from outside England show the owners box on its own: as wide as the stadium card, with the text kept to a readable width */
 .boxes.solo{grid-template-columns:minmax(0,1fr)}
 .boxes.solo .box.owners{grid-column:auto}
+/* Wage bill and league finish: two charts on one season axis, drawn to the box's width */
+.box.hist{grid-column:1 / -1}
+.hist-plot{margin:14px 0 6px;min-height:240px}
+.hist-plot svg{display:block;overflow:visible;-webkit-tap-highlight-color:transparent}
+.hist-plot text{font:500 11.5px var(--sans);fill:var(--ink-2)}
+.hist-plot .hl{font-weight:700;font-size:13px;fill:var(--ink)}
+.hist-plot .vl{font-weight:700;fill:var(--ink)}
+.hist-plot .band{fill:var(--wash)}
+.hist-plot .band.alt{fill:#fff}
+.hist-plot .grid{stroke:var(--rule);stroke-width:1}
+.hist-plot .grid.base{stroke:var(--rule-2)}
+.hist-plot .ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hist-plot .dot{fill:var(--accent);stroke:#fff;stroke-width:2}
+.hist-plot .bar{fill:var(--accent)}
+.hist-plot .hc{fill:transparent;outline:none}
+.hist-plot .hc:hover,.hist-plot .hc:focus-visible{fill:rgba(16,42,31,.07)}
+.hist-plot .hc:focus-visible{stroke:var(--accent);stroke-width:2}
+.hist-table{margin-top:10px;border-top:1px solid var(--rule)}
+.hist-table summary{cursor:pointer;font-weight:600;font-size:14.5px;min-height:44px;display:flex;align-items:center;gap:9px;list-style:none}
+.hist-table summary::-webkit-details-marker{display:none}
+.hist-table summary::before{content:'';width:7px;height:7px;margin-left:2px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(-45deg);transition:transform .15s ease}
+.hist-table[open] summary::before{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){ .hist-table summary::before{transition:none} }
+.hist-scroll{overflow-x:auto}
+.hist-table table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.hist-table th,.hist-table td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.hist-table td:nth-child(3),.hist-table td:nth-child(4),.hist-table thead th:nth-child(3),.hist-table thead th:nth-child(4){text-align:right;padding-right:0;padding-left:10px}
+.hist-table td:nth-child(3),.hist-table td:nth-child(4){white-space:nowrap}
+.hist-table thead th{font-weight:600;color:var(--ink-2);font-size:12.5px;vertical-align:bottom}
+.hist-table tbody th{font-weight:600;white-space:nowrap}
 .boxes.solo .olist,.boxes.solo .seg,.boxes.solo .seg-label,.boxes.solo .note{max-width:760px}
 
 .olist{list-style:none;margin:0;padding:0}
@@ -250,7 +280,7 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .sources a{color:var(--ink-2)}
 
 /* ---------- Tooltip, footer, lock ---------- */
-.tip{position:fixed;z-index:60;left:0;top:0;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;border-radius:4px;max-width:250px;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
+.tip{white-space:pre-line;position:fixed;z-index:60;left:0;top:0;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;border-radius:4px;max-width:250px;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
 .tip.on{opacity:1;transform:none}
 .foot{margin-top:22px;padding:16px 18px 12px;background:#fff;border-radius:10px;font-size:13px;color:var(--ink-2)}
 .foot p{max-width:76ch;margin:0 0 8px}
@@ -260,7 +290,7 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .lock p{font-size:18px;max-width:30ch;margin:14px auto 0}
 .lock .display{font-size:56px}
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
-@media (forced-colors:active){ .seg span,.nat-bar,.crest{forced-color-adjust:none} }
+@media (forced-colors:active){ .seg span,.nat-bar,.crest,.hist-plot .bar,.hist-plot .dot,.hist-plot .ln{forced-color-adjust:none} }
 </style>
 <script data-goatcounter="https://s77ffy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -298,8 +328,8 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.5';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.5·2026-12-12·7f3c9f';
+const APP_VERSION = '1.0.6';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.6·2026-12-13·7f3ca0';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -1432,7 +1462,7 @@ function renderHome(lg) {
 function footer(lead = '') {
   return `<footer class="foot">${lead}
     <p>Tables from Football Web Pages, and from ESPN for the Champions League; each table shows when it was last updated. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)}. Stakes are approximate and shown where they have been reported. For clubs outside England the site covers ownership only.</p>
-    <p>Squad values are Transfermarkt estimates. Shirt sponsors come from Wikipedia’s season pages; most deal values are press reports that clubs have not confirmed. Revenue and wage bills come from each club’s latest filed accounts and leave out player sales. Stadium photos load from Wikipedia and Wikimedia Commons.</p>
+    <p>Squad values are Transfermarkt estimates. Shirt sponsors come from Wikipedia’s season pages; most deal values are press reports that clubs have not confirmed. Revenue and wage bills come from the clubs’ filed accounts and leave out player sales; the wage history since 2015-16 is from Salary Sport and league finishes from Wikipedia. Stadium photos load from Wikipedia and Wikimedia Commons.</p>
     <canvas class="credit" data-left="${esc(CREDIT)}" data-right="v${APP_VERSION}" role="img" aria-label="${esc(CREDIT)}, version ${APP_VERSION}"></canvas>
   </footer>`;
 }
@@ -1644,6 +1674,258 @@ function moneyBox(c) {
 }
 
 let currentClub = null;
+/* ======================= Wage bill and league finish, season by season ======================= */
+// p: where the club finished each season from 2015-16 to 2025-26, as division x 100 + place
+//    (1 Premier League, 2 Championship, 3 League One, 4 League Two, 5 National League, 6 National League North,
+//    7 Northern Premier League; place 0 = season declared void). From Wikipedia's season articles.
+// w: wage bill (staff costs) in £m from the club's accounts, 2015-16 to 2024-25; r: revenue on the same basis.
+//    null where the source has no figure. A wage figure under a quarter of revenue is treated as an error and left
+//    out, which removes all of Aston Villa's.
+// s: the club's finances page on Salary Sport, where the accounts figures come from.
+const HIST_FROM = 2015;
+const HIST = {
+  arsenal:{p:[102,105,106,105,108,108,105,102,102,102,101],w:[195.4,199.4,240.1,234.9,234.5,244.4,null,234.8,327.8,346.8],r:[353.5,424,403.3,395.6,344.5,328.2,null,466.7,616.6,691],s:'premier-league/arsenal-f.c.'},
+  villa:{p:[120,213,204,205,117,111,114,107,104,106,104],w:[null,null,null,null,null,null,null,null,null,null],r:[null,71.1,64.6,51.4,null,175.6,163.7,204.5,263.1,359.3],s:'premier-league/aston-villa-f.c.'},
+  bournemouth:{p:[116,109,112,114,118,206,202,115,112,109,106],w:[59.6,71.5,null,110.9,107.9,57.4,61.4,null,null,null],r:[87.9,136.5,null,131.1,95.4,71.7,53.2,null,null,null],s:'premier-league/afc-bournemouth'},
+  brentford:{p:[209,210,209,211,203,203,113,109,116,110,109],w:[null,null,null,null,null,null,68.2,98.8,114.4,130.8],r:[null,null,null,null,null,null,140.9,166.5,166.5,173.1],s:'premier-league/brentford'},
+  brighton:{p:[203,202,115,117,115,116,109,106,111,108,108],w:[null,null,77.3,101.3,102.7,108.5,114.7,127,145.6,null],r:[null,null,139.4,148.2,132.9,145.9,174.5,204.4,260.8,null],s:'premier-league/brighton-&-hove-albion'},
+  chelsea:{p:[110,101,105,103,104,104,103,112,106,104,110],w:[null,219.7,244.1,285.6,null,332.9,340.2,404,338,null],r:[null,361.3,443.4,446.7,407.4,434.9,481.3,512.5,468.5,490.9],s:'premier-league/chelsea-f.c.'},
+  coventry:{p:[308,323,406,308,301,216,212,205,209,205,201],w:[null,null,null,null,6.5,13.2,15.7,18.5,23.4,26.5],r:[null,null,6,6.3,5.1,11.8,18.1,20.4,29.3,34.1],s:'premier-league/coventry-city'},
+  palace:{p:[115,114,111,112,114,114,112,111,110,112,115],w:[null,null,117.3,119.3,127,null,123.8,129.7,132.4,145.5],r:[null,null,150.3,155.4,142.3,134.4,160,179.5,189.3,195.3],s:'premier-league/crystal-palace'},
+  everton:{p:[111,107,108,108,112,110,116,117,115,113,113],w:[null,104.7,145.5,null,null,182.6,162,159,156.6,152.1],r:[null,171.3,189.2,null,null,193.1,181,172.2,186.9,196.7],s:'premier-league/everton-f.c.'},
+  fulham:{p:[220,206,203,119,204,118,201,110,113,111,111],w:[36.1,37.1,54.3,null,72.6,113.9,90.4,139.1,null,null],r:[36,34.9,38.3,null,58,116.1,71.6,182.3,null,null],s:'premier-league/fulham'},
+  hull:{p:[204,118,218,213,224,301,219,215,207,221,206],w:[30,61.3,31.1,24.8,17.8,8.4,12.7,23.7,29.6,36.7],r:[41.9,116.9,12.3,11.2,15.1,6.9,15.4,18.1,21.2,25.8],s:'premier-league/hull-city'},
+  ipswich:{p:[207,216,212,224,311,309,311,302,202,119,202],w:[null,null,null,19.2,12.9,13.4,16.4,19.8,44.5,null],r:[null,null,null,17.9,10.6,8.1,14.4,21.8,37.3,155.4],s:'premier-league/ipswich-town'},
+  leeds:{p:[213,207,213,203,201,109,117,119,203,201,114],w:[null,null,null,null,null,null,null,145.9,null,null],r:[null,null,null,null,null,null,null,189.7,null,null],s:'premier-league/leeds-united'},
+  liverpool:{p:[108,104,104,102,101,103,102,105,103,101,105],w:[null,208.3,263.6,309.9,325.6,314.4,366.1,372.9,386.1,427.7],r:[301.8,364.5,455.1,533,489.9,487.4,594.3,593.8,613.8,702.7],s:'premier-league/liverpool-f.c.'},
+  mancity:{p:[104,103,101,101,102,101,101,101,101,103,102],w:[197.6,264.1,null,315.3,351.4,354.7,null,422.9,412.1,407.9],r:[391.8,473.4,500.5,535.2,478.4,569.8,613,712.8,715,694.1],s:'premier-league/manchester-city-f.c.'},
+  manutd:{p:[105,106,102,106,103,102,106,103,108,115,103],w:[null,null,null,324,274.2,312.4,372.5,313.8,349.5,296.1],r:[null,null,null,601.9,487.5,464.8,539.9,601.3,613.4,600.7],s:'premier-league/manchester-united-f.c.'},
+  newcastle:{p:[118,201,110,113,113,112,111,104,107,105,112],w:[74.7,112.2,null,null,null,null,170.2,185.1,218.7,null],r:[125.8,85.7,178.5,null,null,null,180,250.3,320.3,null],s:'premier-league/newcastle-united-f.c.'},
+  forest:{p:[216,221,217,209,207,217,204,116,117,107,116],w:[null,null,null,null,38.1,37.2,58.6,144.9,166.4,166.7],r:[18.4,20.8,22.7,25.3,25.3,18.4,29.7,154.8,189.6,221.7],s:'premier-league/nottingham-forest'},
+  sunderland:{p:[117,120,224,305,308,304,305,206,216,204,107],w:[81.8,82.7,46.8,null,null,null,null,25.3,30.5,52.9],r:[104.1,123.5,63.7,58.7,29.2,null,null,35.1,37.5,39.4],s:'premier-league/sunderland'},
+  spurs:{p:[103,102,103,104,106,107,104,108,105,117,117],w:[100,126.9,147.6,178.6,181.3,204.9,209.2,251.1,221.9,255.8],r:[209.8,309.7,380.7,460.7,391.9,360.4,443.4,549.6,517.8,564.9],s:'premier-league/tottenham-hotspur-f.c.'},
+  wolves:{p:[214,215,201,107,107,113,110,113,114,116,120],w:[null,null,null,92.1,94,138.6,119.9,141.3,141,161.7],r:[null,null,null,172.5,132.6,194.1,165.7,168.6,177.7,172],s:'championship/wolverhampton-wanderers-f.c.'},
+  boro:{p:[202,119,205,207,217,210,207,204,208,210,205],w:[32.4,64.9,48.7,40.1,31,27,28.4,29.6,31.4,36.4],r:[21.7,121.4,62,55.6,19.4,14.5,26.9,28.6,32.2,32.5],s:'championship/middlesbrough'},
+  wba:{p:[114,110,120,204,202,119,210,209,205,209,221],w:[71.4,79.1,92.2,46.8,null,null,null,null,42.9,37],r:[98.3,137.9,124.8,70.8,null,null,65.4,56.7,28.2,30.4],s:'championship/west-bromwich-albion'},
+  stoke:{p:[109,113,119,216,215,214,214,216,217,218,217],w:[null,null,96,57.8,null,null,37.4,30.1,34.4,33.2],r:[null,null,127.2,70.6,null,null,31.2,31.2,32.3,35.4],s:'championship/stoke-city'},
+  birmingham:{p:[210,219,219,217,220,218,220,217,222,301,210],w:[null,22.5,38.6,32.8,33.1,32.4,32.1,28.9,35.8,38.9],r:[null,17.6,19.1,23.3,22.8,13.7,18.1,19.7,29.6,36.5],s:'championship/birmingham-city'},
+  swansea:{p:[112,115,118,210,206,204,215,210,214,211,211],w:[null,null,null,null,null,null,null,26.6,29.1,null],r:[null,null,null,null,null,null,null,22,21.9,22.7],s:'championship/swansea-city'},
+  southampton:{p:[106,108,117,116,111,115,115,120,204,120,204],w:[81.5,108.3,109.3,null,null,112.6,112.9,120.5,78.2,113.3],r:[121.1,178.3,148.4,null,null,157.1,150.6,145.5,84,157.5],s:'championship/southampton-f.c.'},
+  sheffutd:{p:[311,301,210,202,109,120,205,202,120,203,213],w:[null,null,null,null,null,null,null,48,63.4,45.7],r:[null,null,null,null,null,null,null,63.9,137.6,79.3],s:'championship/sheffield-united-f.c.'},
+  qpr:{p:[212,218,216,219,213,209,211,220,218,215,215],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,41.9,34.2,null,12.6,36.4,34.3,26.7,31.4],s:'championship/queens-park-rangers'},
+  wrexham:{p:[508,513,510,504,519,508,502,501,402,302,207],w:[null,null,null,null,null,null,4,6.9,11,null],r:[2.1,2.6,2.4,4.1,null,null,6,10.5,26.7,33.3],s:'championship/wrexham'},
+  portsmouth:{p:[406,401,308,304,305,308,310,308,301,216,218],w:[null,null,null,null,8.1,7.9,7.9,null,null,null],r:[null,null,8.9,11.6,11.3,7.4,11.9,null,null,null],s:'championship/portsmouth'},
+  blackburn:{p:[215,222,302,215,211,215,208,207,219,207,220],w:[25.3,22,16.8,22.4,25.6,25.7,25.4,25.8,25.4,28.2],r:[22,14.9,9,16.7,13.5,14.5,16.6,21,21.4,23.7],s:'championship/blackburn-rovers'},
+  westham:{p:[107,111,113,110,116,106,107,114,109,114,118],w:[null,null,106.6,118.9,114,128.5,134.4,135.3,159,null],r:[142.1,183.3,175.3,190.7,138.6,192.1,251.8,235.4,268.2,226.1],s:'championship/west-ham-united-f.c.'},
+  norwich:{p:[119,208,214,201,120,201,120,213,206,213,209],w:[null,55.1,null,null,88.9,null,null,null,null,null],r:[null,90.1,null,null,null,null,null,null,null,null],s:'championship/norwich-city'},
+  bolton:{p:[224,302,221,223,323,403,309,305,303,308,305],w:[null,null,null,null,null,null,10.3,12.8,16.1,18.5],r:[null,null,null,null,9.3,6.2,13.8,19.4,21.3,20.5],s:'championship/bolton-wanderers'},
+  charlton:{p:[222,313,306,303,222,307,313,310,316,304,219],w:[14.1,11.1,10.2,null,12.2,null,11,10.2,12,15.4],r:[12.1,7.6,7.3,7.9,15.4,null,9.8,9.8,8.8,11.2],s:'championship/charlton-athletic'},
+  millwall:{p:[304,306,208,221,208,211,209,208,213,208,203],w:[null,null,null,null,18.9,20.8,null,null,25,28.6],r:[null,null,null,null,16.4,12.5,null,null,21.4,23.9],s:'championship/millwall'},
+  cardiff:{p:[208,212,202,118,205,208,218,221,212,224,302],w:[null,null,48.4,53.5,35.5,33.3,29.1,22.1,29.7,38.8],r:[null,null,34.8,125.2,46,55.2,20,26.7,23.2,25.8],s:'championship/cardiff-city'},
+  lincoln:{p:[513,501,407,401,316,305,317,311,307,311,301],w:[null,null,4,4.9,null,null,null,5.9,6.9,7.5],r:[null,null,5.3,5.4,null,null,null,6.5,7,8.5],s:'championship/lincoln-city'},
+  bristol:{p:[218,217,211,208,212,219,217,214,211,206,212],w:[null,20.9,27.3,30.6,33.5,35.3,null,30.3,34.9,35.9],r:[null,20.5,26,30.3,27.2,16.7,null,29.7,42.4,40.3],s:'championship/bristol-city'},
+  watford:{p:[113,117,114,111,119,202,119,211,215,214,216],w:[null,null,null,null,null,null,null,48.7,33,null],r:[94.4,123.9,128.9,147.7,null,57.1,128.1,66.2,57.6,null],s:'championship/watford'},
+  burnley:{p:[201,116,107,115,110,117,118,201,119,202,119],w:[null,null,null,86.6,null,85.9,92,57.6,93.4,82.3],r:[null,null,null,137.8,null,115.1,123.4,64.9,133.6,71.7],s:'championship/burnley-f.c.'},
+  derby:{p:[205,209,206,206,210,221,223,307,302,219,208],w:[null,null,null,null,null,null,null,17.2,22,31.3],r:[null,null,null,null,null,null,null,20.4,19.4,31.9],s:'championship/derby-county'},
+  preston:{p:[211,211,207,214,209,213,213,212,210,220,214],w:[10.6,null,15,19.7,null,23.4,24.6,null,22,null],r:[10.6,null,13.3,13.8,null,11.9,13.8,null,16.9,null],s:'championship/preston-north-end'},
+  stockport:{p:[609,608,605,601,508,503,501,404,401,303,303],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  huddersfield:{p:[219,205,116,120,218,220,203,218,223,310,309],w:[null,null,62.6,64.2,30.3,24.6,20.3,null,null,null],r:[null,null,125.2,119.3,52.7,44.5,31.4,null,null,null],s:'league-one/huddersfield-town'},
+  oxford:{p:[402,308,316,312,304,306,308,319,305,217,222],w:[null,null,null,null,null,null,null,null,null,null],r:[5.1,7,null,null,6.6,6,6.9,null,null,null],s:'league-one/oxford-united'},
+  luton:{p:[411,404,402,301,219,212,206,203,118,222,307],w:[null,null,null,null,14,14.1,null,null,null,39.5],r:[null,null,null,7.7,15,12.7,null,null,null,132.3],s:'league-one/luton-town'},
+  leicester:{p:[101,112,109,109,105,105,108,118,201,118,223],w:[null,null,111.1,142.7,147.8,182.7,171.3,205.8,107.2,null],r:[null,null,158.9,178.4,149.9,226.2,214.6,177.3,105.3,null],s:'league-one/leicester-city'},
+  bradford:{p:[305,305,311,324,409,415,414,406,409,403,304],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,5,7.1,8.5,8.6,8.7],s:'league-one/bradford-city'},
+  sheffwed:{p:[206,204,215,212,216,224,304,303,220,212,224],w:[19.3,29.3,42.4,36.4,33.5,24.3,12.4,15.8,21.8,null],r:[22,23.4,25.2,22.8,20.9,11.6,16.4,19.3,26.3,null],s:'league-one/sheffield-wednesday'},
+  cambridge:{p:[409,411,412,421,416,402,314,320,318,323,403],w:[null,null,null,null,null,null,4.1,4.9,6,6.7],r:[null,5.2,null,null,null,null,7.7,7.1,8.3,9.2],s:'league-one/cambridge-united'},
+  orient:{p:[408,424,513,501,417,411,413,401,311,306,320],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,4.7,4.3,5.6,5.9,7.7,9.4],s:'league-one/leyton-orient'},
+  reading:{p:[217,203,220,220,214,207,221,222,317,307,312],w:[30.8,27.9,null,null,37.6,32.2,25.3,null,15.8,12.4],r:[25.8,36.7,null,null,17.8,13.8,16.9,null,10,9.8],s:'league-one/reading'},
+  plymouth:{p:[405,402,307,321,403,318,307,301,221,223,308],w:[null,null,null,2.7,4.8,4.8,6,9.1,16.8,21.2],r:[null,null,null,3.1,7,5.7,11.3,14.7,25.6,28.8],s:'league-one/plymouth-argyle'},
+  mkdons:{p:[223,312,323,403,319,313,303,321,404,419,402],w:[null,5.3,5.3,4.4,null,5,4.5,5.8,5.2,7.5],r:[null,6.6,5.6,4.2,null,3.9,6.5,7,5.7,5.6],s:'league-one/milton-keynes-dons'},
+  stevenage:{p:[418,410,416,410,423,414,421,402,309,314,306],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  wycombe:{p:[413,409,403,317,303,222,306,309,310,305,311],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  burton:{p:[302,220,223,309,312,316,316,315,320,320,317],w:[null,null,10,6.1,4.1,4.2,5,4.8,5.4,8.2],r:[4.2,11.4,12.9,6.7,4.8,3.3,5.8,6.2,6.4,6.4],s:'league-one/burton-albion'},
+  mansfield:{p:[412,412,408,404,421,416,407,408,403,317,310],w:[null,null,null,4.5,5.1,null,null,null,null,null],r:[null,null,null,4.3,5.7,null,null,null,null,null],s:'league-one/mansfield-town'},
+  wimbledon:{p:[407,315,318,320,320,319,323,421,410,405,319],w:[null,null,null,null,null,3.4,null,null,null,null],r:[null,null,5.1,null,null,5,8.1,7.3,8.7,9.8],s:'league-one/afc-wimbledon'},
+  wigan:{p:[301,223,301,218,223,320,301,224,312,315,316],w:[null,null,null,null,null,null,13,23.2,11.7,null],r:[null,null,null,null,null,null,8.3,15.9,9.2,null],s:'league-one/wigan-athletic'},
+  notts:{p:[417,416,405,423,503,505,505,502,414,406,405],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  doncaster:{p:[321,403,315,306,309,314,322,418,405,401,314],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  blackpool:{p:[322,407,312,310,313,303,216,223,308,309,313],w:[null,null,null,null,null,8.2,12.5,14.5,10.5,11],r:[null,null,null,null,6.6,6.9,17.8,19.7,12,10.9],s:'league-one/blackpool'},
+  peterborough:{p:[313,311,309,307,307,302,222,306,304,318,318],w:[null,null,4.8,5.3,6.2,7,9.1,7.7,7.3,8.5],r:[null,null,8.7,6.5,7.2,6.7,18.1,10.5,10.2,15.9],s:'league-one/peterborough-united'},
+  bromley:{p:[514,510,509,511,513,507,510,507,503,411,401],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,1.9,1.4,1.7,3.4,4,5.3],s:'league-one/bromley'},
+  barnsley:{p:[306,214,222,302,221,205,224,304,306,312,315],w:[null,8.6,10.6,8.1,11.1,14.4,13.1,9.3,11.3,11.5],r:[null,12.5,14,7.8,14.2,12.5,15,9.5,9,10.3],s:'league-one/barnsley'},
+  barnet:{p:[415,415,423,512,507,522,518,505,502,501,408],w:[null,null,null,null,null,null,null,null,null,null],r:[2.5,3.2,null,null,null,null,null,null,null,null],s:'league-two/barnet'},
+  salford:{p:[703,604,601,503,411,408,410,407,420,408,404],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  chesterfield:{p:[318,324,424,514,520,506,507,503,501,407,406],w:[4.6,4.3,4.1,3.2,2.7,null,3.3,3.9,5.1,6],r:[7.5,6.6,5.9,4,2.9,null,3.9,4.6,5.6,7.8],s:'league-two/chesterfield'},
+  grimsby:{p:[504,414,418,417,415,424,506,411,421,409,407],w:[1.8,2.3,null,null,null,null,null,null,null,null],r:[2.4,3.1,3.1,3.4,null,null,null,null,null,null],s:'league-two/grimsby-town'},
+  tranmere:{p:[506,502,502,406,321,407,409,412,416,420,421],w:[null,3.5,null,null,null,null,null,3.9,4.4,4.9],r:[null,5.4,4.6,6.1,6.6,4.9,5.5,5.5,6,5.8],s:'league-two/tranmere-rovers'},
+  york:{p:[424,521,611,612,602,600,605,519,520,502,501],w:[null,null,null,null,null,null,1.4,1.9,null,null],r:[2.7,null,null,null,null,null,2.4,3.8,null,null],s:'league-two/york-city'},
+  walsall:{p:[303,314,319,322,412,419,416,416,411,404,413],w:[null,3.4,3.4,4.1,3.5,null,4.2,4.5,5.1,5.9],r:[null,6.6,5.9,6.7,5.6,null,6.3,7.6,6.7,8.2],s:'league-two/walsall'},
+  gillingham:{p:[309,320,317,313,310,310,321,417,412,417,417],w:[3.5,3.5,null,null,null,null,null,4.2,6.6,6.8],r:[5.7,6.3,7,null,6.7,4.3,5.6,6.3,8.2,7.5],s:'league-two/gillingham'},
+  crewe:{p:[324,417,415,412,402,312,324,413,406,413,411],w:[null,null,null,null,null,2.9,3.9,3.9,4.1,4.3],r:[null,null,null,null,4.2,5.1,5.8,4.1,5.4,5.3],s:'league-two/crewe-alexandra'},
+  portvale:{p:[312,321,420,420,408,413,405,318,323,402,322],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  exeter:{p:[414,405,404,409,405,409,402,314,313,316,321],w:[null,null,null,null,null,null,4,4.9,5.1,null],r:[null,null,null,null,null,null,4.5,5.8,6.6,null],s:'league-two/exeter-city'},
+  fleetwood:{p:[319,304,314,311,306,315,320,313,322,414,415],w:[4.3,5.8,7.1,7,7.1,6.2,null,null,null,null],r:[4.3,5.3,6.4,5.5,4.4,4.8,7.3,null,null,null],s:'league-two/fleetwood-town'},
+  cheltenham:{p:[501,421,417,416,404,401,315,316,321,415,418],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  newport:{p:[422,422,411,407,414,405,411,415,418,422,420],w:[null,null,null,null,null,null,null,null,null,null],r:[2,2.3,3.2,4.8,3.6,3.5,3.3,3.5,null,null],s:'league-two/newport-county'},
+  accrington:{p:[404,413,401,314,317,311,312,323,417,421,416],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  rochdale:{p:[310,309,320,316,318,321,418,424,511,504,502],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  shrewsbury:{p:[320,318,303,318,315,317,318,312,319,324,419],w:[3.7,3.5,3.8,4.1,4.3,4.1,4.9,5.7,5.4,5.4],r:[6.9,4.7,6.6,5.4,5.5,3.6,6.2,6.2,6.8,7.2],s:'league-two/shrewsbury-town'},
+  bristolr:{p:[403,310,313,315,314,324,403,317,315,322,414],w:[3.5,5,5.6,null,null,null,5.4,6.5,7.9,8.9],r:[4.7,6.2,5.8,null,null,null,6.3,7.3,7.5,8.1],s:'league-two/bristol-rovers'},
+  northampton:{p:[401,316,322,415,407,322,404,403,314,319,324],w:[null,null,null,null,null,null,null,null,null,5.9],r:[null,null,null,null,null,null,null,null,null,6.8],s:'league-two/northampton-town'},
+  swindon:{p:[315,322,409,413,401,323,406,410,419,412,409],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,4.3,6.7,6,null,null],s:'league-two/swindon-town'},
+  colchester:{p:[323,408,413,408,406,420,415,420,422,410,412],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  crawley:{p:[420,419,414,419,413,412,412,422,407,321,422],w:[null,null,null,null,null,null,null,null,null,null],r:[2.6,2.8,3,3.4,null,null,null,null,null,null],s:'league-two/crawley-town'},
+  oldham:{p:[317,317,321,414,419,418,423,512,510,505,410],w:[null,null,null,null,null,null,null,null,null,null],r:[null,null,null,null,null,null,null,null,null,null]},
+  rotherham:{p:[221,224,304,222,302,223,302,219,224,313,323],w:[null,null,null,null,null,null,null,9.1,11.4,null],r:[null,null,null,13.9,9.6,12.1,9.9,15.7,19.2,10.5],s:'league-two/rotherham-united'}
+};
+const TIER = {
+  1: ['Premier League', 'the Premier League', 'Prem', 20],
+  2: ['Championship', 'the Championship', 'Champ', 24],
+  3: ['League One', 'League One', 'L1', 24],
+  4: ['League Two', 'League Two', 'L2', 24],
+  5: ['National League', 'the National League', 'NL', 24],
+  6: ['National League North', 'the National League North', 'NL North', 22],
+  7: ['Northern Premier League', 'the Northern Premier League', 'NPL', 24]
+};
+const seasonName = i => `${HIST_FROM + i}-${String(HIST_FROM + i + 1).slice(2)}`;
+const seasonTick = i => `${String(HIST_FROM + i).slice(2)}/${String(HIST_FROM + i + 1).slice(2)}`;
+const finishText = (p, sentence) => {
+  const t = TIER[Math.floor(p / 100)], q = p % 100;
+  if (!q) return `${t[0]}: season declared void`;
+  return sentence ? `${ordinal(q)} in ${t[1]}` : `${ordinal(q)}, ${t[0]}`;
+};
+function histTip(h, i) {
+  const w = i < h.w.length ? h.w[i] : undefined, r = i < h.r.length ? h.r[i] : null;
+  const cash = w === undefined ? 'No wage figure yet' : w == null ? 'No wage figure in our source'
+    : `${money(w)} on wages${r ? `, ${pct(w, r)} of revenue` : ''}`;
+  return [seasonName(i), finishText(h.p[i], true), cash].join('\n');
+}
+// Clubs whose listed wage figures were left out, and why
+const HIST_NOTE = { villa: 'The wage figures our source lists for Aston Villa are far below the club’s real wage bill, so only league finishes are shown.' };
+function histTable(h) {
+  const rows = h.p.map((p, i) => {
+    const w = i < h.w.length ? h.w[i] : null, r = i < h.r.length ? h.r[i] : null;
+    return `<tr><th scope="row">${seasonName(i)}</th><td>${finishText(p)}</td><td>${w != null ? money(w) : '–'}</td><td>${w != null && r ? pct(w, r) : '–'}</td></tr>`;
+  }).reverse().join('');
+  return `<div class="hist-scroll"><table><caption class="vh">Wage bill and league finish, season by season</caption>
+    <thead><tr><th scope="col">Season</th><th scope="col">Finish</th><th scope="col">Wage bill</th><th scope="col">Share of revenue</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+function histBox(c) {
+  const h = HIST[c.id];
+  if (!h) return '';
+  const hasW = h.w.some(v => v != null);
+  return `<section class="box hist" aria-labelledby="b-hist">
+    <h2 id="b-hist">Wage bill and league finish since 2015-16</h2>
+    <p class="figsub">${hasW ? 'What the club paid in wages each season, from its accounts, against where it finished in the English football pyramid.' : 'Where the club finished in the English football pyramid each season.'}</p>
+    <div class="hist-plot" id="hist-plot"></div>
+    <p class="note">${hasW ? 'Where a bar is missing, our source has no wage figure for that season. It has none for 2025-26 yet.' : HIST_NOTE[c.id] || 'Our source has no wage figures for this club, so only its league finishes are shown.'}</p>
+    <details class="hist-table"><summary>Season by season</summary>${histTable(h)}</details>
+  </section>`;
+}
+const niceStep = raw => { const p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+const tickMoney = v => v === 0 ? '£0' : v >= 1 ? '£' + (+v.toFixed(1)) + 'm' : '£' + Math.round(v * 1000) + 'k';
+// Two charts share one season axis: league finish (a line through the divisions) above, wage bill (bars) below.
+// They keep separate scales rather than sharing a dual axis, so neither invents a match with the other.
+let histCtx = null;
+function textW(str, wt) {
+  if (!histCtx) histCtx = document.createElement('canvas').getContext('2d');
+  histCtx.font = `${wt || 500} 11.5px ${getComputedStyle(document.documentElement).getPropertyValue('--sans').trim() || 'sans-serif'}`;
+  return histCtx.measureText(str).width;
+}
+const histRO = 'ResizeObserver' in window ? new ResizeObserver(() => drawHist()) : null;
+function drawHist(force) {
+  const host = document.getElementById('hist-plot'), h = currentClub && HIST[currentClub];
+  if (!host || !h) return;
+  const W = Math.floor(host.clientWidth);
+  if (!W || (!force && host.dataset.w === String(W))) return;
+  host.dataset.w = W;
+  if (histRO && !host.dataset.ro) { host.dataset.ro = '1'; histRO.disconnect(); histRO.observe(host); }
+  const narrow = W < 520, n = h.p.length, hasW = h.w.some(v => v != null), f = v => v.toFixed(1);
+  // League finish: one band per division the club played in, top flight at the top, each as tall as its number of clubs
+  const tiers = h.p.map(p => Math.floor(p / 100)), t0 = Math.min(...tiers), t1 = Math.max(...tiers);
+  const yLabels = [];
+  if (t0 === t1) yLabels.push('1st', ordinal(Math.round(TIER[t0][3] / 2)), ordinal(TIER[t0][3]));
+  else for (let t = t0; t <= t1; t++) yLabels.push(TIER[t][narrow ? 2 : 0]);
+  let wTop = 0; const wTicks = [];
+  if (hasW) {
+    const max = Math.max(...h.w.filter(v => v != null)), step = niceStep(max / 2.5);
+    wTop = Math.ceil(max / step) * step;
+    for (let k = 0; k * step <= wTop + step / 2; k++) wTicks.push(+(k * step).toFixed(3));
+  }
+  // The left gutter fits the longest label, so phones keep as much width as possible for the seasons
+  const G = Math.ceil(Math.max(24, ...yLabels.concat(wTicks.map(tickMoney)).map(t => textW(t)))) + 14;
+  const R = 6, S = (W - G - R) / n, X = i => G + S * (i + .5);
+  const HP = narrow ? 156 : 186, HW = narrow ? 108 : 128;
+  const top1 = 28, top2 = top1 + HP + 50, axisY = (hasW ? top2 + HW : top1 + HP) + 20, H = axisY + 6;
+  let s = '';
+  const off = {}; let places = 0;
+  for (let t = t0; t <= t1; t++) { off[t] = places; places += TIER[t][3]; }
+  const Y = p => top1 + (off[Math.floor(p / 100)] + p % 100 - .5) / places * HP;
+  s += `<text class="hl" x="0" y="${top1 - 12}">${t0 === t1 ? TIER[t0][0] + ' finish' : 'League finish'}</text>`;
+  for (let t = t0; t <= t1; t++) {
+    const y0 = top1 + off[t] / places * HP, bh = TIER[t][3] / places * HP;
+    s += `<rect class="band${(t - t0) % 2 ? ' alt' : ''}" x="${G}" y="${f(y0)}" width="${f(W - G - R)}" height="${f(bh)}"/>`;
+    if (t > t0) s += `<line class="grid" x1="${G}" x2="${W - R}" y1="${f(y0)}" y2="${f(y0)}"/>`;
+    if (t0 !== t1) s += `<text class="bl" x="${G - 8}" y="${f(y0 + bh / 2 + 4)}" text-anchor="end">${narrow ? TIER[t][2] : TIER[t][0]}</text>`;
+  }
+  if ((t1 - t0) % 2) s += `<line class="grid" x1="${G}" x2="${W - R}" y1="${f(top1 + HP)}" y2="${f(top1 + HP)}"/>`;
+  if (t0 === t1) [1, Math.round(TIER[t0][3] / 2), TIER[t0][3]].forEach(q => {
+    const y = Y(t0 * 100 + q);
+    s += `<line class="grid" x1="${G}" x2="${W - R}" y1="${f(y)}" y2="${f(y)}"/><text class="bl" x="${G - 8}" y="${f(y + 4)}" text-anchor="end">${ordinal(q)}</text>`;
+  });
+  let d = '', pen = false;
+  h.p.forEach((p, i) => { if (!(p % 100)) { pen = false; return; } d += (pen ? 'L' : 'M') + f(X(i)) + ' ' + f(Y(p)); pen = true; });
+  s += `<path class="ln" d="${d}"/>`;
+  h.p.forEach((p, i) => { if (p % 100) s += `<circle class="dot" cx="${f(X(i))}" cy="${f(Y(p))}" r="4.5"/>`; });
+  const lp = h.p[n - 1];
+  if (lp % 100) {
+    // Above the last dot unless the line arrives from above it
+    const y = Y(lp), pp = h.p[n - 2], below = pp % 100 && Y(pp) < y - 1 && y + 19 < top1 + HP + 12;
+    s += `<text class="vl" x="${f(X(n - 1) + 5)}" y="${f(below ? y + 19 : y - 11)}" text-anchor="end">${ordinal(lp % 100)}</text>`;
+  }
+  // Wage bill: one bar per season with published accounts
+  if (hasW) {
+    const YW = v => top2 + HW - v / wTop * HW;
+    s += `<text class="hl" x="0" y="${top2 - 16}">Wage bill</text>`;
+    wTicks.forEach(v => {
+      const y = YW(v);
+      s += `<line class="grid${v ? '' : ' base'}" x1="${G}" x2="${W - R}" y1="${f(y)}" y2="${f(y)}"/><text class="bl" x="${G - 8}" y="${f(y + 4)}" text-anchor="end">${tickMoney(v)}</text>`;
+    });
+    const bw = Math.min(24, S * .6);
+    h.w.forEach((v, i) => {
+      if (v == null) return;
+      const x = X(i) - bw / 2, y = YW(v), bh = top2 + HW - y, r = Math.min(4, bh, bw / 2);
+      s += `<path class="bar" d="M${f(x)} ${f(y + bh)}V${f(y + r)}Q${f(x)} ${f(y)} ${f(x + r)} ${f(y)}H${f(x + bw - r)}Q${f(x + bw)} ${f(y)} ${f(x + bw)} ${f(y + r)}V${f(y + bh)}Z"/>`;
+    });
+    let li = -1; h.w.forEach((v, i) => { if (v != null) li = i; });
+    const label = money(h.w[li]), half = textW(label, 700) / 2 + 1;
+    s += `<text class="vl" x="${f(Math.min(Math.max(X(li), G + half), W - R - half))}" y="${f(YW(h.w[li]) - 7)}" text-anchor="middle">${label}</text>`;
+  }
+  h.p.forEach((p, i) => { if (!narrow || i % 2 === 0) s += `<text class="xl" x="${f(X(i))}" y="${axisY}" text-anchor="middle">${seasonTick(i)}</text>`; });
+  // One hit column per season covers both charts; arrow keys move between seasons
+  h.p.forEach((p, i) => {
+    const t = histTip(h, i);
+    s += `<rect class="hc" x="${f(G + S * i)}" y="${top1 - 6}" width="${f(S)}" height="${f(axisY - top1 - 8)}" data-i="${i}" tabindex="${i === n - 1 ? 0 : -1}" data-tip="${esc(t)}" aria-label="${esc(t.replace(/\n/g, '. '))}"/>`;
+  });
+  const c = BY_ID[currentClub];
+  const label = `${c.name}: league finish each season from 2015-16 to 2025-26${hasW ? ', with the wage bill where published' : ''}. Use the arrow keys to move between seasons.`;
+  host.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(label)}">${s}</svg>`;
+  if (!host.dataset.kb) {
+    host.dataset.kb = '1';
+    host.addEventListener('keydown', e => {
+      const cur = e.target.closest && e.target.closest('.hc');
+      if (!cur) return;
+      const cols = host.querySelectorAll('.hc'), last = cols.length - 1;
+      let i = +cur.dataset.i;
+      if (e.key === 'ArrowRight') i = Math.min(last, i + 1); else if (e.key === 'ArrowLeft') i = Math.max(0, i - 1);
+      else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = last; else return;
+      e.preventDefault();
+      cols.forEach(r => r.setAttribute('tabindex', +r.dataset.i === i ? '0' : '-1'));
+      cols[i].focus();
+    });
+  }
+}
+
 function renderClub(id) {
   const c = BY_ID[id];
   if (!c) { location.hash = '#/'; return; }
@@ -1663,9 +1945,11 @@ function renderClub(id) {
     squadSrc.length ? `squad: ${srcList(squadSrc)}` : '',
     english && c.spons ? `sponsors: ${srcList(c.spons.src)}` : '',
     english && c.rev ? `revenue: ${srcList(c.rev.src)}` : '',
+    english && HIST[c.id] && HIST[c.id].s && HIST[c.id].w.some(v => v != null) ? `wage history: <a href="https://salarysport.com/football/${esc(HIST[c.id].s)}/finances/" target="_blank" rel="noopener">Salary Sport</a>` : '',
+    english && HIST[c.id] ? `league finishes: <a href="https://en.wikipedia.org/wiki/2025%E2%80%9326_in_English_football" target="_blank" rel="noopener">Wikipedia’s season articles</a>` : '',
     `${tableSrc.length > 1 ? 'tables' : 'table'}: ${srcList(tableSrc)}`
   ].filter(Boolean).join('; ');
-  const boxes = english ? ownersBox(c) + squadBox(c) + sponsorBox(c) + moneyBox(c) : ownersBox(c);
+  const boxes = english ? ownersBox(c) + squadBox(c) + sponsorBox(c) + moneyBox(c) + histBox(c) : ownersBox(c);
   $('#main').innerHTML = `<article class="club" style="${kitStyle(c)}" aria-labelledby="club-name">
     <canvas class="credit-top" data-center="${esc(CREDIT)}" aria-hidden="true"></canvas>
     <a class="back" href="#/league/${comp}">${esc(LEAGUES[comp].name)}</a>
@@ -1683,6 +1967,7 @@ function renderClub(id) {
     ${footer(`<p class="sources">Sources. ${sources}.</p>`)}
   </article>`;
   showStadium(c);
+  drawHist(true);
 }
 
 /* ======================= Stadium photos from Wikipedia ======================= */
@@ -1874,7 +2159,7 @@ if (locked()) {
   return;
 }
 window.addEventListener('hashchange', route);
-let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fitDisplay(); drawCredits(); }, 120); });
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fitDisplay(); drawCredits(); drawHist(); }, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDisplay);
 route();
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => loadStadia());
