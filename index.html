@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.13
+  Who Owns Football  v1.0.14
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.13·2026-12-14·7f3ca7">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.14·2026-12-14·7f3ca8">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.13">
+<meta name="app-version" content="1.0.14">
 <meta name="theme-color" content="#08251a">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
@@ -267,10 +267,7 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 /* A box stretched to its neighbour's height keeps its heading and figures at the top and its details at the foot */
 .box.flow{display:flex;flex-direction:column}
 .box.flow > .grow{flex:1 0 0}
-/* Shirt sponsor: the name beside a shirt drawn in the club colours */
-.spons-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px}
-.shirt{display:block;width:clamp(78px,27cqi,118px);height:auto}
-.shirt text{font-family:var(--display);font-weight:700}
+
 /* Clubs from outside England show the owners box on its own: as wide as the stadium card, with the text kept to a readable width */
 .boxes.solo{grid-template-columns:minmax(0,1fr)}
 .boxes.solo .box.owners{grid-column:auto}
@@ -416,8 +413,8 @@ a.sc-team:hover span{text-decoration:underline}
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.13';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.13·2026-12-14·7f3ca7';
+const APP_VERSION = '1.0.14';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.14·2026-12-14·7f3ca8';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -1729,59 +1726,6 @@ function squadBox(c) {
   return `<section class="box squad flow" aria-labelledby="b-squad"><div class="flow-top"><h2 id="b-squad">Cost of the squad</h2>${body}</div><span class="grow" aria-hidden="true"></span>${foot}</section>`;
 }
 
-/* The shirt in the sponsor box: a plain shirt in the club's two colours with the sponsor's name across the chest
-   in the site's own type. It is not the real kit: no crest, no maker's mark and no sponsor logo. */
-const SHIRT_TEXT_W = 50;   // widest a line of the sponsor's name may run, in drawing units (the chest is 62 across)
-const contrastOf = (a, b) => { const x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-// Split the name into one to three lines, choosing the split that lets the letters be largest
-function shirtLines(name) {
-  const w = name.split(/\s+/).filter(Boolean), cap = [13, 11, 9.5];
-  let best = null;
-  for (let n = 1; n <= Math.min(3, w.length); n++) {
-    let pick = null;
-    const tryIt = parts => { const longest = Math.max(...parts.map(p => p.length)); if (!pick || longest < pick.longest) pick = { parts, longest }; };
-    if (n === 1) tryIt([w.join(' ')]);
-    else if (n === 2) for (let i = 1; i < w.length; i++) tryIt([w.slice(0, i).join(' '), w.slice(i).join(' ')]);
-    else for (let i = 1; i < w.length - 1; i++) for (let j = i + 1; j < w.length; j++) tryIt([w.slice(0, i).join(' '), w.slice(i, j).join(' '), w.slice(j).join(' ')]);
-    const fs = Math.min(cap[n - 1], SHIRT_TEXT_W / (pick.longest * .5));
-    if (!best || fs > best.fs * 1.08) best = { lines: pick.parts, fs };
-  }
-  return best;
-}
-function shirtSVG(c) {
-  const raw = ((c.spons && c.spons.shirt) || '').trim(), name = /^none\b/i.test(raw) ? '' : raw;
-  const body = c.col[0], trim = c.col[1], light = lumOf(body) > .7;
-  // The name prints in the second colour where it reads clearly, otherwise in white or near-black
-  const ink = contrastOf(trim, body) >= 4.5 ? trim : contrastOf('#ffffff', body) >= contrastOf('#14181a', body) ? '#ffffff' : '#14181a';
-  const g = 'shg-' + c.id;
-  const shape = 'M46 6Q60 22 74 6L93 11.5Q98 13 101 17L114 37L103 50L91.5 41.5L91 105Q60 108.5 29 105L28.5 41.5L17 50L6 37L19 17Q22 13 27 11.5Z';
-  let text = '';
-  if (name) {
-    const { lines, fs } = shirtLines(name), lh = fs * 1.12;
-    text = lines.map((l, i) => `<text x="60" y="${r3(60 + (i - (lines.length - 1) / 2) * lh)}" font-size="${r3(fs)}" text-anchor="middle" dominant-baseline="central" fill="${ink}" data-max="${SHIRT_TEXT_W}">${esc(l)}</text>`).join('');
-  }
-  return `<svg class="shirt" viewBox="0 0 120 112" aria-hidden="true">`
-    + `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>`
-    // inside of the back of the neck, then the back collar
-    + `<path d="M46 6Q60 10.5 74 6Q60 22 46 6Z" fill="${body}"/><path d="M46 6Q60 10.5 74 6Q60 22 46 6Z" fill="#000" fill-opacity=".32"/>`
-    + `<path d="M46 6Q60 10.5 74 6" fill="none" stroke="${trim}" stroke-width="2.2" stroke-linecap="round"/>`
-    + `<path d="${shape}" fill="${body}"/>`
-    // cuffs, front collar and sleeve seams
-    + `<path d="M114 37L103 50L99.4 47.3L111.5 33.2ZM6 37L17 50L20.6 47.3L8.5 33.2Z" fill="${trim}"/>`
-    + `<path d="M46 6Q60 22 74 6" fill="none" stroke="${trim}" stroke-width="3.4" stroke-linecap="round"/>`
-    + `<path d="M27 11.8Q31.5 27 28.5 41.5M93 11.8Q88.5 27 91.5 41.5" fill="none" stroke="#000" stroke-opacity=".16" stroke-width=".9"/>`
-    + `<path d="${shape}" fill="url(#${g})"/>${text}`
-    + `<path d="${shape}" fill="none" stroke="#000" stroke-opacity="${light ? 1 : .3}" stroke-width="${light ? 1.25 : 1}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
-}
-// After the page is drawn: squeeze any line of the name that runs wider than the chest
-function fitShirt() {
-  document.querySelectorAll('.shirt text').forEach(t => {
-    const max = +t.dataset.max || SHIRT_TEXT_W; let w = 0;
-    try { w = t.getComputedTextLength(); } catch (e) { return; }
-    if (w > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
-  });
-}
-
 function sponsorBox(c) {
   const s = c.spons;
   const name = s.shirt ? `<p class="sponsor-name">${esc(s.shirt)}</p>` : `<p class="sponsor-name none">No shirt sponsor</p>`;
@@ -1790,7 +1734,7 @@ function sponsorBox(c) {
   if (s.sleeve) kv.push(`<dt>Sleeve</dt><dd>${esc(s.sleeve)}${s.sleeveVal ? `<small>${esc(s.sleeveVal)}</small>` : ''}</dd>`);
   if (s.kit) kv.push(`<dt>Kit maker</dt><dd>${esc(s.kit)}</dd>`);
   return `<section class="box sponsor flow" aria-labelledby="b-spons"><div class="flow-top"><h2 id="b-spons">Shirt sponsor</h2>
-    <div class="spons-top"><div>${name}${val}</div>${shirtSVG(c)}</div>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div>
+    ${name}${val}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div>
     <span class="grow" aria-hidden="true"></span><dl class="kv" style="margin-top:12px">${kv.join('')}</dl></section>`;
 }
 
@@ -2136,7 +2080,6 @@ function renderClub(id) {
     <div class="boxes${english ? '' : ' solo'}">${boxes}</div>
     ${footer(`<p class="sources" id="club-sources">${clubSources(c)}</p>`)}
   </article>`;
-  fitShirt();
   showStadium(c);
   drawHist(true);
   showNews(c);
