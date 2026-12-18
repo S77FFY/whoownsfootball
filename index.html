@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.15
+  Who Owns Football  v1.0.16
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.15·2026-12-15·7f3ca9">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.16·2026-12-18·7f3caa">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.15">
+<meta name="app-version" content="1.0.16">
 <meta name="theme-color" content="#08251a">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
@@ -327,6 +327,10 @@ a.sc-team:hover span{text-decoration:underline}
 .sc-mid small{display:block;font:500 11px/1.25 var(--sans);color:var(--ink-2)}
 .sc-row.live .sc-mid small{color:#b4232b;font-weight:700}
 .sc-empty{font-size:14px;color:var(--ink-2);margin:12px 0 2px}
+/* UK TV channels: a line under the game, across the row */
+.sc-ch{grid-column:1 / -1;justify-self:center;display:flex;align-items:center;gap:6px;margin:-3px 0 8px;font:500 12.5px/1.3 var(--sans);color:var(--ink-2);text-align:center}
+.sc-ch svg{flex:none}
+.sc-note{font-size:12px;line-height:1.4;color:var(--ink-2);margin:14px 0 0}
 /* Club news */
 .box.news{grid-column:1 / -1}
 .news-list{list-style:none;margin:8px 0 0;padding:0}
@@ -421,8 +425,8 @@ a.sc-team:hover span{text-decoration:underline}
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.15';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.15·2026-12-15·7f3ca9';
+const APP_VERSION = '1.0.16';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.16·2026-12-18·7f3caa';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -2419,8 +2423,9 @@ async function refreshLive() {
 }
 
 /* ======================= Scores ======================= */
-// Live games, the latest results and the next fixtures for the competition on the home page, from ESPN's scoreboard
-// feed. ESPN only names US channels, so for UK TV the panel links to Live Football On TV's listings instead.
+// Live games, the latest results and the next 7 days of fixtures for the competition on the home page, from ESPN's
+// scoreboard feed. ESPN only names US channels, so UK channels come from TheSportsDB via tv.json (see TV below),
+// and the panel still links to Live Football On TV's listings for anything not listed there.
 const TV_PAGE = {
   pl: 'https://www.live-footballontv.com/live-premier-league-football-on-tv.html',
   ch: 'https://www.live-footballontv.com/live-championship-football-on-tv.html',
@@ -2450,21 +2455,85 @@ function sbEvent(e) {
   const side = ha => {
     const x = (comp.competitors || []).find(k => k && k.homeAway === ha);
     if (!x || !x.team) return null;
-    return { id: clubFromTeam(x.team), name: String(x.team.shortDisplayName || x.team.displayName || ''), score: x.score == null ? '' : String(x.score), win: x.winner === true };
+    return { id: clubFromTeam(x.team), name: String(x.team.shortDisplayName || x.team.displayName || ''), full: String(x.team.displayName || ''), score: x.score == null ? '' : String(x.score), win: x.winner === true };
   };
   const home = side('home'), away = side('away');
   if (!home || !away) return null;
   const state = st.state === 'in' || st.state === 'post' ? st.state : 'pre';
   return { id: String(e.id), date: e.date, state, detail: String(st.shortDetail || st.detail || ''), off: /postpon|cancel|abandon/i.test(`${st.name || ''} ${st.detail || ''} ${st.shortDetail || ''}`), home, away };
 }
+const scUntil = () => ukYmd(new Date(Date.now() + 7 * 864e5));   // the last day "Coming up" covers
+
+/* ======================= TV ======================= */
+// UK TV channels from TheSportsDB. The "TV listings" GitHub Action in the site's repo fetches the next week's
+// listings every 6 hours and publishes them as tv.json on the repo's tv-listings branch, which is read from here.
+const TV_DATA = 'https://raw.githubusercontent.com/S77FFY/whoownsfootball/tv-listings/tv.json';
+const TV = { t: 0, events: [], busy: false };
+const TV_LG = new Set(['pl', 'ch', 'l1', 'l2', 'ucl']);
+async function loadTV() {
+  if (TV.busy || Date.now() - TV.t < 30 * 60e3) return;
+  TV.busy = true;
+  try {
+    const j = await getJSON(TV_DATA);
+    const ok = x => x && TV_LG.has(x.lg) && typeof x.t === 'string' && !isNaN(Date.parse(x.t))
+      && typeof x.h === 'string' && typeof x.a === 'string' && Array.isArray(x.ch);
+    TV.events = (j && Array.isArray(j.events) ? j.events : []).filter(ok).slice(0, 800);
+  } catch (e) { /* keep the last listings; the panel works without them */ }
+  finally { TV.t = Date.now(); TV.busy = false; }
+}
+// Team names differ between ESPN and TheSportsDB ("Man City", "Manchester City"), so a listing matches a game when
+// it's the same competition and day and both teams share words; the best match wins, and a tie matches nothing.
+const TV_SKIP = new Set(['fc', 'afc', 'cf', 'sc', 'ac', 'the', 'de', 'and', 'club']);
+const TV_SAME = { utd: 'united', man: 'manchester', spurs: 'tottenham', wolves: 'wolverhampton', nottm: 'nottingham', sheff: 'sheffield',
+  qpr: 'queens', mk: 'milton', psg: 'paris', internazionale: 'inter', munchen: 'munich' };
+const TV_WEAK = new Set(['city', 'united', 'town', 'county', 'rovers', 'athletic', 'wanderers', 'albion', 'rangers', 'real', 'sporting']);
+const tvWords = (...names) => new Set(names.join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ')
+  .split(/[^a-z0-9]+/).filter(w => w && !TV_SKIP.has(w)).map(w => TV_SAME[w] || w));
+// Shared words score 1, or a half for common ones like "City"; a team only counts as matching if a distinctive word is shared
+const tvScore = (a, b) => { let s = 0, strong = false; a.forEach(w => { if (b.has(w)) { if (TV_WEAK.has(w)) s += .5; else { s += 1; strong = true; } } }); return strong ? s : 0; };
+// The broadcasters worth naming: TV channels first (no UHD duplicates), streaming services only if that's all there is
+const TV_MAIN = /^(sky sports|tnt sports|bbc|itv|stv|s4c|channel 4|channel 5|prime video|amazon prime|premier sports)/i;
+const TV_ALT = /^(now|sky go|hbo max|discovery\+|disney\+|apple tv|dazn)/i;
+function tvPick(ch) {
+  const names = [...new Set(ch.map(s => String(s).trim()).filter(s => s && s.length < 60))];
+  const main = names.filter(s => TV_MAIN.test(s) && !/\b(ultra ?hd|uhd|4k)\b/i.test(s)).sort((x, y) => /main event/i.test(y) - /main event/i.test(x));
+  return (main.length ? main : names.filter(s => TV_ALT.test(s))).slice(0, 2);
+}
+// Two channels from the same broadcaster name it once: "Sky Sports Main Event and Premier League"
+const tvLabel = ch => {
+  const m = ch.length > 1 && ch[0].match(/^(sky sports|tnt sports)\s+/i);
+  return m && ch[1].toLowerCase().startsWith(m[0].toLowerCase()) ? `${ch[0]} and ${ch[1].slice(m[0].length)}` : ch.join(', ');
+};
+// Which listing goes with which game: same competition and day, both teams matching, and each the other's best match,
+// so a game that isn't on TV never borrows the channel of another game that day
+let TV_ROWS = new Map();   // ESPN game id -> channels to show
+function tvAssign(lg, games) {
+  const out = new Map();
+  if (!TV.events.length) return out;
+  const sideWords = t => { const c = t.id && BY_ID[t.id]; return tvWords(t.full || '', t.name, c ? c.name : '', c ? c.short : ''); };
+  const G = games.map(e => ({ e, day: ukYmd(new Date(e.date)), H: sideWords(e.home), A: sideWords(e.away) }));
+  const L = TV.events.filter(x => x.lg === lg).map(x => ({ x, day: ukYmd(new Date(x.t)), H: tvWords(x.h), A: tvWords(x.a) }));
+  const score = (l, g) => { if (l.day !== g.day) return 0; const hs = tvScore(l.H, g.H), as = tvScore(l.A, g.A); return hs && as ? hs + as : 0; };
+  for (const l of L) {
+    let best = null, second = 0;
+    for (const g of G) { const v = score(l, g); if (!v) continue; if (!best || v > best.v) { second = best ? best.v : 0; best = { v, g }; } else if (v > second) second = v; }
+    if (!best || best.v === second) continue;                                // nothing matches, or two games match equally
+    if (L.some(m => m !== l && score(m, best.g) >= best.v)) continue;         // the game fits another listing as well or better
+    out.set(best.g.e.id, tvPick(l.x.ch));
+  }
+  return out;
+}
+const TV_ICON = '<svg viewBox="0 0 16 14" width="15" height="13" aria-hidden="true"><rect x="1" y="3.2" width="14" height="9.8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.2 1l2.8 2.2L10.8 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 async function loadScores(lg) {
   const url = ESPN_SITE + ESPN_LG[lg] + '/scoreboard';
   const first = await getJSON(url);   // today's games, and the season's match dates
   const info = first && Array.isArray(first.leagues) ? first.leagues[0] : null;
   const cal = [...new Set((info && Array.isArray(info.calendar) ? info.calendar : []).flatMap(calDates)
     .map(d => String(d).slice(0, 10).replace(/-/g, '')).filter(d => /^\d{8}$/.test(d)))].sort();
-  const today = ukYmd(new Date());
-  const want = cal.filter(d => d < today).slice(-3).concat(cal.filter(d => d > today).slice(0, 3));
+  const today = ukYmd(new Date()), until = scUntil();
+  const ahead = cal.filter(d => d > today && d <= until);
+  const want = cal.filter(d => d < today).slice(-3).concat((ahead.length ? ahead : cal.filter(d => d > today).slice(0, 1)).slice(0, 8));
   const more = await Promise.allSettled(want.map(d => getJSON(url + '?dates=' + d)));
   const byId = new Map();
   [first].concat(more.filter(x => x.status === 'fulfilled').map(x => x.value))
@@ -2479,7 +2548,7 @@ async function refreshScores() {
   if (!due || (s && s.busy)) return;
   SCORES[lg] = Object.assign({ t: 0, events: undefined }, s, { busy: true });
   let events = null;
-  try { events = await loadScores(lg); } catch (e) { events = s && s.events ? s.events : null; }
+  try { [events] = await Promise.all([loadScores(lg), loadTV()]); } catch (e) { events = s && s.events ? s.events : null; }
   SCORES[lg] = { t: Date.now(), events };
   const el = document.getElementById('scores');
   if (el && el.dataset.lg === lg && homeComp === lg) el.innerHTML = scoresHTML(lg);
@@ -2490,20 +2559,23 @@ function scTeam(t, side) {
   const inner = side === 'home' ? name + cr : cr + name, cls = `sc-team ${side === 'home' ? 'sc-h' : 'sc-a'}${t.win ? ' win' : ''}`;
   return c && !c.guest ? `<a class="${cls}" href="#/club/${c.id}" style="${kitStyle(c)}">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
 }
-function scRow(e) {
+function scRow(e, lg) {
   const score = `${esc(e.home.score)}–${esc(e.away.score)}`;
+  const ch = (e.state !== 'post' && !e.off && TV_ROWS.get(e.id)) || [];
   const mid = e.off ? `<small>${esc(e.detail || 'Postponed')}</small>`
     : e.state === 'pre' ? UK_HM.format(new Date(e.date))
     : `${score}<small>${esc(e.detail || (e.state === 'post' ? 'FT' : ''))}</small>`;
   const said = e.state === 'pre' ? `kick-off ${UK_HM.format(new Date(e.date))}` : e.off ? e.detail : `${e.home.score}–${e.away.score}, ${e.detail}`;
-  return `<li class="sc-row${e.state === 'in' ? ' live' : ''}" aria-label="${esc(`${e.home.name} v ${e.away.name}, ${said}`)}">${scTeam(e.home, 'home')}<span class="sc-mid">${mid}</span>${scTeam(e.away, 'away')}</li>`;
+  const on = ch.length ? `, on ${ch.join(' or ')}` : '';
+  return `<li class="sc-row${e.state === 'in' ? ' live' : ''}" aria-label="${esc(`${e.home.name} v ${e.away.name}, ${said}${on}`)}">${scTeam(e.home, 'home')}<span class="sc-mid">${mid}</span>${scTeam(e.away, 'away')}`
+    + (ch.length ? `<span class="sc-ch" aria-hidden="true">${TV_ICON}${esc(tvLabel(ch))}</span>` : '') + '</li>';
 }
-function scDays(list, newestFirst) {
+function scDays(list, newestFirst, lg) {
   const days = new Map();
   list.forEach(e => { const k = ukYmd(new Date(e.date)); if (!days.has(k)) days.set(k, []); days.get(k).push(e); });
   const keys = [...days.keys()].sort();
   if (newestFirst) keys.reverse();
-  return keys.map(k => `<h4 class="sc-day">${esc(UK_DAY.format(new Date(days.get(k)[0].date)))}</h4><ul class="sc-list">${days.get(k).map(scRow).join('')}</ul>`).join('');
+  return keys.map(k => `<h4 class="sc-day">${esc(UK_DAY.format(new Date(days.get(k)[0].date)))}</h4><ul class="sc-list">${days.get(k).map(e => scRow(e, lg)).join('')}</ul>`).join('');
 }
 function scoresHTML(lg) {
   const s = SCORES[lg];
@@ -2512,12 +2584,15 @@ function scoresHTML(lg) {
   if (!s.events) return head + '<p class="sc-empty">Scores couldn’t load from ESPN just now.</p>';
   const live = s.events.filter(e => e.state === 'in');
   const done = s.events.filter(e => e.state === 'post').slice(-12);
-  const next = s.events.filter(e => e.state === 'pre').slice(0, 12);
+  const pre = s.events.filter(e => e.state === 'pre'), until = scUntil();
+  const week = pre.filter(e => ukYmd(new Date(e.date)) <= until);
+  const next = (week.length ? week : pre.filter(e => ukYmd(new Date(e.date)) === ukYmd(new Date((pre[0] || {}).date || 0)))).slice(0, 60);
   if (!live.length && !done.length && !next.length) return head + '<p class="sc-empty">No games in the last or next few days.</p>';
-  return head
-    + (live.length ? `<h3 class="sc-sec">Live</h3>${scDays(live)}` : '')
-    + (done.length ? `<h3 class="sc-sec">Latest results</h3>${scDays(done, true)}` : '')
-    + (next.length ? `<h3 class="sc-sec">Coming up</h3>${scDays(next)}` : '');
+  TV_ROWS = tvAssign(lg, live.concat(next));
+  const body = (live.length ? `<h3 class="sc-sec">Live</h3>${scDays(live, false, lg)}` : '')
+    + (done.length ? `<h3 class="sc-sec">Latest results</h3>${scDays(done, true, lg)}` : '')
+    + (next.length ? `<h3 class="sc-sec">Coming up</h3>${scDays(next, false, lg)}` : '');
+  return head + body + (body.includes('class="sc-ch"') ? '<p class="sc-note">UK TV channels from TheSportsDB, where they’re listed.</p>' : '');
 }
 
 /* ======================= Club news ======================= */
