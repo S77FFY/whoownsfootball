@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.21
+  Who Owns Football  v1.0.23
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.21·2026-12-19·7f3caf">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.23·2026-12-19·7f3cb1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.21">
+<meta name="app-version" content="1.0.23">
 <meta name="theme-color" content="#08251a">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
@@ -290,6 +290,11 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .sq-pn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sq-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* what the phone layout leaves out, still read out */
 .sq-key{font-size:12.5px;line-height:1.45;color:var(--ink-2);margin:2px 0 0}
+/* The manager, above the squad: name with flag, nationality, and contract and pay where they're known */
+.sq-mgr{margin:0 0 18px}
+.sq-mgr .kv{max-width:440px}   /* the width of one squad column on desktop */
+.sq-mgr .mfl{font-weight:400;margin-right:6px}
+.sq-mgr .kv-q{font-size:12.5px}
 .sq-table abbr{text-decoration:none}
 /* Phones (a narrow box): no Nationality column at all, the flag sits by the name, and the figure columns are tighter */
 .sq-narrow .sq-pl{gap:6px;padding-right:6px}
@@ -366,6 +371,36 @@ a.sc-team:hover span{text-decoration:underline}
 .sc-ch{grid-column:1 / -1;justify-self:center;display:flex;align-items:center;gap:6px;margin:-3px 0 8px;font:500 12.5px/1.3 var(--sans);color:var(--ink-2);text-align:center}
 .sc-ch svg{flex:none}
 .sc-note{font-size:12px;line-height:1.4;color:var(--ink-2);margin:14px 0 0}
+/* the score opens the scorers and red cards */
+.sc-x{font:inherit;font-weight:700;line-height:1.15;color:inherit;background:none;border:0;margin:0;padding:3px 0;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sc-x:hover{background:var(--wash)}
+.sc-x small::after{content:"";display:inline-block;width:5px;height:5px;margin-left:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);vertical-align:2px;transition:transform .15s}
+.sc-x[aria-expanded="true"] small::after{transform:rotate(-135deg);vertical-align:-1px}
+@media (prefers-reduced-motion:reduce){ .sc-x small::after{transition:none} }
+.sc-more{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) 4.6em minmax(0,1fr);gap:8px;margin:-2px 0 10px;font-size:13px;line-height:1.35;color:var(--ink-2)}
+.sc-more[hidden]{display:none}
+.sc-more ul{list-style:none;margin:0;padding:0;min-width:0}
+.sc-more .sx-h{text-align:right}
+.sc-more li{margin:2px 0}
+.sc-more li span{white-space:nowrap}
+.sx-card{display:inline-block;width:8px;height:11px;border-radius:1.5px;background:#d2232a;vertical-align:-1px;margin-right:5px}
+.sc-comp{color:var(--ink)}   /* the competition, ahead of the date, in the cups and internationals card */
+.sc-fl{flex:none;font-size:15px;line-height:1}   /* a national team's flag, where a club has its crest */
+/* The table as it stands, while games are on: the games above the table, arrows for moves, playing sides marked */
+.league-head .asof.lt{color:#b4232b;font-weight:600}
+.league-head .asof.lt::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#b4232b;vertical-align:1px;animation:lt-pulse 1.6s ease-in-out infinite}
+@keyframes lt-pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){ .league-head .asof.lt::before{animation:none} }
+.lt-games{padding:2px 20px 8px 12px;border-bottom:1px solid var(--rule-2)}
+.lt-h{font:700 13px/1.3 var(--sans);color:#b4232b;margin:10px 0 0}
+.lt-games .sc-list{max-width:none}
+.lt-games .sc-row{min-height:38px;font-size:14px}
+.trow .pos{position:relative}
+.trow .mv{position:absolute;left:-7px;top:50%;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent}
+.trow .mv.up{border-bottom:6px solid #15a05a;margin-top:-4px}
+.trow .mv.down{border-top:6px solid #b4232b;margin-top:-2px}
+.trow.on{box-shadow:inset 3px 0 0 #b4232b}
+.trow.on .pos{color:#b4232b;font-weight:700}
 /* Club news */
 .box.news{grid-column:1 / -1}
 .news-list{list-style:none;margin:8px 0 0;padding:0}
@@ -460,8 +495,8 @@ a.sc-team:hover span{text-decoration:underline}
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.21';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.21·2026-12-19·7f3caf';
+const APP_VERSION = '1.0.23';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.23·2026-12-19·7f3cb1';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -582,6 +617,10 @@ const SRC = {
   wAEK:    ['Wikipedia, AEK Athens', 'https://en.wikipedia.org/wiki/AEK_Athens_F.C.'],
   wFEY:    ['Wikipedia, Feyenoord', 'https://en.wikipedia.org/wiki/Feyenoord'],
   wSAB:    ['Wikipedia, Sabah FK', 'https://en.wikipedia.org/wiki/Sabah_FC_(Azerbaijan)'],
+  eplMgr:  ['EPLNews, Premier League managers 2026/27', 'https://eplnews.com/premier-league-managers/'],
+  fwPay:   ['Football Whispers, what the 2026-27 Premier League managers earn', 'https://footballwhispers.com/blog/highest-paid-managers-2026-27-premier-league-and-what-they-earn/'],
+  pfsaPay: ['PFSA, the highest-paid football managers in the world', 'https://thepfsa.co.uk/highest-paid-football-managers-in-the-world/'],
+  wNTFC:   ['Wikipedia, Northampton Town', 'https://en.wikipedia.org/wiki/Northampton_Town_F.C.'],
 };
 
 /* ======================= Flags (drawn, no images) ======================= */
@@ -1510,6 +1549,134 @@ const PLAYER_FIX = {
   }
 };
 
+/* Managers. The name is read live from the club's Wikipedia infobox, so a new manager shows up without an update here,
+   and the nationality from the first line of the manager's own Wikipedia article. Contract and pay below are shown only
+   while the manager named with them is still the one Wikipedia gives. Pay figures are media estimates: clubs don't
+   publish them. Checked 19 Dec 2026. */
+const CLUB_WIKI = {
+  arsenal:'Arsenal F.C.', villa:'Aston Villa F.C.', bournemouth:'AFC Bournemouth', brentford:'Brentford F.C.',
+  brighton:'Brighton & Hove Albion F.C.', chelsea:'Chelsea F.C.', coventry:'Coventry City F.C.', palace:'Crystal Palace F.C.',
+  everton:'Everton F.C.', fulham:'Fulham F.C.', hull:'Hull City A.F.C.', ipswich:'Ipswich Town F.C.', leeds:'Leeds United F.C.',
+  liverpool:'Liverpool F.C.', mancity:'Manchester City F.C.', manutd:'Manchester United F.C.', newcastle:'Newcastle United F.C.',
+  forest:'Nottingham Forest F.C.', sunderland:'Sunderland A.F.C.', spurs:'Tottenham Hotspur F.C.',
+  wolves:'Wolverhampton Wanderers F.C.', boro:'Middlesbrough F.C.', wba:'West Bromwich Albion F.C.', stoke:'Stoke City F.C.',
+  birmingham:'Birmingham City F.C.', swansea:'Swansea City A.F.C.', southampton:'Southampton F.C.', sheffutd:'Sheffield United F.C.',
+  qpr:'Queens Park Rangers F.C.', wrexham:'Wrexham A.F.C.', portsmouth:'Portsmouth F.C.', blackburn:'Blackburn Rovers F.C.',
+  westham:'West Ham United F.C.', norwich:'Norwich City F.C.', bolton:'Bolton Wanderers F.C.', charlton:'Charlton Athletic F.C.',
+  millwall:'Millwall F.C.', cardiff:'Cardiff City F.C.', lincoln:'Lincoln City F.C.', bristol:'Bristol City F.C.', watford:'Watford F.C.',
+  burnley:'Burnley F.C.', derby:'Derby County F.C.', preston:'Preston North End F.C.',
+  stockport:'Stockport County F.C.', huddersfield:'Huddersfield Town A.F.C.', oxford:'Oxford United F.C.', luton:'Luton Town F.C.',
+  leicester:'Leicester City F.C.', bradford:'Bradford City A.F.C.', sheffwed:'Sheffield Wednesday F.C.', cambridge:'Cambridge United F.C.',
+  orient:'Leyton Orient F.C.', reading:'Reading F.C.', plymouth:'Plymouth Argyle F.C.', mkdons:'Milton Keynes Dons F.C.',
+  stevenage:'Stevenage F.C.', wycombe:'Wycombe Wanderers F.C.', burton:'Burton Albion F.C.', mansfield:'Mansfield Town F.C.',
+  wimbledon:'AFC Wimbledon', wigan:'Wigan Athletic F.C.', notts:'Notts County F.C.', doncaster:'Doncaster Rovers F.C.',
+  blackpool:'Blackpool F.C.', peterborough:'Peterborough United F.C.', bromley:'Bromley F.C.', barnsley:'Barnsley F.C.',
+  barnet:'Barnet F.C.', salford:'Salford City F.C.', chesterfield:'Chesterfield F.C.', grimsby:'Grimsby Town F.C.',
+  tranmere:'Tranmere Rovers F.C.', york:'York City F.C.', walsall:'Walsall F.C.', gillingham:'Gillingham F.C.',
+  crewe:'Crewe Alexandra F.C.', portvale:'Port Vale F.C.', exeter:'Exeter City F.C.', fleetwood:'Fleetwood Town F.C.',
+  cheltenham:'Cheltenham Town F.C.', newport:'Newport County A.F.C.', accrington:'Accrington Stanley F.C.', rochdale:'Rochdale A.F.C.',
+  shrewsbury:'Shrewsbury Town F.C.', bristolr:'Bristol Rovers F.C.', northampton:'Northampton Town F.C.', swindon:'Swindon Town F.C.',
+  colchester:'Colchester United F.C.', crawley:'Crawley Town F.C.', oldham:'Oldham Athletic A.F.C.', rotherham:'Rotherham United F.C.',
+  realmadrid:'Real Madrid CF', barcelona:'FC Barcelona', psg:'Paris Saint-Germain FC', como:'Como 1907', betis:'Real Betis',
+  dortmund:'Borussia Dortmund', sporting:'Sporting CP', galatasaray:'Galatasaray S.K. (football)', inter:'Inter Milan',
+  porto:'FC Porto', brugge:'Club Brugge KV', villarreal:'Villarreal CF', fenerbahce:'Fenerbahçe S.K. (football)',
+  bayern:'FC Bayern Munich', atletico:'Atlético Madrid', shakhtar:'FC Shakhtar Donetsk', lask:'LASK', stuttgart:'VfB Stuttgart',
+  viking:'Viking FK', napoli:'SSC Napoli', leipzig:'RB Leipzig', lille:'Lille OSC', bodo:'FK Bodø/Glimt', roma:'AS Roma',
+  lens:'RC Lens', psv:'PSV Eindhoven', slavia:'SK Slavia Prague', aek:'AEK Athens F.C.', feyenoord:'Feyenoord',
+  sabah:'Sabah FC (Azerbaijan)', slovan:'ŠK Slovan Bratislava'
+};
+// Contract and reported pay, by club. Shown only while Wikipedia still names this manager.
+const MGR_DEAL = {
+  arsenal:     { name:'Mikel Arteta',         deal:'Until 2030',                                  pay:'About £20m a year',    src:['eplMgr','fwPay'] },
+  villa:       { name:'Unai Emery',           deal:'Until 2031',                                  pay:'About £8m a year',     src:['eplMgr','fwPay'] },
+  bournemouth: { name:'Marco Rose',           deal:'Three years, from June 2026',                 pay:'About £4m a year',     src:['eplMgr','fwPay'] },
+  brentford:   { name:'Keith Andrews',        deal:'Until summer 2032',                           pay:'About £2.6m a year',   src:['eplMgr','fwPay'] },
+  brighton:    { name:'Fabian Hürzeler',      deal:'Until June 2029',                             pay:'About £2.5m a year',   src:['eplMgr','fwPay'] },
+  chelsea:     { name:'Xabi Alonso',          deal:'Four years, from July 2026',                  pay:'About £11.5m a year',  src:['eplMgr','fwPay'] },
+  coventry:    { name:'Frank Lampard',        deal:'Until 2029',                                  pay:'About £5m a year',     src:['eplMgr','fwPay'] },
+  palace:      { name:'Thomas Frank',         deal:'Until June 2029',                                                         src:['eplMgr'] },
+  everton:     { name:'David Moyes',          deal:'Until June 2027',                             pay:'About £5m a year',     src:['eplMgr','fwPay'] },
+  fulham:      { name:'Álvaro Arbeloa',       deal:'Until 2029',                                  pay:'About £2.6m a year',   src:['eplMgr','fwPay'] },
+  hull:        { name:'Sergej Jakirović',     deal:'Until summer 2028, with a club option of a year more', pay:'About £3m a year', src:['eplMgr','fwPay'] },
+  ipswich:     { name:'Gary O\'Neil',         deal:'Three years, from June 2026',                 pay:'About £2m a year',     src:['eplMgr','fwPay'] },
+  leeds:       { name:'Daniel Farke',         deal:'Until June 2027',                             pay:'About £2m a year',     src:['eplMgr','fwPay'] },
+  liverpool:   { name:'Andoni Iraola',        deal:'Two years, from June 2026 (reported)',        pay:'About £8m a year',     src:['eplMgr','fwPay'] },
+  mancity:     { name:'Enzo Maresca',         deal:'Until summer 2029',                           pay:'About £10m a year',    src:['eplMgr','fwPay'] },
+  manutd:      { name:'Mauricio Pochettino',  deal:'Until summer 2029',                           pay:'More than £5m a year', src:['eplMgr','fwPay'] },
+  newcastle:   { name:'Matthias Jaissle',     deal:'Four years, from August 2026 (reported)',     pay:'About £6m a year',     src:['eplMgr','fwPay'] },
+  forest:      { name:'Oliver Glasner',                                                          pay:'About £11.5m a year',  src:['fwPay'] },
+  sunderland:  { name:'Régis Le Bris',        deal:'Until summer 2028',                           pay:'About £2m a year',     src:['eplMgr','fwPay'] },
+  spurs:       { name:'Roberto De Zerbi',     deal:'Five years, from March 2026',                 pay:'About £8m a year',     src:['eplMgr','fwPay'] },
+  northampton: { name:'Stuart Maynard',       deal:'Two and a half years, from December 2026',                                src:['wNTFC'] },
+  atletico:    { name:'Diego Simeone',        deal:'Until 2027',                                  pay:'About £20.4m a year',  src:['pfsaPay'] },
+  realmadrid:  { name:'José Mourinho',        deal:'Three years, from June 2026',                 pay:'About £10.4m a year',  src:['pfsaPay'] },
+  psg:         { name:'Luis Enrique',         deal:'Until 2027',                                  pay:'About £10.4m a year',  src:['pfsaPay'] },
+  roma:        { name:'Gian Piero Gasperini', deal:'Until 2028',                                  pay:'About £8.1m a year',   src:['pfsaPay'] },
+  napoli:      { name:'Massimiliano Allegri', deal:'Until 2029',                                  pay:'About £7.3m a year',   src:['pfsaPay'] },
+  barcelona:   { name:'Hansi Flick',          deal:'Until 2027',                                  pay:'About £6.5m a year',   src:['pfsaPay'] }
+};
+// The word an article uses for a nationality, to the FIFA code (for the flag) and the country's name
+const DEMONYM = {
+  Afghan:['AFG','Afghanistan'], Albanian:['ALB','Albania'], Algerian:['ALG','Algeria'], American:['USA','United States'],
+  Angolan:['ANG','Angola'], Argentine:['ARG','Argentina'], Argentinian:['ARG','Argentina'], Armenian:['ARM','Armenia'],
+  Australian:['AUS','Australia'], Austrian:['AUT','Austria'], Azerbaijani:['AZE','Azerbaijan'], Belarusian:['BLR','Belarus'],
+  Belgian:['BEL','Belgium'], Beninese:['BEN','Benin'], Bolivian:['BOL','Bolivia'], Bosnian:['BIH','Bosnia and Herzegovina'],
+  Brazilian:['BRA','Brazil'], Bulgarian:['BUL','Bulgaria'], 'Burkinabé':['BFA','Burkina Faso'], Cameroonian:['CMR','Cameroon'],
+  Canadian:['CAN','Canada'], 'Cape Verdean':['CPV','Cape Verde'], Chilean:['CHI','Chile'], Chinese:['CHN','China'],
+  Colombian:['COL','Colombia'], Congolese:['COD','DR Congo'], 'Costa Rican':['CRC','Costa Rica'], Croatian:['CRO','Croatia'],
+  Cuban:['CUB','Cuba'], Cypriot:['CYP','Cyprus'], Czech:['CZE','Czech Republic'], Danish:['DEN','Denmark'], Dutch:['NED','Netherlands'],
+  Ecuadorian:['ECU','Ecuador'], Egyptian:['EGY','Egypt'], English:['ENG','England'], Estonian:['EST','Estonia'],
+  Faroese:['FRO','Faroe Islands'], Finnish:['FIN','Finland'], French:['FRA','France'], Gabonese:['GAB','Gabon'],
+  Gambian:['GAM','Gambia'], Georgian:['GEO','Georgia'], German:['GER','Germany'], Ghanaian:['GHA','Ghana'],
+  Gibraltarian:['GIB','Gibraltar'], Greek:['GRE','Greece'], Grenadian:['GRN','Grenada'], Guinean:['GUI','Guinea'],
+  Haitian:['HAI','Haiti'], Honduran:['HON','Honduras'], Hungarian:['HUN','Hungary'], Icelandic:['ISL','Iceland'],
+  Indian:['IND','India'], Iranian:['IRN','Iran'], Iraqi:['IRQ','Iraq'], Irish:['IRL','Republic of Ireland'], Israeli:['ISR','Israel'],
+  Italian:['ITA','Italy'], Ivorian:['CIV','Ivory Coast'], Jamaican:['JAM','Jamaica'], Japanese:['JPN','Japan'],
+  Kazakh:['KAZ','Kazakhstan'], Kenyan:['KEN','Kenya'], Kosovar:['KOS','Kosovo'], Latvian:['LVA','Latvia'], Lebanese:['LBN','Lebanon'],
+  Liberian:['LBR','Liberia'], Lithuanian:['LTU','Lithuania'], Luxembourgish:['LUX','Luxembourg'], Macedonian:['MKD','North Macedonia'],
+  Malian:['MLI','Mali'], Maltese:['MLT','Malta'], Mexican:['MEX','Mexico'], Moldovan:['MDA','Moldova'], Montenegrin:['MNE','Montenegro'],
+  Moroccan:['MAR','Morocco'], 'New Zealand':['NZL','New Zealand'], Nigerian:['NGA','Nigeria'], 'North Macedonian':['MKD','North Macedonia'],
+  'Northern Irish':['NIR','Northern Ireland'], Norwegian:['NOR','Norway'], Panamanian:['PAN','Panama'], Paraguayan:['PAR','Paraguay'],
+  Peruvian:['PER','Peru'], Polish:['POL','Poland'], Portuguese:['POR','Portugal'], Qatari:['QAT','Qatar'], Romanian:['ROU','Romania'],
+  Russian:['RUS','Russia'], Saudi:['KSA','Saudi Arabia'], Scottish:['SCO','Scotland'], Senegalese:['SEN','Senegal'], Serbian:['SRB','Serbia'],
+  'Sierra Leonean':['SLE','Sierra Leone'], Slovak:['SVK','Slovakia'], Slovakian:['SVK','Slovakia'], Slovene:['SVN','Slovenia'],
+  Slovenian:['SVN','Slovenia'], 'South African':['RSA','South Africa'], 'South Korean':['KOR','South Korea'], Spanish:['ESP','Spain'],
+  Swedish:['SWE','Sweden'], Swiss:['SUI','Switzerland'], Togolese:['TOG','Togo'], Trinidadian:['TRI','Trinidad and Tobago'],
+  Tunisian:['TUN','Tunisia'], Turkish:['TUR','Turkey'], Ugandan:['UGA','Uganda'], Ukrainian:['UKR','Ukraine'], Uruguayan:['URU','Uruguay'],
+  Uzbek:['UZB','Uzbekistan'], Venezuelan:['VEN','Venezuela'], Welsh:['WAL','Wales'], Zambian:['ZAM','Zambia'], Zimbabwean:['ZIM','Zimbabwe'],
+  England:['ENG','England'], Scotland:['SCO','Scotland'], Wales:['WAL','Wales'], 'Northern Ireland':['NIR','Northern Ireland']
+};
+// Nationality for managers whose Wikipedia article doesn't say it in its first line, from the 2026-27 season articles
+const MGR_NAT = {
+  'Mikel Arteta':'Spanish', 'Unai Emery':'Spanish', 'Marco Rose':'German', 'Keith Andrews':'Irish', 'Fabian Hürzeler':'German',
+  'Xabi Alonso':'Spanish', 'Frank Lampard':'English', 'Thomas Frank':'Danish', 'David Moyes':'Scottish', 'Álvaro Arbeloa':'Spanish',
+  'Sergej Jakirović':'Bosnian', 'Gary O\'Neil':'English', 'Daniel Farke':'German', 'Andoni Iraola':'Spanish', 'Enzo Maresca':'Italian',
+  'Mauricio Pochettino':'Argentine', 'Matthias Jaissle':'German', 'Oliver Glasner':'Austrian', 'Régis Le Bris':'French',
+  'Roberto De Zerbi':'Italian', 'Michael Carrick':'English', 'Pierre Sage':'French',
+  'Chris Davies':'Welsh', 'Tony Mowbray':'English', 'Steven Schumacher':'English', 'Michael Skubala':'English', 'Nicky Hayen':'Belgian',
+  'Brian Barry-Murphy':'Irish', 'Nathan Jones':'Welsh', 'John Eustace':'English', 'Kim Hellberg':'Swedish', 'Alex Neil':'Scottish',
+  'Philippe Clement':'Belgian', 'John Mousinho':'English', 'Graham Alexander':'Scottish', 'Julien Stéphan':'French', 'Chris Wilder':'English',
+  'Tonda Eckert':'German', 'Mark Robins':'English', 'Vítor Matos':'Portuguese', 'Alessio Dionisi':'Italian', 'James Morrison':'Scottish',
+  'Nuno Espírito Santo':'Portuguese', 'César Peixoto':'Portuguese', 'Phil Parkinson':'English', 'Jason Euell':'Jamaican',
+  'Johnnie Jackson':'English', 'Daniel Stendel':'German', 'Ian Evatt':'English', 'Michael Duff':'Northern Irish', 'Gary Bowyer':'English',
+  'Neil Harris':'English', 'Grant McCann':'Northern Irish', 'Martin Drury':'English', 'Russell Martin':'Scottish', 'Richie Wellens':'English',
+  'Jack Wilshere':'English', 'Nigel Clough':'English', 'Paul Warne':'English', 'Martin Paterson':'Northern Irish', 'Aaron Ramsey':'Welsh',
+  'Robbie Savage':'Welsh', 'Tom Cleverley':'English', 'Leam Richardson':'English', 'Alex Revell':'English', 'Jimmy McNulty':'Scottish',
+  'Gary Caldwell':'Scottish', 'Tom Hounsell':'English', 'Andy Woodman':'English', 'Henrik Pedersen':'Danish',
+  'John Doolan':'English', 'Dean Brennan':'Irish', 'Steve Evans':'Scottish', 'Steve Cotterill':'English', 'Paul Cook':'English',
+  'Danny Cowley':'English', 'Colin Kazim-Richards':'Turkish', 'Lee Bell':'English', 'Matt Taylor':'English', 'Matt Lawlor':'English',
+  'Gareth Ainsworth':'English', 'David Artell':'Gibraltarian', 'Hayden Mullins':'English', 'Chris Hogg':'English', 'Stuart Maynard':'English',
+  'Micky Mellon':'Scottish', 'Jon Brady':'Australian', 'Ian Watson':'English', 'Alex Bruce':'English', 'Peter Cklamovski':'Australian',
+  'Gavin Cowan':'English', 'Ian Holloway':'English', 'Darrell Clarke':'English', 'Lee Grant':'English', 'Scott Lindsey':'English',
+  'José Mourinho':'Portuguese', 'Hansi Flick':'German', 'Manuel Pellegrini':'Chilean', 'Iñigo Pérez':'Spanish', 'Diego Simeone':'Argentine',
+  'Cesc Fàbregas':'Spanish', 'Cristian Chivu':'Romanian', 'Massimiliano Allegri':'Italian', 'Gian Piero Gasperini':'Italian',
+  'Niko Kovač':'Croatian', 'Vincent Kompany':'Belgian', 'Sebastian Hoeneß':'German', 'Martín Demichelis':'Argentine', 'Luis Enrique':'Spanish',
+  'Davide Ancelotti':'Italian', 'Didier Digard':'French', 'Yannick Cahuzac':'French', 'Paulo Fonseca':'Portuguese', 'Rui Borges':'Portuguese',
+  'Francesco Farioli':'Italian', 'Okan Buruk':'Turkish', 'Dirk Kuyt':'Dutch', 'Peter Bosz':'Dutch', 'Giovanni van Bronckhorst':'Dutch',
+  'Ivan Leko':'Croatian', 'Arda Turan':'Turkish', 'Dietmar Kühbauer':'Austrian', 'Bjarte Lunde Aarsheim':'Norwegian', 'Kjetil Knutsen':'Norwegian',
+  'Jindřich Trpišovský':'Czech', 'Marko Nikolić':'Serbian', 'Valdas Dambrauskas':'Lithuanian', 'Yaya Touré':'Ivorian'
+};
+
 /* ======================= Helpers ======================= */
 const $ = (s, el = document) => el.querySelector(s);
 const BY_ID = Object.fromEntries(CLUBS.map(c => [c.id, c]));
@@ -1548,22 +1715,25 @@ function tableFlags(c) {
   return seen.map(f => flag(f, 18)).join('');
 }
 function tableHTML(lg) {
-  const L = LEAGUES[lg];
+  const L = LEAGUES[lg], lt = asItStands(lg);   // while games are on, the table as it stands
   let rows = `<div class="trow head" aria-hidden="true"><span class="pos"></span><span></span><span>Club</span><span class="own">Owners</span><span class="num">P</span><span class="num">GD</span><span class="num">Pts</span></div>`;
-  TABLES[lg].forEach((r, i) => {
+  (lt ? lt.rows : TABLES[lg]).forEach((r, i) => {
     const c = BY_ID[r[0]], gd = r[5] - r[6], pos = i + 1, dd = dedOf(r, lg), cut = L.cuts.includes(pos) ? ' cut' : '';
+    const on = !!lt && lt.playing.has(r[0]), was = lt ? lt.was.get(r[0]) : pos, mvd = was !== pos ? (pos < was ? 'up' : 'down') : '';
     const ded = dd > 0 ? `<span class="ded" title="${dd} points deducted">−${dd}</span>` : '';
-    const cells = `<span class="pos">${pos}</span>${crest(c)}<span class="nm">${esc(c.short)}</span><span class="fl">${tableFlags(c)}</span>
+    const cells = `<span class="pos">${mvd ? `<span class="mv ${mvd}" aria-hidden="true"></span>` : ''}${pos}</span>${crest(c)}<span class="nm">${esc(c.short)}</span><span class="fl">${tableFlags(c)}</span>
       <span class="num">${r[1]}</span><span class="num">${gdText(gd)}</span><span class="num pts">${r[7]}${ded}</span>`;
     // A club ESPN lists that this site has no page for yet (a new arrival next season) gets a plain row
-    if (c.guest) { rows += `<div class="trow guest${cut}" style="${kitStyle(c)}">${cells}</div>`; return; }
-    const label = `${ordinal(pos)}, ${c.name}, ${r[7]} points from ${r[1]} games, goal difference ${gd > 0 ? '+' + gd : gd}`;
-    rows += `<a class="trow${cut}" href="#/club/${c.id}" data-id="${c.id}" style="${kitStyle(c)}" aria-label="${esc(label)}">${cells}</a>`;
+    if (c.guest) { rows += `<div class="trow guest${cut}${on ? ' on' : ''}" style="${kitStyle(c)}">${cells}</div>`; return; }
+    const label = `${ordinal(pos)}${mvd ? `, ${mvd} from ${ordinal(was)}` : ''}, ${c.name}${on ? ', playing now' : ''}, ${r[7]} points from ${r[1]} games, goal difference ${gd > 0 ? '+' + gd : gd}`;
+    rows += `<a class="trow${cut}${on ? ' on' : ''}" href="#/club/${c.id}" data-id="${c.id}" style="${kitStyle(c)}" aria-label="${esc(label)}">${cells}</a>`;
   });
-  return `<section class="league" aria-labelledby="h-${lg}">
-    <div class="league-head"><h2 id="h-${lg}">${L.name}</h2><span class="asof${LIVE[lg] ? ' live' : ''}">${esc(asOfText(lg))}</span></div>
-    <div>${rows}</div>
-    <p class="league-key">${L.key}</p>
+  const asof = lt && lt.counted ? `<span class="asof lt">As it stands, ${T_HM.format(new Date(TODAY[lg].t))}</span>` : `<span class="asof${LIVE[lg] ? ' live' : ''}">${esc(asOfText(lg))}</span>`;
+  const games = lt ? `<div class="lt-games"><h3 class="lt-h">${lt.games.some(e => e.state === 'in') ? 'Live now' : 'Just finished'}</h3><ul class="sc-list">${lt.games.map(e => scRow(e, lg, NO_TV)).join('')}</ul></div>` : '';
+  return `<section class="league${lt ? ' as-it-stands' : ''}" aria-labelledby="h-${lg}">
+    <div class="league-head"><h2 id="h-${lg}">${L.name}</h2>${asof}</div>
+    ${games}<div>${rows}</div>
+    <p class="league-key">${L.key}${lt && lt.counted ? ' As it stands counts today’s games at their scores so far.' : ''}</p>
   </section>`;
 }
 const PICK = {
@@ -1617,6 +1787,7 @@ function renderHome(lg) {
     <h1 class="home-title display" id="home-title">Who owns ${L.the}?</h1>
     <p class="lede">${esc(lede)}</p>
     <section class="card scores" id="scores" data-lg="${lg}" aria-labelledby="h-scores">${scoresHTML(lg)}</section>
+    <section class="card scores" id="cups" aria-labelledby="h-cups">${cupsHTML()}</section>
     <div class="card">
     <h2>Where the owners come from</h2>
     <p class="note">Clubs with an owner from each country holding control or at least 10%. A club with owners from two countries counts for both. Tap a country to see its clubs.</p>
@@ -1633,13 +1804,14 @@ function renderHome(lg) {
     btn.setAttribute('aria-expanded', String(!open));
     document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
   }));
+  watchCups();
 }
 
 /* ======================= Footer ======================= */
 function footer(lead = '') {
   return `<footer class="foot">
     <details class="foot-more"><summary>Sources and notes</summary><div class="foot-body">${lead}
-    <p>Tables load live from ESPN and refresh every five minutes while the page is open; each table says when it was last updated. If ESPN can’t be reached you see the last saved tables, with the date they were taken. Scores and club news also come from ESPN, with times in UK time. ESPN’s feed doesn’t say which UK channel shows a game, so the scores link to Live Football On TV’s listings for that. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)}. Stakes are approximate and shown where they have been reported. For clubs outside England the site covers ownership only.</p>
+    <p>Tables load live from ESPN and refresh every five minutes while the page is open; each table says when it was last updated. If ESPN can’t be reached you see the last saved tables, with the date they were taken. Scores and club news also come from ESPN, with times in UK time. While games are on, the table shows them as it stands, counting the scores so far as if they were final until ESPN’s standings take the games in. Cup and international scores cover the FA Cup, the Carabao Cup, English clubs in Europe and the home nations. ESPN’s feed doesn’t say which UK channel shows a game, so the scores link to Live Football On TV’s listings for that. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)}. Stakes are approximate and shown where they have been reported. For clubs outside England the site covers ownership only.</p>
     <p>Squad values are Transfermarkt estimates. Shirt sponsors come from Wikipedia’s season pages; most deal values are press reports that clubs have not confirmed. Revenue and wage bills come from the clubs’ filed accounts and leave out player sales; the wage history since 2015-16 is from Salary Sport and league finishes from Wikipedia. Stadium photos load from Wikipedia and Wikimedia Commons.</p>
     </div></details>
     <canvas class="credit" data-left="${esc(CREDIT)}" data-right="v${APP_VERSION}" role="img" aria-label="${esc(CREDIT)}, version ${APP_VERSION}"></canvas>
@@ -2175,6 +2347,7 @@ function clubSources(c) {
   return 'Sources. ' + [
     `Owners: ${srcList(c.ownSrc)}`,
     squadSrc.length ? `squad: ${srcList(squadSrc)}` : '',
+    mgrSources(c),
     english && c.spons ? `sponsors: ${srcList(c.spons.src)}` : '',
     english && c.rev ? `revenue: ${srcList(c.rev.src)}` : '',
     english && FANS[c.id] ? `where the fans live: ${srcList(['yougovFans'])}` : '',
@@ -2211,6 +2384,7 @@ function renderClub(id) {
   drawHist(true);
   showNews(c);
   showSquad(c);
+  showManager(c);
 }
 
 /* ======================= Stadium photos from Wikipedia ======================= */
@@ -2433,6 +2607,7 @@ function loadSavedLive() {
 }
 // Redraw only what shows a table: the sidebar, and the standing line and sources on a club page
 function liveUpdated(lg) {
+  ltNote(lg);
   if (lg === sideComp) {
     const side = $('#side'), top = side.scrollTop;
     $('#tables').innerHTML = tableHTML(sideComp);
@@ -2501,12 +2676,28 @@ function sbEvent(e) {
   const side = ha => {
     const x = (comp.competitors || []).find(k => k && k.homeAway === ha);
     if (!x || !x.team) return null;
-    return { id: clubFromTeam(x.team), name: String(x.team.shortDisplayName || x.team.displayName || ''), full: String(x.team.displayName || ''), score: x.score == null ? '' : String(x.score), win: x.winner === true };
+    const id = clubFromTeam(x.team) || (x.team.id && BY_ID['espn-' + x.team.id] ? 'espn-' + x.team.id : null);
+    return { id, name: String(x.team.shortDisplayName || x.team.displayName || ''), full: String(x.team.displayName || ''), abbr: String(x.team.abbreviation || '').toUpperCase().slice(0, 4),
+      score: x.score == null ? '' : String(x.score), win: x.winner === true };
   };
   const home = side('home'), away = side('away');
   if (!home || !away) return null;
+  // goals and red cards from ESPN's match details, for the panel under the score
+  const tid = ha => { const x = (comp.competitors || []).find(k => k && k.homeAway === ha); return x && x.team ? String(x.team.id) : ''; };
+  const hid = tid('home'), aid = tid('away'), det = [];
+  (Array.isArray(comp.details) ? comp.details : []).forEach(d => {
+    if (!d || d.shootout === true || det.length >= 40) return;
+    const text = String((d.type && d.type.text) || '');
+    const goal = d.scoringPlay === true || (d.scoringPlay == null && /^(goal|penalty - scored|own goal)/i.test(text));
+    const red = !goal && (d.redCard === true || /red card/i.test(text));
+    const t = String((d.team && d.team.id) || ''), sd = t && t === hid ? 'h' : t && t === aid ? 'a' : '';
+    if ((!goal && !red) || !sd) return;
+    const a = Array.isArray(d.athletesInvolved) ? d.athletesInvolved[0] : null;
+    det.push({ s: sd, m: String((d.clock && d.clock.displayValue) || '').slice(0, 10), who: a ? String(a.shortName || a.displayName || '').slice(0, 40) : '',
+      red, pen: goal && (d.penaltyKick === true || /penalty/i.test(text)), og: goal && (d.ownGoal === true || /own goal/i.test(text)) });
+  });
   const state = st.state === 'in' || st.state === 'post' ? st.state : 'pre';
-  return { id: String(e.id), date: e.date, state, detail: String(st.shortDetail || st.detail || ''), off: /postpon|cancel|abandon/i.test(`${st.name || ''} ${st.detail || ''} ${st.shortDetail || ''}`), home, away };
+  return { id: String(e.id), date: e.date, state, detail: String(st.shortDetail || st.detail || ''), off: /postpon|cancel|abandon/i.test(`${st.name || ''} ${st.detail || ''} ${st.shortDetail || ''}`), home, away, det };
 }
 const scUntil = () => ukYmd(new Date(Date.now() + 7 * 864e5));   // the last day "Coming up" covers
 
@@ -2515,14 +2706,15 @@ const scUntil = () => ukYmd(new Date(Date.now() + 7 * 864e5));   // the last day
 // listings every 6 hours and publishes them as tv.json on the repo's tv-listings branch, which is read from here.
 const TV_DATA = 'https://raw.githubusercontent.com/S77FFY/whoownsfootball/tv-listings/tv.json';
 const TV = { t: 0, events: [], busy: false };
-const TV_LG = new Set(['pl', 'ch', 'l1', 'l2', 'ucl']);
+const TV_LG = new Set(['pl', 'ch', 'l1', 'l2', 'ucl', 'fac', 'efl', 'uel', 'uecl', 'int', 'other']);   // 'other': any UK listing, matched by teams and day
 async function loadTV() {
   if (TV.busy || Date.now() - TV.t < 30 * 60e3) return;
   TV.busy = true;
   try {
     const j = await getJSON(TV_DATA);
     const ok = x => x && TV_LG.has(x.lg) && typeof x.t === 'string' && !isNaN(Date.parse(x.t))
-      && typeof x.h === 'string' && typeof x.a === 'string' && Array.isArray(x.ch);
+      && typeof x.h === 'string' && typeof x.a === 'string' && Array.isArray(x.ch)
+      && !/\b(women|ladies|wfc|u\d\d|under[- ]?\d\d|youth|reserves?|futsal)\b/i.test(x.h + ' ' + x.a);   // men's first teams only
     TV.events = (j && Array.isArray(j.events) ? j.events : []).filter(ok).slice(0, 800);
   } catch (e) { /* keep the last listings; the panel works without them */ }
   finally { TV.t = Date.now(); TV.busy = false; }
@@ -2553,12 +2745,12 @@ const tvLabel = ch => {
 // Which listing goes with which game: same competition and day, both teams matching, and each the other's best match,
 // so a game that isn't on TV never borrows the channel of another game that day
 let TV_ROWS = new Map();   // ESPN game id -> channels to show
-function tvAssign(lg, games) {
+function tvAssign(lg, games, other) {
   const out = new Map();
   if (!TV.events.length) return out;
   const sideWords = t => { const c = t.id && BY_ID[t.id]; return tvWords(t.full || '', t.name, c ? c.name : '', c ? c.short : ''); };
   const G = games.map(e => ({ e, day: ukYmd(new Date(e.date)), H: sideWords(e.home), A: sideWords(e.away) }));
-  const L = TV.events.filter(x => x.lg === lg).map(x => ({ x, day: ukYmd(new Date(x.t)), H: tvWords(x.h), A: tvWords(x.a) }));
+  const L = TV.events.filter(x => x.lg === lg || (other && x.lg === 'other')).map(x => ({ x, day: ukYmd(new Date(x.t)), H: tvWords(x.h), A: tvWords(x.a) }));
   const score = (l, g) => { if (l.day !== g.day) return 0; const hs = tvScore(l.H, g.H), as = tvScore(l.A, g.A); return hs && as ? hs + as : 0; };
   for (const l of L) {
     let best = null, second = 0;
@@ -2600,22 +2792,55 @@ async function refreshScores() {
   if (el && el.dataset.lg === lg && homeComp === lg) el.innerHTML = scoresHTML(lg);
 }
 function scTeam(t, side) {
-  const c = t.id && BY_ID[t.id];
-  const name = `<span>${esc(c ? c.short : t.name)}</span>`, cr = c ? crest(c) : '';
+  const c = t.id && BY_ID[t.id], nf = !c && t.nat && canDrawFlags() ? flagEmoji(t.abbr) : '';   // a national team: its flag where a club has its crest
+  const name = `<span>${esc(c ? c.short : t.name)}</span>`, cr = c ? crest(c) : nf ? `<span class="sc-fl" aria-hidden="true">${nf}</span>` : '';
   const inner = side === 'home' ? name + cr : cr + name, cls = `sc-team ${side === 'home' ? 'sc-h' : 'sc-a'}${t.win ? ' win' : ''}`;
   return c && !c.guest ? `<a class="${cls}" href="#/club/${c.id}" style="${kitStyle(c)}">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
 }
-function scRow(e, lg) {
+function scRow(e, lg, tv) {
   const score = `${esc(e.home.score)}–${esc(e.away.score)}`;
-  const ch = (e.state !== 'post' && !e.off && TV_ROWS.get(e.id)) || [];
-  const mid = e.off ? `<small>${esc(e.detail || 'Postponed')}</small>`
+  const ch = (e.state !== 'post' && !e.off && (tv || TV_ROWS).get(e.id)) || [];
+  const inner = e.off ? `<small>${esc(e.detail || 'Postponed')}</small>`
     : e.state === 'pre' ? UK_HM.format(new Date(e.date))
     : `${score}<small>${esc(e.detail || (e.state === 'post' ? 'FT' : ''))}</small>`;
+  // a game with goals or a red card: the score opens the scorers and red cards
+  const more = !e.off && e.state !== 'pre' && Array.isArray(e.det) && e.det.length > 0, pid = more ? 'sx' + (++SX_N) : '';
+  const mid = more ? `<button class="sc-mid sc-x" type="button" data-id="${esc(e.id)}" aria-expanded="${OPEN.has(e.id)}" aria-controls="${pid}">${inner}<span class="vh"> Scorers and red cards</span></button>`
+    : `<span class="sc-mid">${inner}</span>`;
   const said = e.state === 'pre' ? `kick-off ${UK_HM.format(new Date(e.date))}` : e.off ? e.detail : `${e.home.score}–${e.away.score}, ${e.detail}`;
   const on = ch.length ? `, on ${ch.join(' or ')}` : '';
-  return `<li class="sc-row${e.state === 'in' ? ' live' : ''}" aria-label="${esc(`${e.home.name} v ${e.away.name}, ${said}${on}`)}">${scTeam(e.home, 'home')}<span class="sc-mid">${mid}</span>${scTeam(e.away, 'away')}`
-    + (ch.length ? `<span class="sc-ch" aria-hidden="true">${TV_ICON}${esc(tvLabel(ch))}</span>` : '') + '</li>';
+  return `<li class="sc-row${e.state === 'in' ? ' live' : ''}" aria-label="${esc(`${e.home.name} v ${e.away.name}, ${said}${on}`)}">${scTeam(e.home, 'home')}${mid}${scTeam(e.away, 'away')}`
+    + (ch.length ? `<span class="sc-ch" aria-hidden="true">${TV_ICON}${esc(tvLabel(ch))}</span>` : '') + (more ? scMore(e, pid) : '') + '</li>';
 }
+// The scorers and red cards under a score: each side's goals grouped by player ("V. Muñoz 40', 50'"), then red cards.
+// Shown or hidden for that game wherever it's listed, and left as they were when the scores refresh.
+const OPEN = new Set();
+let SX_N = 0;
+function scMore(e, pid) {
+  const side = s => {
+    const goals = new Map(), reds = [];
+    e.det.filter(d => d.s === s).forEach(d => {
+      if (d.red) { reds.push(d); return; }
+      const k = d.who || 'Goal';
+      if (!goals.has(k)) goals.set(k, []);
+      goals.get(k).push(d.m + (d.og ? ' og' : d.pen ? ' pen' : ''));
+    });
+    return [...goals].map(([who, ms]) => `<li>${esc(who)} <span>${esc(ms.join(', '))}</span></li>`).join('')
+      + reds.map(d => `<li><span class="sx-card" role="img" aria-label="Red card"></span>${esc(d.who)} <span>${esc(d.m)}</span></li>`).join('');
+  };
+  return `<div class="sc-more" id="${pid}"${OPEN.has(e.id) ? '' : ' hidden'}><ul class="sx-h" aria-label="${esc(e.home.name)}">${side('h')}</ul><span></span><ul class="sx-a" aria-label="${esc(e.away.name)}">${side('a')}</ul></div>`;
+}
+document.addEventListener('click', ev => {
+  const b = ev.target instanceof Element ? ev.target.closest('.sc-x') : null;
+  if (!b) return;
+  const id = b.dataset.id, open = b.getAttribute('aria-expanded') !== 'true';
+  if (open) OPEN.add(id); else OPEN.delete(id);
+  document.querySelectorAll('.sc-x').forEach(x => {
+    if (x.dataset.id !== id) return;
+    x.setAttribute('aria-expanded', String(open));
+    const p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !open;
+  });
+});
 function scDays(list, newestFirst, lg) {
   const days = new Map();
   list.forEach(e => { const k = ukYmd(new Date(e.date)); if (!days.has(k)) days.set(k, []); days.get(k).push(e); });
@@ -2638,6 +2863,217 @@ function scoresHTML(lg) {
   const body = (live.length ? `<h3 class="sc-sec">Live</h3>${scDays(live, false, lg)}` : '')
     + (done.length ? `<h3 class="sc-sec">Latest results</h3>${scDays(done, true, lg)}` : '')
     + (next.length ? `<h3 class="sc-sec">Coming up</h3>${scDays(next, false, lg)}` : '');
+  return head + body + (body.includes('class="sc-ch"') ? '<p class="sc-note">UK TV channels from TheSportsDB, where they’re listed.</p>' : '');
+}
+
+/* ======================= The table as it stands ======================= */
+// While games are on, the sidebar table counts them at their current scores, from today's games on ESPN's scoreboard.
+// ESPN's standings count finished games only, so a game is added until the standings take it in: when a game is first
+// seen (in the three hours before kick-off, or while it's on), the games each side had played are noted from standings
+// fetched in the last ten minutes, and once either count moves on, the standings have it and it's no longer added.
+const TODAY = {};                  // competition -> { t, tried, events, sig } for today's games
+const LT_BASE = new Map();         // game id -> { h, a }: games played by each side when the game was first seen
+const NO_TV = new Map();
+const LT_MAXP = lg => lg === 'ucl' ? 8 : 2 * (SAVED[lg].length - 1);   // league games a side plays; past that it's a play-off or a knockout tie
+function ltNote(lg) {
+  const t = TODAY[lg];
+  if (!t || !t.events || !LIVE[lg] || Date.now() - LIVE[lg] > 10 * 60e3) return;
+  t.events.forEach(e => {
+    if (LT_BASE.has(e.id) || e.off) return;
+    if (!(e.state === 'in' || (e.state === 'pre' && Date.parse(e.date) - Date.now() < 3 * 3600e3))) return;
+    const h = standing(e.home.id, lg), a = standing(e.away.id, lg);
+    if (h && a) LT_BASE.set(e.id, { h: h.p, a: a.p });
+  });
+}
+function asItStands(lg) {
+  const t = TODAY[lg];
+  if (!t || !t.events || Date.now() - t.t > 15 * 60e3) return null;
+  const rows = TABLES[lg].map(r => r.slice()), at = new Map(rows.map((r, i) => [r[0], i])), max = LT_MAXP(lg), games = [];
+  t.events.forEach(e => {
+    const b = LT_BASE.get(e.id), hi = at.get(e.home.id), ai = at.get(e.away.id);
+    if (!b || e.off || hi == null || ai == null || (e.state !== 'in' && e.state !== 'post')) return;
+    if (rows[hi][1] !== b.h || rows[ai][1] !== b.a || b.h >= max || b.a >= max) return;   // already in the standings, or not a league game
+    const hg = Number(e.home.score), ag = Number(e.away.score);
+    if (!Number.isInteger(hg) || !Number.isInteger(ag) || hg < 0 || ag < 0) return;
+    const add = (r, f, x) => { r[1]++; r[5] += f; r[6] += x; if (f > x) { r[2]++; r[7] += 3; } else if (f === x) { r[3]++; r[7]++; } else r[4]++; };
+    add(rows[hi], hg, ag); add(rows[ai], ag, hg);
+    games.push(e);
+  });
+  // the games to list above the table: those counted, and any other between two sides in it that's on now
+  const shown = t.events.filter(e => games.includes(e) || (!e.off && e.state === 'in' && at.has(e.home.id) && at.has(e.away.id)));
+  if (!shown.length) return null;
+  const was = new Map(TABLES[lg].map((r, i) => [r[0], i + 1]));
+  rows.sort((x, y) => y[7] - x[7] || (y[5] - y[6]) - (x[5] - x[6]) || y[5] - x[5] || was.get(x[0]) - was.get(y[0]));
+  return { rows, games: shown, counted: games.length, was, playing: new Set(shown.flatMap(e => [e.home.id, e.away.id])) };
+}
+const ltSig = lg => { const lt = asItStands(lg); return lt ? lt.games.map(e => `${e.id}:${e.home.score}-${e.away.score}:${e.state}:${e.detail}`).join('|') : ''; };
+async function refreshToday(force) {
+  const lg = sideComp;
+  if (!lg || TODAY.busy || document.visibilityState === 'hidden') return;
+  if (document.body.dataset.view === 'club' && !window.matchMedia('(min-width: 900px)').matches) return;   // the table isn't on screen
+  const t = TODAY[lg], soon = e => !e.off && (e.state === 'in' || (e.state === 'pre' && Date.parse(e.date) - Date.now() < 15 * 60e3));
+  const hot = !!(t && t.events && t.events.some(soon));
+  if (!force && t && Date.now() - t.tried < (hot ? 60e3 : 5 * 60e3)) return;
+  TODAY.busy = true;
+  try {
+    const j = await getJSON(`${ESPN_SITE}${ESPN_LG[lg]}/scoreboard?dates=${ukYmd(new Date())}`);
+    const events = (j && Array.isArray(j.events) ? j.events : []).map(sbEvent).filter(Boolean);
+    TODAY[lg] = { t: Date.now(), tried: Date.now(), events, sig: t ? t.sig : '' };
+  } catch (e) {
+    if (t) t.tried = Date.now(); else TODAY[lg] = { t: 0, tried: Date.now(), events: null, sig: '' };
+  } finally { TODAY.busy = false; }
+  ltNote(lg);
+  const now = TODAY[lg], sig = ltSig(lg);
+  if (sig !== now.sig) { now.sig = sig; if (sideComp === lg) liveUpdated(lg); }
+}
+
+/* ======================= Cups and internationals ======================= */
+// The FA Cup, the Carabao Cup, English clubs in Europe and the home nations' internationals, from ESPN's scoreboards:
+// live games, results from the last fortnight and the week ahead. Most of these scoreboards list rounds rather than
+// match days, so the days around today are asked for one at a time: a finished day never changes and is kept, the week
+// ahead is checked every three hours, and today every minute while games are on (every five otherwise).
+const CUP_COMPS = [
+  { slug: 'eng.fa', name: 'FA Cup', tv: 'fac', show: 'all' },
+  { slug: 'eng.league_cup', name: 'Carabao Cup', tv: 'efl', show: 'all' },
+  { slug: 'uefa.champions', name: 'Champions League', tv: 'ucl', show: 'eng' },
+  { slug: 'uefa.europa', name: 'Europa League', tv: 'uel', show: 'eng' },
+  { slug: 'uefa.europa.conf', name: 'Conference League', tv: 'uecl', show: 'eng' },
+  { slug: 'fifa.friendly', name: 'Friendly', tv: 'int', show: 'home' },
+  { slug: 'uefa.nations', name: 'Nations League', tv: 'int', show: 'home' },
+  { slug: 'uefa.euroq', name: 'Euro qualifier', tv: 'int', show: 'home' },
+  { slug: 'fifa.worldq.uefa', name: 'World Cup qualifier', tv: 'int', show: 'home' },
+  { slug: 'fifa.world', name: 'World Cup', tv: 'int', show: 'home' },
+  { slug: 'uefa.euro', name: 'Euros', tv: 'int', show: 'home' }
+];
+const HOME_NATIONS = new Set(['ENG', 'SCO', 'WAL', 'NIR']);
+const CUP_KEY = 'wof-cups-v1';
+const CUPS = { t: 0, busy: false, on: false, events: undefined };
+const ymdAdd = (d, n) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8) + n)).toISOString().slice(0, 10).replace(/-/g, '');
+// which games a competition shows: all of them, those with an English club, or those with a home nation
+function cupKeep(comp, e) {
+  if (comp.show === 'all') return true;
+  if (comp.show === 'eng') return [e.home.id, e.away.id].some(id => { const c = id && BY_ID[id]; return !!c && !c.guest && c.lg !== 'ucl'; });
+  return [e.home, e.away].some(t => HOME_NATIONS.has(t.abbr) || /^(england|scotland|wales|northern ireland)$/i.test(t.full));
+}
+async function loadCups(hot) {
+  let store = {};
+  try { const o = JSON.parse(localStorage.getItem(CUP_KEY) || '{}'); if (o && typeof o === 'object') store = o; } catch (e) { /* storage unavailable */ }
+  const today = ukYmd(new Date()), from = ymdAdd(today, -14), until = ymdAdd(today, 7);
+  const old = (k, ttl) => !store[k] || Date.now() - store[k].t > ttl;
+  // 1. each competition's calendar, and ESPN's nearest match day (whose games count as that day's answer)
+  await Promise.allSettled(CUP_COMPS.map(async comp => {
+    const k = comp.slug + '|cal';
+    if (!old(k, 3 * 3600e3)) return;
+    const j = await getJSON(`${ESPN_SITE}${comp.slug}/scoreboard`);
+    const info = j && Array.isArray(j.leagues) ? j.leagues[0] : null, byDay = new Map();
+    (j && Array.isArray(j.events) ? j.events : []).map(sbEvent).filter(Boolean).forEach(e => {
+      const d = ukYmd(new Date(e.date)); if (!byDay.has(d)) byDay.set(d, []); if (cupKeep(comp, e)) byDay.get(d).push(e);
+    });
+    byDay.forEach((ev, d) => { store[comp.slug + '|' + d] = { t: Date.now(), ev }; });
+    const cal = info && Array.isArray(info.calendar) ? info.calendar : [], days = !!info && info.calendarType === 'day';
+    store[k] = { t: Date.now(), day: days,
+      dates: days ? [...new Set(cal.flatMap(calDates).map(s => String(s).slice(0, 10).replace(/-/g, '')))].filter(d => /^\d{8}$/.test(d) && d >= from && d <= until) : [],
+      spans: days ? [] : cal.flatMap(c => c && Array.isArray(c.entries) ? c.entries : [c])
+        .filter(x => x && x.startDate && x.endDate && !isNaN(Date.parse(x.startDate)) && !isNaN(Date.parse(x.endDate)))
+        .map(x => [ukYmd(new Date(x.startDate)), ukYmd(new Date(x.endDate))]),
+      near: [...byDay.keys()].sort() };
+  }));
+  // 2. the days to ask for: match days from the calendar, or for a cup the rest of its latest round and any day ahead
+  //    that falls in a round. A finished day is final once it's been seen with every game over.
+  const want = [];
+  CUP_COMPS.forEach(comp => {
+    const cal = store[comp.slug + '|cal'];
+    if (!cal) return;
+    const days = new Set();
+    if (cal.day) cal.dates.forEach(d => days.add(d));
+    else {
+      const inRound = d => cal.spans.some(([s, e]) => d >= s && d <= e);
+      const past = cal.near.filter(d => d < today && d >= from), last = past[past.length - 1];
+      if (last) for (let i = 1; i <= 3; i++) { const d = ymdAdd(last, -i); if (d >= from) days.add(d); }
+      else if (cal.near.some(d => d >= today)) for (let i = 1; i <= 7; i++) { const d = ymdAdd(today, -i); if (inRound(d)) days.add(d); }   // ESPN showed today's or a later game: look back a week for the latest results
+      for (let i = 0; i <= 7; i++) { const d = ymdAdd(today, i); if (inRound(d)) days.add(d); }
+    }
+    days.forEach(d => {
+      const k = comp.slug + '|' + d, got = store[k], ev = got && Array.isArray(got.ev) ? got.ev : null;
+      const done = ev && d < today && ev.every(e => e.state === 'post' || e.off);
+      // today: every minute while games are on, every five on a match day, every half hour when there's nothing on
+      const ttl = d < today ? 30 * 60e3 : d === today ? (ev && !ev.length ? 30 * 60e3 : hot ? 60e3 : 5 * 60e3) : 3 * 3600e3;
+      if (!done && old(k, ttl)) want.push([comp, d]);
+    });
+  });
+  // 3. ask, six at a time
+  for (let i = 0; i < want.length; i += 6) await Promise.allSettled(want.slice(i, i + 6).map(async ([comp, d]) => {
+    const j = await getJSON(`${ESPN_SITE}${comp.slug}/scoreboard?dates=${d}`);
+    store[comp.slug + '|' + d] = { t: Date.now(), ev: (j && Array.isArray(j.events) ? j.events : []).map(sbEvent).filter(e => e && cupKeep(comp, e)) };
+  }));
+  // 4. drop days that have passed out of the window, and keep the rest for next time
+  Object.keys(store).forEach(k => { const d = k.split('|')[1]; if (/^\d{8}$/.test(d) && (d < from || d > ymdAdd(today, 120))) delete store[k]; });
+  try { localStorage.setItem(CUP_KEY, JSON.stringify(store)); } catch (e) { /* storage full or unavailable */ }
+  // 5. the games in the window, each with its competition
+  if (!CUP_COMPS.some(c => store[c.slug + '|cal'])) throw new Error('nothing loaded');
+  const byId = new Map();
+  CUP_COMPS.forEach((comp, ci) => Object.keys(store).forEach(k => {
+    const [slug, d] = k.split('|');
+    if (slug !== comp.slug || !/^\d{8}$/.test(d) || d < from || d > until) return;
+    (store[k].ev || []).forEach(e => {
+      if (comp.show === 'home') { e.home.nat = true; e.away.nat = true; }
+      byId.set(e.id, Object.assign({}, e, { comp: comp.name, ci, tv: comp.tv }));
+    });
+  }));
+  return [...byId.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+}
+async function refreshCups(force) {
+  if (!homeComp || !CUPS.on || CUPS.busy || document.visibilityState === 'hidden') return;
+  const hot = (CUPS.events || []).some(e => !e.off && (e.state === 'in' || (e.state === 'pre' && Math.abs(Date.parse(e.date) - Date.now()) < 15 * 60e3)));
+  if (!force && CUPS.t && Date.now() - CUPS.t < (hot ? 60e3 : 5 * 60e3)) return;
+  CUPS.busy = true;
+  let events;
+  try { [events] = await Promise.all([loadCups(hot), loadTV()]); } catch (e) { events = CUPS.events || null; }
+  CUPS.events = events; CUPS.t = Date.now(); CUPS.busy = false;
+  const el = document.getElementById('cups');
+  if (el) el.innerHTML = cupsHTML();
+}
+// The card loads when it comes near the screen, so a visit that never scrolls to it asks ESPN for nothing
+let cupWatch = null;
+function watchCups() {
+  const el = document.getElementById('cups');
+  if (!el) return;
+  if (CUPS.on) { refreshCups(); return; }
+  if (cupWatch) cupWatch.disconnect();
+  if (typeof IntersectionObserver !== 'function') { CUPS.on = true; refreshCups(); return; }
+  cupWatch = new IntersectionObserver(seen => {
+    if (!seen.some(x => x.isIntersecting)) return;
+    cupWatch.disconnect(); cupWatch = null; CUPS.on = true; refreshCups();
+  }, { rootMargin: '600px 0px' });
+  cupWatch.observe(el);
+}
+function cupTV(games) {
+  const out = new Map(), by = new Map();
+  games.forEach(e => { if (!by.has(e.tv)) by.set(e.tv, []); by.get(e.tv).push(e); });
+  by.forEach((list, key) => tvAssign(key, list, true).forEach((v, k) => out.set(k, v)));
+  return out;
+}
+function cupDays(list, newestFirst, tv) {
+  const groups = new Map();
+  list.forEach(e => { const k = `${ukYmd(new Date(e.date))}|${String(e.ci).padStart(2, '0')}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); });
+  const keys = [...groups.keys()].sort((a, b) => { const [da, ca] = a.split('|'), [db, cb] = b.split('|'); return (newestFirst ? db.localeCompare(da) : da.localeCompare(db)) || ca.localeCompare(cb); });
+  return keys.map(k => { const g = groups.get(k);
+    return `<h4 class="sc-day"><span class="sc-comp">${esc(g[0].comp)}</span>, ${esc(UK_DAY.format(new Date(g[0].date)))}</h4><ul class="sc-list">${g.map(e => scRow(e, e.tv, tv)).join('')}</ul>`;
+  }).join('');
+}
+function cupsHTML() {
+  const head = `<div class="sc-head"><h2 id="h-cups">Cups and internationals</h2><a class="sc-tv" href="https://www.live-footballontv.com/" target="_blank" rel="noopener">Which channel? Live Football On TV</a></div>`;
+  if (CUPS.events === undefined) return head + '<p class="sc-empty">Loading cup and international games…</p>';
+  if (!CUPS.events) return head + '<p class="sc-empty">Cup and international scores couldn’t load from ESPN just now.</p>';
+  const ev = CUPS.events.filter(e => !(homeComp === 'ucl' && e.tv === 'ucl'));   // the Champions League page has its own scores
+  const live = ev.filter(e => e.state === 'in');
+  const done = ev.filter(e => e.state === 'post').slice(-24);
+  const next = ev.filter(e => e.state === 'pre' && Date.parse(e.date) > Date.now() - 3 * 3600e3).slice(0, 40);
+  if (!live.length && !done.length && !next.length) return head + '<p class="sc-empty">No FA Cup, Carabao Cup, European or home nations games in the last fortnight or the week ahead.</p>';
+  const tv = cupTV(live.concat(next));
+  const body = (live.length ? `<h3 class="sc-sec">Live</h3>${cupDays(live, false, tv)}` : '')
+    + (done.length ? `<h3 class="sc-sec">Latest results</h3>${cupDays(done, true, tv)}` : '')
+    + (next.length ? `<h3 class="sc-sec">Coming up</h3>${cupDays(next, false, tv)}` : '');
   return head + body + (body.includes('class="sc-ch"') ? '<p class="sc-note">UK TV channels from TheSportsDB, where they’re listed.</p>' : '');
 }
 
@@ -2738,7 +3174,7 @@ const posGroup = p => /^g/i.test(p) ? 0 : /^d/i.test(p) ? 1 : /^m/i.test(p) ? 2 
 const SQUAD = {};   // club id -> { t, players } (players null if it failed)
 function playersBox(c) {
   if (!ESPN_REV[c.id]) return '';
-  return `<section class="box players" id="players-box" aria-labelledby="b-players"><h2 id="b-players">Squad</h2><p class="note">Loading the squad…</p></section>`;
+  return `<section class="box players" id="players-box" aria-labelledby="b-players"><h2 id="b-players">Squad</h2><div class="sq-mgr" id="sq-mgr" hidden></div><p class="note">Loading the squad…</p></section>`;
 }
 // A player's numbers for the season, by ESPN's stat names (appearances, subIns, totalGoals...)
 const statsOf = a => {
@@ -2784,6 +3220,133 @@ function ageFrom(dob) {
   let age = now.getFullYear() - +m[1];
   if (month < +m[2] || (month === +m[2] && now.getDate() < +m[3])) age--;
   return age > 13 && age < 50 ? age : null;
+}
+/* ======================= The manager, live from Wikipedia ======================= */
+const MGR = {};   // club id -> { people:[{ name, title, code, nat }], interim } once looked up (null if it couldn't be)
+const MGR_KEY = 'wof-managers';
+const personKey = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+const MGR_NAT_N = Object.fromEntries(Object.entries(MGR_NAT).map(([k, v]) => [personKey(k), v]));
+const sameName = (a, b) => { a = personKey(a); b = personKey(b); return !!a && !!b && (a === b || (Math.min(a.length, b.length) > 5 && (a.includes(b) || b.includes(a)))); };
+async function wikiQuery(params) {
+  const qs = new URLSearchParams(Object.assign({ action:'query', format:'json', formatversion:'2', origin:'*', redirects:'1' }, params));
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null, timer = ctl ? setTimeout(() => ctl.abort(), 8000) : 0;
+  try {
+    const res = await fetch('https://en.wikipedia.org/w/api.php?' + qs, ctl ? { signal: ctl.signal } : {});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
+// The manager line of a club's infobox: "[[Mauricio Pochettino]]", "[[Byron Webster]] (interim)", two linked names,
+// a {{plainlist}}, or a name with no link. "Vacant" gives no one; no manager line at all gives null.
+function parseManager(text) {
+  const t = String(text).replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/gi, '').replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, '');
+  const m = t.match(/\|\s*manager\s*=([\s\S]*?)(?=\n\s*\||\n\s*\}\}|$)/i) || t.match(/\|\s*head[ _]coach\s*=([\s\S]*?)(?=\n\s*\||\n\s*\}\}|$)/i);
+  if (!m) return null;
+  const v = m[1].trim(), interim = /\b(interim|caretaker|acting)\b/i.test(v), people = [];
+  const generic = /^(caretaker|interim|acting|caretaker manager|interim manager|player[-–‐ ]manager|manager|head coach|coach)$/i;
+  const nameLike = s => /^\p{Lu}[\p{L}\p{M} .'’-]{1,47}$/u.test(s);
+  const re = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g;
+  for (let k; (k = re.exec(v)) && people.length < 3;) {
+    const title = k[1].trim(), name = (k[2] != null ? k[2] : k[1].replace(/\s*\([^)]*\)\s*$/, '')).replace(/'{2,}/g, '').trim();
+    if (generic.test(name) || generic.test(title) || /^manager \(/i.test(title) || !nameLike(name)) continue;
+    if (!people.some(p => p.name === name)) people.push({ name, title });
+  }
+  if (!people.length) {   // a name written without a link
+    let plain = v;
+    for (let i = 0; i < 4 && /\{\{/.test(plain); i++) plain = plain.replace(/\{\{[^{}]*\}\}/g, ' ');
+    plain = plain.replace(/<[^>]*>/g, ' ').replace(/'{2,}/g, '').replace(/\([^)]*\)/g, ' ').replace(/[[\]]/g, '').replace(/\s+/g, ' ').trim();
+    if (nameLike(plain) && !/^(vacant|vacancy|tba|tbc|tbd|none|n\/a|unknown)$/i.test(plain)) people.push({ name: plain, title: '' });
+  }
+  return { people, interim: interim && people.length > 0 };
+}
+// "… is an Argentine professional football manager …": the nationality word straight after "is a"
+function natFrom(extract) {
+  let s = String(extract || '');
+  for (let i = 0; i < 3; i++) s = s.replace(/\([^()]*\)/g, ' ');   // asides: pronunciation, date of birth
+  const m = s.match(/\b(?:is|was)\s+(?:an?|the)\s+([^.;]{0,140})/);
+  if (!m) return null;
+  const words = m[1].split(/\s+/).map(w => w.replace(/[^\p{L}\p{M}'’-]/gu, ''));
+  for (let i = 0; i < words.length && i < 10; i++) {
+    const w = words[i];
+    if (/^(football|footballer|manager|coach|player|head|sports|soccer)/i.test(w)) break;
+    if (/-(born|raised)$/i.test(w)) continue;
+    const hit = DEMONYM[w + ' ' + (words[i + 1] || '')] || DEMONYM[w] || DEMONYM[w.split('-')[0]];
+    if (hit) return hit;
+  }
+  return null;
+}
+async function fetchManager(c) {
+  const j = await wikiQuery({ prop:'revisions', rvprop:'content', rvslots:'main', rvsection:'0', titles: CLUB_WIKI[c.id] });
+  const pg = j && j.query && Array.isArray(j.query.pages) ? j.query.pages[0] : null;
+  const rev = pg && Array.isArray(pg.revisions) ? pg.revisions[0] : null;
+  const text = rev ? (rev.slots && rev.slots.main ? rev.slots.main.content : rev.content) : null;
+  if (typeof text !== 'string') throw new Error('no article');
+  const m = parseManager(text);
+  if (!m) throw new Error('no manager line');   // keep any earlier answer rather than show nothing
+  const titles = [...new Set(m.people.map(p => p.title).filter(Boolean))];
+  if (titles.length) {
+    try {
+      const k = await wikiQuery({ prop:'extracts', exintro:'1', explaintext:'1', exsentences:'2', exlimit:'5', titles: titles.join('|') });
+      const q = (k && k.query) || {}, moved = new Map(), byTitle = {};
+      (q.normalized || []).forEach(n => moved.set(n.from, n.to));
+      (q.redirects || []).forEach(r => moved.set(r.from, r.to));
+      (q.pages || []).forEach(p => { if (p && p.title) byTitle[p.title] = p.extract || ''; });
+      const resolve = t => { for (let i = 0; i < 3 && moved.has(t); i++) t = moved.get(t); return t; };
+      m.people.forEach(p => { const hit = p.title && natFrom(byTitle[resolve(p.title)]); if (hit) { p.code = hit[0]; p.nat = hit[1]; } });
+    } catch (e) { /* the list below fills in */ }
+  }
+  m.people.forEach(p => { if (!p.nat) { const hit = DEMONYM[MGR_NAT_N[personKey(p.name)]]; if (hit) { p.code = hit[0]; p.nat = hit[1]; } } });
+  return m;
+}
+async function loadManager(c) {
+  let cache = {};
+  try { const o = JSON.parse(localStorage.getItem(MGR_KEY) || '{}'); if (o && typeof o === 'object') cache = o; } catch (e) { /* storage unavailable */ }
+  const hit = cache[c.id];
+  if (hit && hit.v && Date.now() - hit.t < 6 * 3600e3) return hit.v;
+  try {
+    const v = await fetchManager(c);
+    cache[c.id] = { t: Date.now(), v };
+    try { localStorage.setItem(MGR_KEY, JSON.stringify(cache)); } catch (e) { /* storage full or unavailable */ }
+    return v;
+  } catch (e) {
+    return hit && hit.v && Date.now() - hit.t < 14 * 864e5 ? hit.v : null;   // offline: the last answer from the past fortnight
+  }
+}
+async function showManager(c) {
+  if (!ESPN_REV[c.id] || !CLUB_WIKI[c.id]) return;
+  let v = null;
+  try { v = await loadManager(c); } catch (e) { v = null; }
+  MGR[c.id] = v;
+  if (currentClub !== c.id) return;
+  const el = document.getElementById('sq-mgr');
+  if (el) { const h = mgrHTML(c); el.innerHTML = h; el.hidden = !h; }
+  const n = document.getElementById('sq-note'); if (n) n.textContent = sqNote(c);
+  const s = document.getElementById('club-sources'); if (s) s.innerHTML = clubSources(c);
+}
+const hasMgr = c => !!(MGR[c.id] && MGR[c.id].people && MGR[c.id].people.length);
+// the contract and pay we hold, if they belong to the manager Wikipedia names now
+function mgrDeal(c) {
+  const v = MGR[c.id], d = MGR_DEAL[c.id];
+  return hasMgr(c) && d && v.people.length === 1 && !v.interim && sameName(v.people[0].name, d.name) ? d : null;
+}
+function mgrHTML(c) {
+  if (!hasMgr(c)) return '';
+  const v = MGR[c.id], flags = canDrawFlags(), fe = code => (flags && code && flagEmoji(code)) || '';
+  const who = v.people.map(p => `${fe(p.code) ? `<span class="mfl" aria-hidden="true">${fe(p.code)}</span>` : ''}${esc(p.name)}`).join(' and ');
+  const nats = [...new Set(v.people.map(p => p.nat).filter(Boolean))], d = mgrDeal(c);
+  return `<dl class="kv">
+      <dt>${v.people.length > 1 ? 'Managers' : 'Manager'}</dt><dd>${who}${v.interim ? '<small>Interim</small>' : ''}</dd>
+      ${nats.length ? `<dt>Nationality</dt><dd>${nats.map(esc).join(' and ')}</dd>` : ''}
+      ${d && d.deal ? `<dt>Contract</dt><dd>${esc(d.deal)}</dd>` : ''}
+      ${d && d.pay ? `<dt>Pay <span class="kv-q">(reported)</span></dt><dd>${esc(d.pay)}</dd>` : ''}
+    </dl>`;
+}
+const sqNote = c => hasMgr(c) ? 'Squad from ESPN, manager from Wikipedia.' : 'From ESPN.';
+function mgrSources(c) {
+  if (!hasMgr(c)) return '';
+  const link = `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(CLUB_WIKI[c.id].replace(/ /g, '_')).replace(/%2F/g, '/')}" target="_blank" rel="noopener">Wikipedia</a> (live)`;
+  const d = mgrDeal(c);
+  return `manager: ${link}` + (d ? `; ${d.deal && d.pay ? 'contract and pay' : d.deal ? 'contract' : 'pay'}: ${srcList(d.src)}` : '');
 }
 // The squad is drawn to suit the box's width. Wide: with a Nationality column. Phone: the flag sits beside the name and
 // there's no Nationality column. Tiny (the narrowest phones, or a zoomed display): no Age column either, so the names
@@ -2834,7 +3397,9 @@ function drawSquad(c) {
   box.classList.toggle('sq-narrow', !wide);
   box.dataset.mode = mode;
   box.dataset.club = c.id;
+  const mh = mgrHTML(c);
   box.innerHTML = `<h2 id="b-players">Squad</h2>
+    <div class="sq-mgr" id="sq-mgr"${mh ? '' : ' hidden'}>${mh}</div>
     <p class="sq-sum">${ps.length} players${top.length ? ` from ${top.length} ${top.length === 1 ? 'country' : 'countries'}` : ''}.</p>
     ${head.length ? `<p class="sq-top">${head.join(', ')}${more > 0 ? `, and ${more} more ${more === 1 ? 'country' : 'countries'}` : ''}.</p>` : ''}
     <div class="sq-groups">${groups.map(g => `<table class="sq-table">${cols}<thead><tr><th scope="col">${g.label}</th>`
@@ -2846,7 +3411,7 @@ function drawSquad(c) {
         + (hasStats ? `<td class="sq-apps num">${apps(p)}</td><td class="sq-gls num">${p.goals == null ? '0' : p.goals}</td>` : '')
         + (wide ? `<td class="sq-nat">${nat(p)}</td>` : '') + `</tr>`).join('')}</tbody></table>`).join('')}</div>
     ${hasStats ? `<p class="sq-key">Appearances and goals are for ${SQUAD[c.id].season ? `the ${esc(SQUAD[c.id].season)}` : 'this season’s league games'}, with substitute appearances in brackets.</p>` : ''}
-    <p class="note">From ESPN.</p>`;
+    <p class="note" id="sq-note">${sqNote(c)}</p>`;
   fitNames(box);
 }
 // Every name shows in full where it fits. A really long one is set in smaller type until it does, down to 11px; only if
@@ -2915,6 +3480,7 @@ function route() {
   else if (ml && LEAGUES[ml[1]]) comp = ml[1];
   try { localStorage.setItem(COMP_KEY, comp); } catch (e) {}
   if (sideComp !== comp) renderSide(comp);
+  refreshToday();
   const view = club ? 'club' : 'home';
   document.body.dataset.view = view;
   if (club) {
@@ -2959,8 +3525,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDisplay
 loadSavedLive();
 route();
 refreshLive();
-setInterval(() => { refreshLive(); refreshScores(); }, 60e3);
-document.addEventListener('visibilitychange', () => { refreshLive(); refreshScores(); });
+setInterval(() => { refreshLive(); refreshScores(); refreshToday(); refreshCups(); }, 60e3);
+document.addEventListener('visibilitychange', () => { refreshLive(); refreshScores(); refreshToday(); refreshCups(); });
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => loadStadia());
 })();
 </script>
