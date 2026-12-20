@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.23
+  Who Owns Football  v1.0.24
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.23·2026-12-19·7f3cb1">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.24·2026-12-20·7f3cb2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.23">
+<meta name="app-version" content="1.0.24">
 <meta name="theme-color" content="#08251a">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
@@ -495,8 +495,8 @@ a.sc-team:hover span{text-decoration:underline}
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.23';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.23·2026-12-19·7f3cb1';
+const APP_VERSION = '1.0.24';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.24·2026-12-20·7f3cb2';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -1690,12 +1690,21 @@ function money(m, dp) {
 }
 const pct = (v, t) => Math.round(v / t * 100) + '%';
 const kitStyle = c => `--c1:${c.col[0]};--c2:${c.col[1]}`;
-// Club colours as a shield split down the middle: main colour on the left, second on the right.
-// The outline keeps a white half visible on the white table.
-const crest = c => `<svg class="crest" viewBox="0 0 20 24" aria-hidden="true">`
-  + `<path d="M10 1.5H1.5V10.5C1.5 16.6 5.1 20.6 10 22.6Z" fill="${c.col[0]}"/>`
-  + `<path d="M10 1.5H18.5V10.5C18.5 16.6 14.9 20.6 10 22.6Z" fill="${c.col[1]}"/>`
-  + `<path d="M1.5 1.5H18.5V10.5C18.5 16.6 14.9 20.6 10 22.6C5.1 20.6 1.5 16.6 1.5 10.5Z" fill="none" stroke="#102a1f" stroke-opacity=".45" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+// Club colours as a plain badge: a circle for clubs whose real badge is round, a shield for everyone else.
+// Main colour inside, second colour as the rim. Only the broad outline follows the real badge, nothing else.
+// The faint outline keeps a white badge visible on the white table.
+const ROUND = new Set(['brentford', 'brighton', 'chelsea', 'leicester', 'mancity', 'birmingham', 'southampton',
+  'bayern', 'dortmund', 'fenerbahce', 'inter', 'napoli', 'psg', 'realmadrid']);
+const SHIELD = 'M1.5 1.5H18.5V10.5C18.5 16.6 14.9 20.6 10 22.6C5.1 20.6 1.5 16.6 1.5 10.5Z';
+const EDGE = 'fill="none" stroke="#102a1f" stroke-opacity=".45" stroke-width="1.1"';
+const crest = c => {
+  const [main, rim] = c.col, round = ROUND.has(c.id);
+  const art = round
+    ? `<circle cx="10" cy="12" r="9" fill="${rim}"/><circle cx="10" cy="12" r="6.8" fill="${main}"/><circle cx="10" cy="12" r="9" ${EDGE}/>`
+    : `<path d="${SHIELD}" fill="${rim}"/><path d="${SHIELD}" fill="${main}" transform="translate(10 12) scale(.78) translate(-10 -12)"/>`
+      + `<path d="${SHIELD}" ${EDGE} stroke-linejoin="round"/>`;
+  return `<svg class="crest${round ? ' round' : ''}" viewBox="0 0 20 24" aria-hidden="true">${art}</svg>`;
+};
 const srcLink = k => SRC[k] ? `<a href="${esc(SRC[k][1])}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>` : '';
 const srcList = ks => [...new Set(ks)].map(srcLink).filter(Boolean).join(', ');
 function standing(id, lg) {
