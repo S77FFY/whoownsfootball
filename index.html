@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.25
+  Who Owns Football  v1.0.26
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.25·2026-12-20·7f3cb3">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.26·2026-12-20·7f3cb4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.25">
+<meta name="app-version" content="1.0.26">
 <meta name="theme-color" content="#08251a">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
@@ -294,7 +294,6 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .sq-mgr{margin:0 0 18px}
 .sq-mgr .kv{max-width:440px}   /* the width of one squad column on desktop */
 .sq-mgr .mfl{font-weight:400;margin-right:6px}
-.sq-mgr .kv-q{font-size:12.5px}
 .sq-table abbr{text-decoration:none}
 /* Phones (a narrow box): no Country column at all, the flag sits by the name, and the figure columns are tighter */
 .sq-narrow .sq-pl{gap:6px;padding-right:6px}
@@ -302,9 +301,9 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .sq-narrow .sq-table col.c-age{width:32px}
 .sq-narrow .sq-table col.c-apps{width:54px}
 .sq-narrow .sq-table col.c-gls{width:42px}
-.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;margin:0;font-size:14.5px;border-top:1px solid var(--rule);padding-top:11px}
-.kv dt{color:var(--ink-2)}
-.kv dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:auto auto;gap:7px 14px;margin:0;font-size:14.5px;border-top:1px solid var(--rule);padding-top:11px}
+.kv dt{color:var(--ink-2);overflow-wrap:anywhere}
+.kv dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kv dd small{display:block;font-weight:400;color:var(--ink-2);font-size:12.5px;max-width:15ch;margin-left:auto}
 .sponsor-name{font:700 clamp(25px,10cqi,40px)/1.08 var(--sans);letter-spacing:-.015em;margin:2px 0 6px;overflow-wrap:anywhere}
 .sponsor-val{font-size:15px;margin:0 0 4px;font-weight:600}
@@ -424,6 +423,12 @@ a.sc-team:hover span{text-decoration:underline}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:0}
 .minor .onm{font-weight:600;font-size:15px}
 .minor .ost{font-weight:600;color:var(--ink-2)}
+/* a name with a word too long to sit beside the stake: the stake goes underneath instead (set by fitOwners) */
+.olist li.stack .onm,.olist li.stack .ost{grid-column:2 / 4}
+.olist li.stack .ost{text-align:left;margin-top:1px}
+.olist li.stack .onm{overflow-wrap:break-word}   /* only if a word is wider than the whole row */
+/* the † after a reported figure */
+.dag{font-size:.72em;line-height:0;vertical-align:.42em;margin-left:.08em;font-weight:600;color:var(--ink-2)}
 
 .seg{display:flex;gap:2px;height:8px;margin:6px 0 14px}
 .seg span{display:block;height:100%;border-radius:4px;min-width:4px;cursor:default}
@@ -495,8 +500,8 @@ a.sc-team:hover span{text-decoration:underline}
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.25';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.25·2026-12-20·7f3cb3';
+const APP_VERSION = '1.0.26';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.26·2026-12-20·7f3cb4';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -707,7 +712,7 @@ const CLUBS = [
   owners:[{n:'Stan Kroenke', c:['us'], p:100, st:'100%', maj:true, d:'Owns the club through Kroenke Sports & Entertainment, which also owns the LA Rams, Denver Nuggets and Colorado Avalanche. Josh Kroenke is co-chair.'}],
   ownSrc:['cityam','wikiOwn'], bar:true,
   squad:{mv:1137.3, paid:859.2, wage:{v:346.8, season:'2024-25', src:'ssPL'}},
-  spons:{shirt:'Emirates', val:'£65m a year in 2026-27 and 2027-28, then £75m', note:'Reported deal also covers training kit and the stadium name, and runs to 2033.', sleeve:'Deel', sleeveVal:'at least £18m a year', kit:'Adidas', src:['wikiPL','sponsPL']},
+  spons:{shirt:'Emirates', val:'£65m a year in 2026-27 and 2027-28, then £75m†', note:'The deal also covers training kit and the stadium name, and runs to 2033†.', sleeve:'Deel', sleeveVal:'at least £18m a year†', kit:'Adidas', src:['wikiPL','sponsPL']},
   rev:{total:691.6, md:153.9, com:263.2, src:['revPL']} },
 
 { id:'villa', lg:'pl', name:'Aston Villa', short:'Aston Villa', col:['#670E36','#95BFE5'], stadium:'Villa Park', wiki:'Villa Park', place:'Birmingham', cap:36887, div25:'pl',
@@ -716,7 +721,7 @@ const CLUBS = [
           {n:'Atairos', c:['us'], st:'Minority', maj:false, d:'US investment firm with a minority stake in V Sports.'}],
   ownSrc:['cityam','wikiOwn'],
   squad:{mv:491.7, paid:486.3},
-  spons:{shirt:'Visit Rwanda', val:'£20m a year', sleeve:'Betano', sleeveVal:'about £4m a year', kit:'Adidas', src:['wikiPL','sponsPL']},
+  spons:{shirt:'Visit Rwanda', val:'£20m a year†', sleeve:'Betano', sleeveVal:'about £4m a year†', kit:'Adidas', src:['wikiPL','sponsPL']},
   rev:{total:378.1, src:['revPL']} },
 
 { id:'bournemouth', lg:'pl', name:'AFC Bournemouth', short:'Bournemouth', col:['#DA291C','#111111'], stadium:'Vitality Stadium', wiki:'Dean Court', place:'Bournemouth', cap:12357, div25:'pl',
@@ -749,14 +754,14 @@ const CLUBS = [
           {n:'Hansjörg Wyss', c:['ch'], p:12.8, st:'about 13%', maj:true, d:'Swiss billionaire, an investor since the 2022 takeover.'}],
   ownSrc:['cfcOwn','cfcPct'], bar:true,
   squad:{mv:928.3, paid:910.8},
-  spons:{shirt:'USDC', val:'reported at between £33.6m and £50m', note:'A one-season deal with Circle, the company behind the USDC stablecoin.', sleeve:'Sokin', kit:'Nike', src:['wikiPL','sponsPL','livescore']},
+  spons:{shirt:'USDC', val:'between £33.6m and £50m†', note:'A 1-season deal with Circle, the company behind the USDC stablecoin.', sleeve:'Sokin', kit:'Nike', src:['wikiPL','sponsPL','livescore']},
   rev:{total:490.9, tv:203.2, src:['revPL']} },
 
 { id:'coventry', lg:'pl', name:'Coventry City', short:'Coventry', col:['#59CBE8','#1C2C5B'], stadium:'Coventry Building Society Arena', wiki:'Coventry Building Society Arena', place:'Coventry', cap:32609, div25:'ch',
   owners:[{n:'Doug King', c:['gb-eng'], st:'Majority', maj:true, d:'Chairman; took control in 2023.'}],
   ownSrc:['cityam','wikiOwn'], ownNote:'Promoted as 2025-26 Championship champions under Frank Lampard, back in the top flight after 25 years.',
   squad:{mv:239.5, paid:176.4, wage:{v:26.5, season:'2024-25', src:'ssPL'}},
-  spons:{shirt:'Monzo', note:'One-year extension for 2026-27.', sleeve:'Geely', kit:'Hummel', src:['wikiPL','sponsPL']},
+  spons:{shirt:'Monzo', note:'1-year extension for 2026-27.', sleeve:'Geely', kit:'Hummel', src:['wikiPL','sponsPL']},
   rev:{total:34.1, src:['ssPL']} },
 
 { id:'palace', lg:'pl', name:'Crystal Palace', short:'Crystal Palace', col:['#1B458F','#C4122E'], stadium:'Selhurst Park', wiki:'Selhurst Park', place:'Selhurst, London', cap:25194, div25:'pl',
@@ -773,7 +778,7 @@ const CLUBS = [
   owners:[{n:'Dan Friedkin', c:['us'], st:'Majority', maj:true, d:'Owns the club through The Friedkin Group, which also owns AS Roma. Completed the takeover in December 2024.'}],
   ownSrc:['cityam','wikiOwn'],
   squad:{mv:338.6, paid:287.8, wage:{v:152.1, season:'2024-25', src:'ssPL'}},
-  spons:{shirt:'CMC Markets', val:'reported to be worth £30m', note:'A multi-year deal; how that splits by year has not been reported.', sleeve:'Stake.com', kit:'Castore', src:['wikiPL','sponsPL']},
+  spons:{shirt:'CMC Markets', val:'£30m in total†', note:'A multi-year deal; how that splits by year has not been reported.', sleeve:'Stake.com', kit:'Castore', src:['wikiPL','sponsPL']},
   rev:{total:196.7, src:['revPL']} },
 
 { id:'fulham', lg:'pl', name:'Fulham', short:'Fulham', col:['#111111','#CC0000'], stadium:'Craven Cottage', wiki:'Craven Cottage', place:'Fulham, London', cap:28107, div25:'pl',
@@ -811,7 +816,7 @@ const CLUBS = [
           {n:'1892 Holdings', c:['gb','in','us','br'], count:['gb','in'], p:38, st:'38%', maj:true, d:'Led by Amit Bhatia, with the Mittal family trusts, K5 Sports (Jeff Bezos is its lead investor) and EE Capital, the family office of Eduardo and Elaine Saverin. Cleared to buy in December 2026.'}],
   ownSrc:['lfc1892','aj1892'], bar:true,
   squad:{mv:883.3, wage:{v:427.7, season:'2024-25', src:'ssPL'}},
-  spons:{shirt:'Standard Chartered', val:'about £50m a year', note:'Final season of the deal. Turkish Airlines takes over in June 2027 at a reported £60m a year.', sleeve:'Expedia', sleeveVal:'£9m a year', kit:'Adidas', src:['wikiPL','sponsPL']},
+  spons:{shirt:'Standard Chartered', val:'about £50m a year†', note:'Final season of the deal. Turkish Airlines takes over in June 2027 at £60m a year†.', sleeve:'Expedia', sleeveVal:'£9m a year†', kit:'Adidas', src:['wikiPL','sponsPL']},
   rev:{total:703, md:116, tv:264, com:323, src:['lfcAcc']} },
 
 { id:'mancity', lg:'pl', name:'Manchester City', short:'Man City', col:['#6CABDD','#1C2C5B'], stadium:'Etihad Stadium', wiki:'City of Manchester Stadium', place:'Bradford, Manchester', cap:61038, div25:'pl',
@@ -819,7 +824,7 @@ const CLUBS = [
           {n:'Silver Lake', c:['us'], p:18, st:'about 18%', maj:true, d:'US private equity firm; invested in City Football Group in 2019.'}],
   ownSrc:['cityam','wikiOwn'], bar:true,
   squad:{mv:1235.9, wage:{v:407.9, season:'2024-25', src:'ssPL'}},
-  spons:{shirt:'Etihad Airways', val:'close to £70m a year', note:'Figure dates from 2023 and includes the stadium naming rights.', sleeve:'OKX', sleeveVal:'£55m over three years from 2023', kit:'Puma', src:['wikiPL','sponsPL']},
+  spons:{shirt:'Etihad Airways', val:'close to £70m a year†', note:'Figure dates from 2023 and includes the stadium naming rights.', sleeve:'OKX', sleeveVal:'£55m over 3 years from 2023†', kit:'Puma', src:['wikiPL','sponsPL']},
   rev:{total:694.1, md:75.1, mdDerived:true, tv:278.6, com:340.4, src:['revPL','eskCity']} },
 
 { id:'manutd', lg:'pl', name:'Manchester United', short:'Man Utd', col:['#DA291C','#FBE122'], stadium:'Old Trafford', wiki:'Old Trafford', place:'Old Trafford, Greater Manchester', cap:74158, div25:'pl',
@@ -827,7 +832,7 @@ const CLUBS = [
           {n:'Sir Jim Ratcliffe', c:['gb-eng'], st:'about 29%', maj:true, d:'Bought in through INEOS in 2024 and runs football operations.'}],
   ownSrc:['cityam','wikiOwn'],
   squad:{mv:795.8},
-  spons:{shirt:'Snapdragon', val:'£60m a year', note:'Qualcomm’s chip brand.', sleeve:'SumUp', kit:'Adidas', src:['wikiPL','sponsPL']},
+  spons:{shirt:'Snapdragon', val:'£60m a year†', note:'Qualcomm’s chip brand.', sleeve:'SumUp', kit:'Adidas', src:['wikiPL','sponsPL']},
   rev:{total:666.5, md:160.3, tv:172.9, com:333.3, src:['revPL']} },
 
 { id:'newcastle', lg:'pl', name:'Newcastle United', short:'Newcastle', col:['#241F20','#41B6E6'], stadium:"St James' Park", wiki:"St James' Park", place:'Newcastle upon Tyne', cap:52729, div25:'pl',
@@ -835,14 +840,14 @@ const CLUBS = [
           {n:'RB Sports & Media', c:['gb'], p:15, st:'15%', maj:true, d:'Owned by the Reuben brothers.'}],
   ownSrc:['cityam','wikiOwn'], bar:true,
   squad:{mv:520.8, paid:678.6},
-  spons:{shirt:'KNOX Hydrate', val:'up to £60m over three years', note:'About £20m a year.', sleeve:'Noon', kit:'Adidas', src:['wikiPL','sponsPL']},
+  spons:{shirt:'KNOX Hydrate', val:'up to £60m over 3 years†', note:'About £20m a year†.', sleeve:'Noon', kit:'Adidas', src:['wikiPL','sponsPL']},
   rev:{total:335.3, com:120.1, src:['revPL']} },
 
 { id:'forest', lg:'pl', name:'Nottingham Forest', short:"Nott'm Forest", col:['#DD0000','#7A0A0A'], stadium:'City Ground', wiki:'City Ground', place:'West Bridgford', cap:31212, div25:'pl',
   owners:[{n:'Evangelos Marinakis', c:['gr'], st:'Owner', maj:true, d:'Greek shipping magnate who also owns Olympiacos. Owner since 2017.'}],
   ownSrc:['cityam','wikiOwn'],
   squad:{mv:447.2, paid:358.4, wage:{v:166.7, season:'2024-25', src:'ssPL'}},
-  spons:{shirt:'Marex', val:'about £8.3m a year', note:'Around £25m over the length of the deal.', sleeve:"Bally's Intralot", kit:'Adidas', src:['wikiPL','sponsPL']},
+  spons:{shirt:'Marex', val:'about £8.3m a year†', note:'Around £25m over the length of the deal†.', sleeve:"Bally's Intralot", kit:'Adidas', src:['wikiPL','sponsPL']},
   rev:{total:221.8, tv:158.6, src:['revPL']} },
 
 { id:'sunderland', lg:'pl', name:'Sunderland', short:'Sunderland', col:['#EB172B','#111111'], stadium:'Stadium of Light', wiki:'Stadium of Light', place:'Sunderland', cap:48095, div25:'ch',
@@ -858,7 +863,7 @@ const CLUBS = [
           {n:'Daniel Levy', c:['gb-eng'], st:'Minority', maj:true, d:'Holds the rest of ENIC. Stood down as executive chairman in September 2025.'}],
   ownSrc:['wikiOwn','cityam'],
   squad:{mv:707.6, wage:{v:255.8, season:'2024-25', src:'ssPL'}},
-  spons:{shirt:'AIA', val:'about £40m a year', note:'The eight-year deal ends after this season.', sleeve:'Kraken', kit:'Nike', src:['wikiPL','sponsPL']},
+  spons:{shirt:'AIA', val:'about £40m a year†', note:'The 8-year deal ends after this season.', sleeve:'Kraken', kit:'Nike', src:['wikiPL','sponsPL']},
   rev:{total:565.3, tv:127.0, src:['revPL']} },
 
 /* ---------------- Championship ---------------- */
@@ -1355,8 +1360,8 @@ const CLUBS = [
   ownSrc:['wFCB'], bar:true, barLabel:'Shares in FC Bayern München AG' },
 
 { id:'atletico', lg:'ucl', name:'Atlético Madrid', short:'Atlético', col:['#CB3524','#272E61'], stadium:'Riyadh Air Metropolitano', wiki:'Metropolitano Stadium', place:'Madrid, Spain',
-  owners:[{n:'Apollo Sports Capital', c:['us'], p:55, st:'About 55%', maj:true, d:'Part of US investment firm Apollo. Completed its purchase in March 2026.'},
-          {n:'Quantum Pacific Group', c:['il'], p:25, st:'About 25%', maj:true, d:'Idan Ofer’s investment group, the second-largest shareholder.'},
+  owners:[{n:'Apollo Sports Capital', c:['us'], p:55, st:'About 55%†', maj:true, d:'Part of US investment firm Apollo. Completed its purchase in March 2026.'},
+          {n:'Quantum Pacific Group', c:['il'], p:25, st:'About 25%†', maj:true, d:'Idan Ofer’s investment group, the second-largest shareholder.'},
           {n:'Miguel Ángel Gil and Enrique Cerezo', c:['es'], st:'Minority', maj:false, d:'Chief executive and chairman, who kept shares, as did funds run by Ares.'}],
   ownSrc:['atmOwn','atmOwn2','atmOwn3'], bar:true, restLabel:'Gil, Cerezo, Ares funds and other shareholders' },
 
@@ -1505,7 +1510,7 @@ const CHANGES = [
   { d:'10 Aug 2026', id:'derby', t:'Turki Alalshikh’s Lion Sport pulls out of a takeover. Talks reopened in December.' },
   { d:'21 Jul 2026', id:'qpr', t:'Amit Bhatia hands his stake to majority owner Ruben Gnanalingam.' },
   { d:'2 May 2026', id:'sheffwed', t:'Arise Capital Partners, a US consortium led by David Storch, buys the club out of administration.' },
-  { d:'12 Mar 2026', id:'atletico', t:'Apollo Sports Capital completes its purchase of a majority stake, reported as about 55%.' },
+  { d:'12 Mar 2026', id:'atletico', t:'Apollo Sports Capital completes its purchase of a majority stake of about 55%†.' },
   { d:'4 Feb 2026', id:'lincoln', t:'Ron Fowler’s Liquid Investments takes control and Fowler becomes chairman.' }
 ];
 
@@ -1589,27 +1594,27 @@ const CLUB_WIKI = {
 const MGR_DEAL = {
   arsenal:     { name:'Mikel Arteta',         deal:'Until 2030',                                  pay:'About £20m a year',    src:['eplMgr','fwPay'] },
   villa:       { name:'Unai Emery',           deal:'Until 2031',                                  pay:'About £8m a year',     src:['eplMgr','fwPay'] },
-  bournemouth: { name:'Marco Rose',           deal:'Three years, from June 2026',                 pay:'About £4m a year',     src:['eplMgr','fwPay'] },
+  bournemouth: { name:'Marco Rose',           deal:'3 years, from 06/26',                        pay:'About £4m a year',     src:['eplMgr','fwPay'] },
   brentford:   { name:'Keith Andrews',        deal:'Until summer 2032',                           pay:'About £2.6m a year',   src:['eplMgr','fwPay'] },
-  brighton:    { name:'Fabian Hürzeler',      deal:'Until June 2029',                             pay:'About £2.5m a year',   src:['eplMgr','fwPay'] },
-  chelsea:     { name:'Xabi Alonso',          deal:'Four years, from July 2026',                  pay:'About £11.5m a year',  src:['eplMgr','fwPay'] },
+  brighton:    { name:'Fabian Hürzeler',      deal:'Until 06/29',                                 pay:'About £2.5m a year',   src:['eplMgr','fwPay'] },
+  chelsea:     { name:'Xabi Alonso',          deal:'4 years, from 07/26',                        pay:'About £11.5m a year',  src:['eplMgr','fwPay'] },
   coventry:    { name:'Frank Lampard',        deal:'Until 2029',                                  pay:'About £5m a year',     src:['eplMgr','fwPay'] },
-  palace:      { name:'Thomas Frank',         deal:'Until June 2029',                                                         src:['eplMgr'] },
-  everton:     { name:'David Moyes',          deal:'Until June 2027',                             pay:'About £5m a year',     src:['eplMgr','fwPay'] },
+  palace:      { name:'Thomas Frank',         deal:'Until 06/29',                                                                 src:['eplMgr'] },
+  everton:     { name:'David Moyes',          deal:'Until 06/27',                                 pay:'About £5m a year',     src:['eplMgr','fwPay'] },
   fulham:      { name:'Álvaro Arbeloa',       deal:'Until 2029',                                  pay:'About £2.6m a year',   src:['eplMgr','fwPay'] },
-  hull:        { name:'Sergej Jakirović',     deal:'Until summer 2028, with a club option of a year more', pay:'About £3m a year', src:['eplMgr','fwPay'] },
-  ipswich:     { name:'Gary O\'Neil',         deal:'Three years, from June 2026',                 pay:'About £2m a year',     src:['eplMgr','fwPay'] },
-  leeds:       { name:'Daniel Farke',         deal:'Until June 2027',                             pay:'About £2m a year',     src:['eplMgr','fwPay'] },
-  liverpool:   { name:'Andoni Iraola',        deal:'Two years, from June 2026 (reported)',        pay:'About £8m a year',     src:['eplMgr','fwPay'] },
+  hull:        { name:'Sergej Jakirović',     deal:'Until summer 2028, plus a 1-year club option', pay:'About £3m a year', src:['eplMgr','fwPay'] },
+  ipswich:     { name:'Gary O\'Neil',         deal:'3 years, from 06/26',                        pay:'About £2m a year',     src:['eplMgr','fwPay'] },
+  leeds:       { name:'Daniel Farke',         deal:'Until 06/27',                                 pay:'About £2m a year',     src:['eplMgr','fwPay'] },
+  liverpool:   { name:'Andoni Iraola',        deal:'2 years, from 06/26†',        pay:'About £8m a year',     src:['eplMgr','fwPay'] },
   mancity:     { name:'Enzo Maresca',         deal:'Until summer 2029',                           pay:'About £10m a year',    src:['eplMgr','fwPay'] },
   manutd:      { name:'Mauricio Pochettino',  deal:'Until summer 2029',                           pay:'More than £5m a year', src:['eplMgr','fwPay'] },
-  newcastle:   { name:'Matthias Jaissle',     deal:'Four years, from August 2026 (reported)',     pay:'About £6m a year',     src:['eplMgr','fwPay'] },
+  newcastle:   { name:'Matthias Jaissle',     deal:'4 years, from 08/26†',     pay:'About £6m a year',     src:['eplMgr','fwPay'] },
   forest:      { name:'Oliver Glasner',                                                          pay:'About £11.5m a year',  src:['fwPay'] },
   sunderland:  { name:'Régis Le Bris',        deal:'Until summer 2028',                           pay:'About £2m a year',     src:['eplMgr','fwPay'] },
-  spurs:       { name:'Roberto De Zerbi',     deal:'Five years, from March 2026',                 pay:'About £8m a year',     src:['eplMgr','fwPay'] },
-  northampton: { name:'Stuart Maynard',       deal:'Two and a half years, from December 2026',                                src:['wNTFC'] },
+  spurs:       { name:'Roberto De Zerbi',     deal:'5 years, from 03/26',                 pay:'About £8m a year',     src:['eplMgr','fwPay'] },
+  northampton: { name:'Stuart Maynard',       deal:'2½ years, from 12/26',                                src:['wNTFC'] },
   atletico:    { name:'Diego Simeone',        deal:'Until 2027',                                  pay:'About £20.4m a year',  src:['pfsaPay'] },
-  realmadrid:  { name:'José Mourinho',        deal:'Three years, from June 2026',                 pay:'About £10.4m a year',  src:['pfsaPay'] },
+  realmadrid:  { name:'José Mourinho',        deal:'3 years, from 06/26',                        pay:'About £10.4m a year',  src:['pfsaPay'] },
   psg:         { name:'Luis Enrique',         deal:'Until 2027',                                  pay:'About £10.4m a year',  src:['pfsaPay'] },
   roma:        { name:'Gian Piero Gasperini', deal:'Until 2028',                                  pay:'About £8.1m a year',   src:['pfsaPay'] },
   napoli:      { name:'Massimiliano Allegri', deal:'Until 2029',                                  pay:'About £7.3m a year',   src:['pfsaPay'] },
@@ -1681,6 +1686,12 @@ const MGR_NAT = {
 const $ = (s, el = document) => el.querySelector(s);
 const BY_ID = Object.fromEntries(CLUBS.map(c => [c.id, c]));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+// † marks a figure reported in the press but not confirmed by the club. In the data it's written straight into the
+// text; every box that shows one explains it at the bottom.
+const DAG = '<sup class="dag" aria-hidden="true">†</sup><span class="vh"> (reported, not confirmed)</span>';
+const DAG_NOTE = '† Reported in the press, not confirmed by the club.';
+const dag = s => esc(s).replace(/†/g, DAG);
+const dagNote = (...texts) => texts.some(t => t && String(t).includes('†')) ? `<p class="note dag-note">${DAG_NOTE}</p>` : '';
 const ordinal = n => { const s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 function money(m, dp) {
   if (m == null) return '';
@@ -1791,7 +1802,8 @@ function renderHome(lg) {
         <span class="nat-n">${n}<span class="vh"> ${n === 1 ? 'club' : 'clubs'}</span></span></button>
       <div class="nat-clubs" id="nat-${x.cc}" hidden>${chips}</div></li>`;
   }).join('');
-  const changes = CHANGES.filter(ch => inComp(ch.id, lg)).map(ch => { const c = BY_ID[ch.id]; return `<li><time>${esc(ch.d)}</time><a href="#/club/${c.id}">${esc(c.name)}</a><p>${esc(ch.t)}</p></li>`; }).join('');
+  const shownChanges = CHANGES.filter(ch => inComp(ch.id, lg));
+  const changes = shownChanges.map(ch => { const c = BY_ID[ch.id]; return `<li><time>${esc(ch.d)}</time><a href="#/club/${c.id}">${esc(c.name)}</a><p>${dag(ch.t)}</p></li>`; }).join('');
   $('#main').innerHTML = `<section class="home" aria-labelledby="home-title">
     <h1 class="home-title display" id="home-title">Who owns ${L.the}?</h1>
     <p class="lede">${esc(lede)}</p>
@@ -1804,7 +1816,7 @@ function renderHome(lg) {
     </div>
     ${changes ? `<div class="card">
     <h2>Changed hands in 2026</h2>
-    <ol class="changes">${changes}</ol>
+    <ol class="changes">${changes}</ol>${dagNote(...shownChanges.map(ch => ch.t))}
     </div>` : ''}
     ${footer()}
   </section>`;
@@ -1821,7 +1833,7 @@ function footer(lead = '') {
   return `<footer class="foot">
     <details class="foot-more"><summary>Sources and notes</summary><div class="foot-body">${lead}
     <p>Tables load live from ESPN and refresh every five minutes while the page is open; each table says when it was last updated. If ESPN can’t be reached you see the last saved tables, with the date they were taken. Scores and club news also come from ESPN, with times in UK time. While games are on, the table shows them as it stands, counting the scores so far as if they were final until ESPN’s standings take the games in. Cup and international scores cover the FA Cup, the Carabao Cup, English clubs in Europe and the home nations. ESPN’s feed doesn’t say which UK channel shows a game, so the scores link to Live Football On TV’s listings for that. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)}. Stakes are approximate and shown where they have been reported. For clubs outside England the site covers ownership only.</p>
-    <p>Squad values are Transfermarkt estimates. Shirt sponsors come from Wikipedia’s season pages; most deal values are press reports that clubs have not confirmed. Revenue and wage bills come from the clubs’ filed accounts and leave out player sales; the wage history since 2015-16 is from Salary Sport and league finishes from Wikipedia. Stadium photos load from Wikipedia and Wikimedia Commons.</p>
+    <p>Squad values are Transfermarkt estimates. Shirt sponsors come from Wikipedia’s season pages. Anything marked † was reported in the press but hasn’t been confirmed by the club, such as shirt deal values and managers’ pay. Revenue and wage bills come from the clubs’ filed accounts and leave out player sales; the wage history since 2015-16 is from Salary Sport and league finishes from Wikipedia. Stadium photos load from Wikipedia and Wikimedia Commons.</p>
     </div></details>
     <canvas class="credit" data-left="${esc(CREDIT)}" data-right="v${APP_VERSION}" role="img" aria-label="${esc(CREDIT)}, version ${APP_VERSION}"></canvas>
   </footer>`;
@@ -1957,7 +1969,7 @@ function ownersBox(c) {
     const countries = LIST.format(o.c.map(cc => FLAGS[cc][0]));
     return `<li class="${o.maj ? '' : 'minor'}">
       <span class="ofl">${o.c.map(cc => flag(cc, o.maj ? 30 : 24)).join('')}</span>
-      <span class="onm">${sw}${esc(o.n)}</span><span class="ost">${esc(o.st)}</span>
+      <span class="onm">${sw}${esc(o.n)}</span><span class="ost">${dag(o.st)}</span>
       <span class="ocountry">${esc(countries || 'Country not published')}</span>
       ${o.d ? `<span class="odetail">${esc(o.d)}</span>` : ''}</li>`;
   }).join('');
@@ -1965,7 +1977,7 @@ function ownersBox(c) {
     ? `<p class="note"><span class="sw" style="background:var(--rest)" aria-hidden="true"></span>${esc(c.restLabel || 'Other shareholders')}</p>` : '';
   return `<section class="box owners" aria-labelledby="b-own">${engrave(paintOf(c))}
     <h2 id="b-own">Owners</h2>${bar}<ul class="olist">${items}</ul>${rest}
-    ${c.ownNote ? `<p class="note">${esc(c.ownNote)}</p>` : ''}</section>`;
+    ${c.ownNote ? `<p class="note">${esc(c.ownNote)}</p>` : ''}${dagNote(...c.owners.map(o => o.st))}</section>`;
 }
 
 function squadBox(c) {
@@ -1998,13 +2010,13 @@ function squadBox(c) {
 function sponsorBox(c) {
   const s = c.spons;
   const name = s.shirt ? `<p class="sponsor-name">${esc(s.shirt)}</p>` : `<p class="sponsor-name none">No shirt sponsor</p>`;
-  const val = !s.shirt ? '' : s.val ? `<p class="sponsor-val">${esc(s.val[0].toUpperCase() + s.val.slice(1))}</p>` : `<p class="sponsor-val">Value not disclosed</p>`;
+  const val = !s.shirt ? '' : s.val ? `<p class="sponsor-val">${dag(s.val[0].toUpperCase() + s.val.slice(1))}</p>` : `<p class="sponsor-val">Value not disclosed</p>`;
   const kv = [];
-  if (s.sleeve) kv.push(`<dt>Sleeve</dt><dd>${esc(s.sleeve)}${s.sleeveVal ? `<small>${esc(s.sleeveVal)}</small>` : ''}</dd>`);
+  if (s.sleeve) kv.push(`<dt>Sleeve</dt><dd>${esc(s.sleeve)}${s.sleeveVal ? `<small>${dag(s.sleeveVal)}</small>` : ''}</dd>`);
   if (s.kit) kv.push(`<dt>Kit maker</dt><dd>${esc(s.kit)}</dd>`);
   return `<section class="box sponsor flow" aria-labelledby="b-spons"><div class="flow-top"><h2 id="b-spons">Shirt sponsor</h2>
-    ${name}${val}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div>
-    <span class="grow" aria-hidden="true"></span><dl class="kv" style="margin-top:12px">${kv.join('')}</dl></section>`;
+    ${name}${val}${s.note ? `<p class="note">${dag(s.note)}</p>` : ''}</div>
+    <span class="grow" aria-hidden="true"></span><dl class="kv" style="margin-top:12px">${kv.join('')}</dl>${dagNote(s.shirt && s.val, s.sleeve && s.sleeveVal, s.note)}</section>`;
 }
 
 /* Where the fans live */
@@ -2471,8 +2483,23 @@ function showStadium(c) {
 function fitDisplay() {
   document.querySelectorAll('.club-name, .home-title, .comp-title').forEach(el => {
     el.style.fontSize = '';
-    let size = parseFloat(getComputedStyle(el).fontSize), guard = 0;
-    while (el.scrollWidth > el.clientWidth + 1 && size > 22 && guard++ < 40) { size *= .94; el.style.fontSize = size.toFixed(1) + 'px'; }
+    if (el.clientWidth < 10) return;   // hidden for screen readers only
+    // measured exactly: scrollWidth is rounded, so a pixel or two of overflow could slip through
+    const rg = document.createRange(); rg.selectNodeContents(el);
+    const cs = getComputedStyle(el), room = () => el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const over = () => el.scrollWidth > el.clientWidth + 1 || rg.getBoundingClientRect().width > room() + .25;
+    let size = parseFloat(cs.fontSize), guard = 0;
+    while (over() && size > 22 && guard++ < 40) { size *= .94; el.style.fontSize = size.toFixed(1) + 'px'; }
+  });
+  fitOwners();
+}
+// An owner's name and stake share a line. Where a word in the name is too long to fit beside the stake, the stake
+// moves underneath rather than running into it.
+function fitOwners() {
+  document.querySelectorAll('.olist li').forEach(li => {
+    li.classList.remove('stack');
+    const nm = li.querySelector('.onm');
+    if (nm && nm.scrollWidth > nm.clientWidth + .5) li.classList.add('stack');
   });
 }
 
@@ -3329,7 +3356,9 @@ async function showManager(c) {
   if (currentClub !== c.id) return;
   const el = document.getElementById('sq-mgr');
   if (el) { const h = mgrHTML(c); el.innerHTML = h; el.hidden = !h; }
-  const n = document.getElementById('sq-note'); if (n) n.textContent = sqNote(c);
+  const n = document.getElementById('sq-note');
+  if (n) { n.textContent = sqNote(c); const old = document.getElementById('sq-dag'); if (old) old.remove();
+    if (mgrDag(c)) n.insertAdjacentHTML('afterend', `<p class="note dag-note" id="sq-dag">${DAG_NOTE}</p>`); }
   const s = document.getElementById('club-sources'); if (s) s.innerHTML = clubSources(c);
 }
 const hasMgr = c => !!(MGR[c.id] && MGR[c.id].people && MGR[c.id].people.length);
@@ -3346,11 +3375,13 @@ function mgrHTML(c) {
   return `<dl class="kv">
       <dt>${v.people.length > 1 ? 'Managers' : 'Manager'}</dt><dd>${who}${v.interim ? '<small>Interim</small>' : ''}</dd>
       ${nats.length ? `<dt>${nats.length > 1 ? 'Countries' : 'Country'}</dt><dd>${nats.map(esc).join(' and ')}</dd>` : ''}
-      ${d && d.deal ? `<dt>Contract</dt><dd>${esc(d.deal)}</dd>` : ''}
-      ${d && d.pay ? `<dt>Pay <span class="kv-q">(reported)</span></dt><dd>${esc(d.pay)}</dd>` : ''}
+      ${d && d.deal ? `<dt>Contract</dt><dd>${dag(d.deal)}</dd>` : ''}
+      ${d && d.pay ? `<dt>Pay</dt><dd>${esc(d.pay)}${DAG}</dd>` : ''}
     </dl>`;
 }
 const sqNote = c => hasMgr(c) ? 'Squad from ESPN, manager from Wikipedia.' : 'From ESPN.';
+// pay is always a press figure; a contract only where it's marked †
+const mgrDag = c => { const d = mgrDeal(c); return !!(d && (d.pay || (d.deal || '').includes('†'))); };
 function mgrSources(c) {
   if (!hasMgr(c)) return '';
   const link = `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(CLUB_WIKI[c.id].replace(/ /g, '_')).replace(/%2F/g, '/')}" target="_blank" rel="noopener">Wikipedia</a> (live)`;
@@ -3420,7 +3451,7 @@ function drawSquad(c) {
         + (hasStats ? `<td class="sq-apps num">${apps(p)}</td><td class="sq-gls num">${p.goals == null ? '0' : p.goals}</td>` : '')
         + (wide ? `<td class="sq-nat">${nat(p)}</td>` : '') + `</tr>`).join('')}</tbody></table>`).join('')}</div>
     ${hasStats ? `<p class="sq-key">Appearances and goals are for ${SQUAD[c.id].season ? `the ${esc(SQUAD[c.id].season)}` : 'this season’s league games'}, with substitute appearances in brackets.</p>` : ''}
-    <p class="note" id="sq-note">${sqNote(c)}</p>`;
+    <p class="note" id="sq-note">${sqNote(c)}</p>${mgrDag(c) ? `<p class="note dag-note" id="sq-dag">${DAG_NOTE}</p>` : ''}`;
   fitNames(box);
 }
 // Every name shows in full where it fits. A really long one is set in smaller type until it does, down to 11px; only if
