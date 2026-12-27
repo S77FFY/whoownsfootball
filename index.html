@@ -1,57 +1,60 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.27
+  Who Owns Football  v1.0.28
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.27·2026-12-26·7f3cb5">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.28·2026-12-27·7f3cb6">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.27">
-<meta name="theme-color" content="#08251a">
+<meta name="app-version" content="1.0.28">
+<meta name="theme-color" content="#03150c">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
 <title>Who Owns Football</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102a1f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M32 15v34M15 32h34' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308692f'/%3E%3Cg transform='translate%289 11%29 scale%28.8%29'%3E%3CclipPath id='b'%3E%3Cpath d='M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z'/%3E%3C/clipPath%3E%3Cpath d='M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z' fill='%23fff'/%3E%3Cg clip-path='url%28%23b%29'%3E%3Cpath d='M50 20L39 14.1L37.4 -.5L62.6 -.5L61 14.1ZM78.5 40.7L80.7 28.5L94.1 22.4L101.9 46.4L87.5 49.3ZM67.6 74.3L79.9 72.6L89.8 83.4L69.5 98.2L62.2 85.5ZM32.4 74.3L37.8 85.5L30.5 98.2L10.2 83.4L20.1 72.6ZM21.5 40.7L12.5 49.3L-1.9 46.4L5.9 22.4L19.3 28.5ZM50 33L66.2 44.7L60 63.8L40 63.8L33.8 44.7Z' fill='%2306140d'/%3E%3Cpath d='M60 63.8L70 77.5M40 63.8L30 77.5M33.8 44.7L17.7 39.5' stroke='%2306140d' stroke-width='4'/%3E%3C/g%3E%3Cpath d='M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M54.7 43.5L54.7 0A43.5 43.5 0 0 1 96.1 30.1Z' fill='%23ffe01b'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <style>
 :root{
   color-scheme: light;
   --paper:#ffffff;
-  --ink:#102a1f;          /* share-certificate ink: deep banknote green-black */
-  --ink-2:#4e6158;        /* secondary text */
-  --rule:#dce3df;         /* hairlines */
-  --rule-2:#c4cfc9;
-  --wash:#f2f6f4;
-  --accent:#0b6b4c;       /* links, focus, the one data hue on the home chart */
+  --ink:#06140d;          /* share-certificate ink: deep banknote green-black */
+  --ink-2:#3f4f47;        /* secondary text */
+  --rule:#d5ded9;         /* hairlines */
+  --rule-2:#aebcb5;
+  --wash:#e8f2ec;
+  --accent:#007a3d;       /* links, focus, the one data hue on the home chart */
   /* The page is a pitch at night: wide mown bands, the halfway line and centre circle in faint chalk, lit from above */
-  --turf:#0d3826;         /* night turf: white text on it is about 12:1 */
-  --turf-2:#11402c;       /* the next mown band, a shade lighter */
-  --chalk:rgba(255,255,255,.07);   /* faint on phones, where the halfway line runs behind the text */
+  --turf:#07602c;         /* floodlit turf */
+  --sun:#ffe01b;          /* the logo's yellow */
+  --live:#d3122a;         /* games on now */
+  --turf-2:#0a7237;       /* the next mown band, a shade lighter */
+  --chalk:rgba(255,255,255,.16);   /* faint on phones, where the halfway line runs behind the text */
   --band:clamp(80px,10vmax,160px);   /* one mown band */
   --ring:clamp(140px,18vmax,300px);  /* centre circle radius */
   --cx:50vw;              /* where the halfway line runs */
   --cy:36vh;              /* the centre spot */
-  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --rest:#c8d0cc;
+  --s1:#1267e8; --s2:#ff5f1f; --s3:#00ab7d; --s4:#f5a800; --rest:#c8d0cc;
   /* Stadium signage: DIN Condensed on Apple devices, Bahnschrift (also DIN) on Windows, Roboto Condensed on Android */
   --display:"DIN Condensed","DINCondensed-Bold","Bahnschrift","Roboto Condensed",sans-serif-condensed,"Arial Narrow","Liberation Sans Narrow",sans-serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --aside-w:360px;
   --tuck:clamp(70px,15vh,170px);   /* how far the boxes ride up over the stadium */
   --gutter:16px;
-  --bar:rgba(6,31,21,.84);   /* top bar: smoked glass over the pitch */
+  --bar:#03150c;
   --bar-h:calc(52px + env(safe-area-inset-top));
 }
 @media (min-width:1280px){ :root{ --aside-w:400px; } }
-@media (min-width:900px){ :root{ --cx:calc(var(--aside-w) + (100vw - var(--aside-w)) / 2); --cy:44vh; --chalk:rgba(255,255,255,.085); } }   /* centre the pitch on the main column */
+@media (min-width:900px){ :root{ --cx:calc(var(--aside-w) + (100vw - var(--aside-w)) / 2); --cy:44vh; --chalk:rgba(255,255,255,.24); } }   /* centre the pitch on the main column */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 8px)}
 body{margin:0;background:var(--turf);color:var(--ink);font:400 16px/1.5 var(--sans);font-kerning:normal}
 /* Fixed, so the pitch stays put while the tables and panels scroll over it */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(140% 80% at 50% -18%,rgba(214,250,229,.2),rgba(214,250,229,0) 60%),
-  linear-gradient(rgba(2,16,10,0) 50%,rgba(2,16,10,.34)),
+  radial-gradient(90% 60% at 0 -8%,rgba(120,255,110,.2),rgba(120,255,110,0) 70%),radial-gradient(90% 60% at 100% -8%,rgba(120,255,110,.2),rgba(120,255,110,0) 70%),
+  linear-gradient(rgba(1,30,14,0) 45%,rgba(1,30,14,.5)),
   radial-gradient(circle at var(--cx) var(--cy),rgba(255,255,255,.16) 0 3.5px,rgba(255,255,255,0) 4.5px),
   radial-gradient(circle at var(--cx) var(--cy),rgba(255,255,255,0) calc(var(--ring) - 1px),var(--chalk) calc(var(--ring) - 1px) calc(var(--ring) + 1px),rgba(255,255,255,0) calc(var(--ring) + 1px)),
   linear-gradient(var(--chalk),var(--chalk)) calc(var(--cx) - 1px) 0/2px 100% no-repeat,
@@ -226,9 +229,6 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 .back::before{content:"";width:10px;height:10px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin-left:4px}
 .club-head{position:relative;z-index:3;margin-top:4px}
 .club-name{font-size:clamp(54px,12.5cqi,164px);margin:0;max-width:16ch;color:#fff}
-.kitbar{display:flex;height:6px;width:min(220px,42%);margin:18px 0 0;border-radius:99px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-.kitbar i{flex:1;background:var(--c1)}
-.kitbar i + i{background:var(--c2)}
 .club-meta{margin:12px 0 0;color:#fff;font-size:15px;max-width:62ch}
 .club-meta strong{color:#fff;font-weight:700}
 
@@ -250,8 +250,6 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 @container (min-width:614px){ .box.owners,.box.money,.box.fans,.box.players{grid-column:span 2} }
 .box{container-type:inline-size;min-width:0;background:#fff;border-radius:16px;padding:18px 20px 20px}
 .box h2{margin:0 0 8px;font:700 15px/1.25 var(--sans)}
-.box.owners{padding-top:0;overflow:hidden}
-.engrave{display:block;height:14px;margin:0 -20px 16px;width:calc(100% + 40px)}
 .fig{font:700 clamp(34px,14cqi,58px)/1.02 var(--sans);letter-spacing:-.025em;margin:4px 0 6px}
 .fig small{font-size:.42em;font-weight:600;color:var(--ink-2);letter-spacing:0}
 .figsub{font-size:13.5px;color:var(--ink-2);margin:0 0 12px}
@@ -367,7 +365,7 @@ svg.flag{display:block;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 
 a.sc-team:hover span{text-decoration:underline}
 .sc-mid{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
 .sc-mid small{display:block;font:500 11px/1.25 var(--sans);color:var(--ink-2)}
-.sc-row.live .sc-mid small{color:#b4232b;font-weight:700}
+.sc-row.live .sc-mid small{color:var(--live);font-weight:700}
 .sc-empty{font-size:14px;color:var(--ink-2);margin:12px 0 2px}
 /* UK TV channels: a line under the game, across the row */
 .sc-ch{grid-column:1 / -1;justify-self:center;display:flex;align-items:center;gap:6px;margin:-3px 0 8px;font:500 12.5px/1.3 var(--sans);color:var(--ink-2);text-align:center}
@@ -389,20 +387,20 @@ a.sc-team:hover span{text-decoration:underline}
 .sc-comp{color:var(--ink)}   /* the competition, ahead of the date, in the cups and internationals card */
 .sc-fl{flex:none;font-size:15px;line-height:1}   /* a national team's flag, where a club has its crest */
 /* The table as it stands, while games are on: the games above the table, arrows for moves, playing sides marked */
-.league-head .asof.lt{color:#b4232b;font-weight:600}
-.league-head .asof.lt::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#b4232b;vertical-align:1px;animation:lt-pulse 1.6s ease-in-out infinite}
+.league-head .asof.lt{color:var(--live);font-weight:600}
+.league-head .asof.lt::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--live);vertical-align:1px;animation:lt-pulse 1.6s ease-in-out infinite}
 @keyframes lt-pulse{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){ .league-head .asof.lt::before{animation:none} }
 .lt-games{padding:2px 20px 8px 12px;border-bottom:1px solid var(--rule-2)}
-.lt-h{font:700 13px/1.3 var(--sans);color:#b4232b;margin:10px 0 0}
+.lt-h{font:700 13px/1.3 var(--sans);color:var(--live);margin:10px 0 0}
 .lt-games .sc-list{max-width:none}
 .lt-games .sc-row{min-height:38px;font-size:14px}
 .trow .pos{position:relative}
 .trow .mv{position:absolute;left:-7px;top:50%;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent}
 .trow .mv.up{border-bottom:6px solid #15a05a;margin-top:-4px}
-.trow .mv.down{border-top:6px solid #b4232b;margin-top:-2px}
-.trow.on{box-shadow:inset 3px 0 0 #b4232b}
-.trow.on .pos{color:#b4232b;font-weight:700}
+.trow .mv.down{border-top:6px solid var(--live);margin-top:-2px}
+.trow.on{box-shadow:inset 3px 0 0 var(--live)}
+.trow.on .pos{color:var(--live);font-weight:700}
 /* Club news */
 .box.news{grid-column:1 / -1}
 .news-list{list-style:none;margin:8px 0 0;padding:0}
@@ -463,6 +461,128 @@ a.sc-team:hover span{text-decoration:underline}
 .lock{position:fixed;inset:0;z-index:300;background:#fff;display:grid;place-items:center;padding:24px;text-align:center}
 .lock p{font-size:18px;max-width:30ch;margin:14px auto 0}
 .lock .display{font-size:56px}
+/* ---------- Sharper look (v1.0.28): solid colour bands, floodlit pitch, club colours on club pages ---------- */
+.topbar{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 3px 0 var(--sun)}
+.tb-word{display:block;padding:0;line-height:0}
+@media (min-width:900px){ .tb-word{padding-left:16px} }
+.logo{display:block;height:36px;width:auto}
+@media (max-width:599.98px){ .logo{height:32px} .tb-btn{padding:0 10px 0 12px;gap:7px} .tb-in{gap:7px} }
+@media (max-width:389.98px){ .logo{height:28px} }
+@media (max-width:340px){ .logo{height:24px} }
+.tb-btn,.tb-coffee{background:#fff;border-color:#fff;color:var(--ink);font-weight:700}
+.tb-btn:hover,.tb-coffee:hover{background:var(--sun);border-color:var(--sun)}
+@media (min-width:1160px){
+  .tb-coffee,.tb-coffee:hover{background:none;color:#fff}
+  .tb-list a{color:#fff;font-weight:700;font-size:15px}
+  .tb-list a:hover{color:var(--sun)}
+  .tb-list a[aria-current]{background:var(--sun);color:var(--ink);box-shadow:none}
+}
+.comp-title,.home-title{text-shadow:0 .045em 0 #02280f}
+.comp-title{font-size:clamp(50px,16vw,84px)}
+.brand .dek{color:var(--sun);font-weight:700}
+.lede{font-weight:600}
+.lede-row{position:relative;clip-path:inset(-30px -60px -44px -20px)}   /* the ball stops behind the first card, however short that is */
+.bigball{display:none}
+@media (min-width:1160px){
+  .bigball{display:block;position:absolute;right:26px;top:-4px;width:270px;height:270px;transform:rotate(12deg)}
+  .home .card{position:relative;z-index:1}
+}
+.league,.card,.box{border-radius:14px;box-shadow:0 0 0 1px rgba(1,30,14,.25),0 12px 28px -6px rgba(1,30,14,.6)}
+
+/* Heading bands: ink on the league pages, the club's own colour on club pages */
+.league-head,.sc-head,.card > h2:first-child{background:var(--ink);color:#fff}
+.league-head{-webkit-backdrop-filter:none;backdrop-filter:none;border:0;align-items:center;padding:12px 20px 11px 14px}
+.league-head h2,.home h2,.home .scores h2,.box h2{font:700 25px/1 var(--display);font-stretch:condensed;text-transform:uppercase;letter-spacing:.01em}
+.league-head span,.league-head .asof.lt{color:#fff;font-weight:600}
+.league-head .asof.live::before{background:#2be37f}
+.league-head .asof.lt{background:var(--live);padding:3px 8px;border-radius:5px}
+.league-head .asof.lt::before{background:#fff}
+.card{padding-top:0;overflow:clip}
+.sc-head,.card > h2:first-child{margin:0 -18px 14px;padding:13px 18px 12px}
+.home .scores .sc-head h2{margin:0}
+.home .card > h2:first-child{margin:0 -18px 14px}
+@media (min-width:900px){ .sc-head,.home .card > h2:first-child{margin:0 -26px 18px;padding:15px 26px 13px} }
+.sc-tv{color:var(--sun)}
+.box{padding-top:0;overflow:clip}
+.box h2{margin:0 -20px 16px;padding:12px 20px 11px;background:var(--cp);color:var(--onp)}
+
+/* The table */
+.trow{grid-template-columns:23px 19px minmax(0,1fr) 39px 22px 35px 28px;column-gap:7px;padding:0 16px 0 11px;min-height:47px}
+.trow.head{background:var(--wash);color:var(--ink);font-weight:600;border-bottom:0}
+.trow .crest{width:19px;height:22.8px}
+.trow .nm{font-weight:700}
+.trow .pts{font-size:17.5px;font-weight:800;padding-top:2px}
+.trow.head .pts,.trow.head .num{font-size:12px;font-weight:600;padding-top:0}
+.trow .pos{color:var(--ink);text-align:center}
+.trow .pos b{display:block;height:22px;line-height:22px;border-radius:5px;font-weight:700}
+.z-a{background:#007a3d;color:#fff}
+.z-b{background:#1267e8;color:#fff}
+.z-z{background:var(--live);color:#fff}
+.trow.on .pos{color:var(--live)}
+.trow .mv{left:-9px}
+.zones{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:13px 16px 0;font-size:13px;font-weight:600}
+.zones span{display:inline-flex;align-items:center;gap:6px}
+.zones i{width:13px;height:13px;border-radius:3px}
+
+/* Scores as a scoreboard */
+.sc-list{max-width:none}
+.sc-row{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:9px;min-height:54px;font-size:15px}
+.sc-more{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:9px;color:var(--ink)}
+.sc-team{font-weight:600}
+.sc-team.win{font-weight:800}
+.sc-team .crest{width:19px;height:22.8px}
+.sc-mid,.sc-x,.sc-x:hover{background:var(--ink);color:#fff;border-radius:7px;padding:5px 2px;font-size:17px;font-weight:800;line-height:1.1}
+.sc-mid small,.sc-row.live .sc-mid small{color:#fff;font-weight:600}
+.sc-row.live .sc-mid{background:var(--live)}
+.sc-row.pre .sc-mid{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-size:15.5px;padding:7px 2px}
+.sc-row.off .sc-mid{background:none;padding:0}
+.sc-row.off .sc-mid small{color:var(--ink-2)}
+.lt-games .sc-row{min-height:50px}
+.sc-day,.sc-head + .sc-day{font:700 13.5px/1.3 var(--sans);color:var(--ink);background:var(--wash);border-radius:6px;padding:6px 10px;margin:14px 0 2px}
+.sc-head + .sc-day{margin-top:0}
+.sc-sec{font-size:17px}
+
+/* Owners by country */
+.nat-btn{min-height:50px}
+.nat-name{font-weight:700}
+.nat-track,.nat-bar{height:20px}
+.nat-bar{border-radius:0 5px 5px 0}
+.nat-n{font-size:18px;font-weight:800}
+
+/* Club page: the name on a panel in the club's colours */
+.club-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:26px;padding:24px 18px 24px 20px;border-radius:14px;background:var(--c1);box-shadow:inset 0 0 0 3px #fff,0 12px 28px -6px rgba(1,30,14,.6);max-width:1180px}
+.club-hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:-40px;width:106px;background:var(--c2);transform:skewX(-14deg);box-shadow:-9px 0 0 var(--c1),-16px 0 0 var(--c2)}
+.club-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #fff;pointer-events:none}
+.club-hero .crest{width:50px;height:60px;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.club-name{color:var(--on1);max-width:none}
+@media (min-width:900px){
+  .club-hero{padding:38px 40px 38px 34px;gap:90px}
+  .club-hero .crest{width:100px;height:120px}
+  .club-hero::before{width:220px;right:-50px;box-shadow:-18px 0 0 var(--c1),-32px 0 0 var(--c2)}
+}
+.club-meta{margin-top:16px;font-size:16px;font-weight:500}
+.stadium{border-radius:14px}
+.fig{font-weight:800;color:var(--ink)}
+.seg{height:16px;gap:3px}
+.seg span{border-radius:4px}
+.kv dd,.ost{font-weight:700}
+.foot{color:#fff}
+.credit{color:rgba(255,255,255,.85)}
+.sq-mgr .kv{border-top:0;padding-top:0}
+/* Phones: tighter score rows, so club names still show in full */
+@media (max-width:599.98px){
+  .sc-row,.sc-more{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:6px}
+  .sc-row,.lt-games .sc-row{font-size:14px}
+  .sc-team{gap:5px}
+  .sc-team .crest{width:16px;height:19.2px}
+  .sc-mid,.sc-x,.sc-x:hover{font-size:16px}
+  .sc-row.pre .sc-mid{font-size:14.5px}
+}
+@media (max-width:379.98px),(min-width:900px) and (max-width:1279.98px){
+  .trow{font-size:14px;column-gap:5px;padding:0 12px 0 9px;grid-template-columns:22px 17px minmax(0,1fr) 39px 20px 32px 27px}
+  .trow .crest{width:17px;height:20.4px}
+}
+@media (max-width:340px){ .logo{height:23px} .tb-btn{padding:0 8px 0 9px;gap:5px;font-size:13px} .tb-in{gap:5px;padding:0 12px} }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
 @media (forced-colors:active){ .seg span,.nat-bar,.crest,.hist-plot .bar,.hist-plot .dot,.hist-plot .ln{forced-color-adjust:none} }
 </style>
@@ -472,7 +592,7 @@ a.sc-team:hover span{text-decoration:underline}
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="tb-in">
-    <a class="tb-word display" href="#/"><span>Who owns</span> <span>football</span></a>
+    <a class="tb-word" href="#/" aria-label="Who Owns Football"><svg class="logo" viewBox="0 0 823 218" aria-hidden="true"><g transform="translate(-2 4) scale(2.18)"><clipPath id="b"><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z"/></clipPath><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z" fill="#fff"/><g clip-path="url(#b)"><path d="M50 20L39 14.1L37.4 -.5L62.6 -.5L61 14.1ZM78.5 40.7L80.7 28.5L94.1 22.4L101.9 46.4L87.5 49.3ZM67.6 74.3L79.9 72.6L89.8 83.4L69.5 98.2L62.2 85.5ZM32.4 74.3L37.8 85.5L30.5 98.2L10.2 83.4L20.1 72.6ZM21.5 40.7L12.5 49.3L-1.9 46.4L5.9 22.4L19.3 28.5ZM50 33L66.2 44.7L60 63.8L40 63.8L33.8 44.7Z" fill="#06140d"/><path d="M60 63.8L70 77.5M40 63.8L30 77.5M33.8 44.7L17.7 39.5" stroke="#06140d" stroke-width="4"/></g><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M54.7 43.5L54.7 0A43.5 43.5 0 0 1 96.1 30.1Z" fill="#ffe01b"/></g><g transform="translate(248 0)"><g transform="translate(38 0) skewX(-10)"><path d="M12 0L12 77L23 88L59 88L70 77L70 0M41 26L41 88M100.3 0L100.3 100M136.3 0L136.3 100M100.3 50L136.3 50M177.6 12L193.6 12L204.6 23L204.6 77L193.6 88L177.6 88L166.6 77L166.6 23ZM272.1 12L288.1 12L299.1 23L299.1 77L288.1 88L272.1 88L261.1 77L261.1 23ZM329.4 0L329.4 77L340.4 88L376.4 88L387.4 77L387.4 0M358.4 26L358.4 88M417.7 100L417.7 0M456.7 100L456.7 0M537 12L498 12L487 23L487 39L498 50L514 50L525 61L525 77L514 88L475 88" fill="none" stroke="#fff" stroke-width="24"/><path d="M418.9 0L431.7 0L455.5 100L442.7 100Z" fill="#fff"/><path d="M54 130L12 130L12 218M12 170L48 170M88 130L104 130L115 141L115 195L104 206L88 206L77 195L77 141ZM161 130L177 130L188 141L188 195L177 206L161 206L150 195L150 141ZM211 130L269 130M240 130L240 218M292 130L315 130L326 141L326 162L330 176L330 195L319 206L292 206ZM292 168L326 168M365 218L365 141L376 130L392 130L403 141L403 218M365 180L403 180M438 118L438 206L476 206M499 118L499 206L537 206" fill="none" stroke="#ffe01b" stroke-width="24"/></g></g></svg></a>
     <nav class="tb-nav" id="tb-nav" aria-label="Competitions">
       <button class="tb-btn" id="tb-btn" type="button" aria-expanded="false" aria-controls="tb-list"><span class="tb-cur" id="tb-cur">Premier League</span><span class="tb-chev" aria-hidden="true"></span></button>
       <ul class="tb-list" id="tb-list">
@@ -503,8 +623,8 @@ a.sc-team:hover span{text-decoration:underline}
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.27';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.27·2026-12-26·7f3cb5';
+const APP_VERSION = '1.0.28';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.28·2026-12-27·7f3cb6';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -1710,15 +1830,18 @@ const kitStyle = c => `--c1:${c.col[0]};--c2:${c.col[1]}`;
 const ROUND = new Set(['brentford', 'brighton', 'chelsea', 'leicester', 'mancity', 'birmingham', 'southampton',
   'bayern', 'dortmund', 'fenerbahce', 'inter', 'napoli', 'psg', 'realmadrid']);
 const SHIELD = 'M1.5 1.5H18.5V10.5C18.5 16.6 14.9 20.6 10 22.6C5.1 20.6 1.5 16.6 1.5 10.5Z';
-const EDGE = 'fill="none" stroke="#102a1f" stroke-opacity=".45" stroke-width="1.1"';
+const EDGE = 'fill="none" stroke="#06140d" stroke-width="1.3"';
 const crest = c => {
   const [main, rim] = c.col, round = ROUND.has(c.id);
   const art = round
-    ? `<circle cx="10" cy="12" r="9" fill="${rim}"/><circle cx="10" cy="12" r="6.8" fill="${main}"/><circle cx="10" cy="12" r="9" ${EDGE}/>`
+    ? `<circle cx="10" cy="12" r="9" fill="${rim}"/><circle cx="10" cy="12" r="6.8" fill="${main}"/><path d="M10 3A9 9 0 0 1 10 21Z" fill="#000" fill-opacity=".17"/><circle cx="10" cy="12" r="9" ${EDGE}/>`
     : `<path d="${SHIELD}" fill="${rim}"/><path d="${SHIELD}" fill="${main}" transform="translate(10 12) scale(.78) translate(-10 -12)"/>`
-      + `<path d="${SHIELD}" ${EDGE} stroke-linejoin="round"/>`;
+      + `<path d="M10 1.5H18.5V10.5C18.5 16.6 14.9 20.6 10 22.6Z" fill="#000" fill-opacity=".17"/><path d="${SHIELD}" ${EDGE} stroke-linejoin="round"/>`;
   return `<svg class="crest${round ? ' round' : ''}" viewBox="0 0 20 24" aria-hidden="true">${art}</svg>`;
 };
+// Text colour for a panel in a club's colour, and the club colour used for box headings (never white on white)
+const onOf = hex => lumOf(hex) > .24 ? '#06140d' : '#fff';
+const clubStyle = c => `${kitStyle(c)};--on1:${onOf(c.col[0])};--cp:${paintOf(c)};--onp:${onOf(paintOf(c))}`;
 const srcLink = k => SRC[k] ? `<a href="${esc(SRC[k][1])}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>` : '';
 const srcList = ks => [...new Set(ks)].map(srcLink).filter(Boolean).join(', ');
 function standing(id, lg) {
@@ -1737,6 +1860,11 @@ function tableFlags(c) {
   const seen = []; for (const o of c.owners) { if (!o.maj) continue; const f = o.c[0]; if (f && !seen.includes(f)) seen.push(f); if (seen.length === 2) break; }
   return seen.map(f => flag(f, 18)).join('');
 }
+// Which part of the table a place is in, by the dotted lines: a goes up, b plays off, z goes down
+const ZONES = { pl: ['a', '', 'z'], ch: ['a', 'b', '', 'z'], l1: ['a', 'b', '', 'z'], l2: ['a', 'b', '', 'z'], ucl: ['a', 'b', 'z'] };
+const ZONE_KEY = { pl: { a: 'Champions League', z: 'Relegated' }, ucl: { a: 'Last 16', b: 'Play-off round', z: 'Out' } };
+const zoneOf = (lg, pos) => ZONES[lg][LEAGUES[lg].cuts.filter(x => pos > x).length];
+const zoneKey = lg => `<p class="zones" aria-hidden="true">${Object.entries(ZONE_KEY[lg] || { a: 'Promoted', b: 'Play-offs', z: 'Relegated' }).map(([z, t]) => `<span><i class="z-${z}"></i>${t}</span>`).join('')}</p>`;
 function tableHTML(lg) {
   const L = LEAGUES[lg], lt = asItStands(lg);   // while games are on, the table as it stands
   let rows = `<div class="trow head" aria-hidden="true"><span class="pos"></span><span></span><span>Club</span><span class="own">Owners</span><span class="num">P</span><span class="num">GD</span><span class="num">Pts</span></div>`;
@@ -1744,7 +1872,7 @@ function tableHTML(lg) {
     const c = BY_ID[r[0]], gd = r[5] - r[6], pos = i + 1, dd = dedOf(r, lg), cut = L.cuts.includes(pos) ? ' cut' : '';
     const on = !!lt && lt.playing.has(r[0]), was = lt ? lt.was.get(r[0]) : pos, mvd = was !== pos ? (pos < was ? 'up' : 'down') : '';
     const ded = dd > 0 ? `<span class="ded" title="${dd} points deducted">−${dd}</span>` : '';
-    const cells = `<span class="pos">${mvd ? `<span class="mv ${mvd}" aria-hidden="true"></span>` : ''}${pos}</span>${crest(c)}<span class="nm">${esc(c.short)}</span><span class="fl">${tableFlags(c)}</span>
+    const cells = `<span class="pos">${mvd ? `<span class="mv ${mvd}" aria-hidden="true"></span>` : ''}<b class="${zoneOf(lg, pos) ? 'z-' + zoneOf(lg, pos) : ''}">${pos}</b></span>${crest(c)}<span class="nm">${esc(c.short)}</span><span class="fl">${tableFlags(c)}</span>
       <span class="num">${r[1]}</span><span class="num">${gdText(gd)}</span><span class="num pts">${r[7]}${ded}</span>`;
     // A club ESPN lists that this site has no page for yet (a new arrival next season) gets a plain row
     if (c.guest) { rows += `<div class="trow guest${cut}${on ? ' on' : ''}" style="${kitStyle(c)}">${cells}</div>`; return; }
@@ -1756,7 +1884,7 @@ function tableHTML(lg) {
   return `<section class="league${lt ? ' as-it-stands' : ''}" aria-labelledby="h-${lg}">
     <div class="league-head"><h2 id="h-${lg}">${L.name}</h2>${asof}</div>
     ${games}<div>${rows}</div>
-    <p class="league-key">${L.key}${lt && lt.counted ? ' As it stands counts today’s games at their scores so far.' : ''}</p>
+    ${zoneKey(lg)}<p class="vh">${L.key}</p>${lt && lt.counted ? '<p class="league-key">As it stands counts today’s games at their scores so far.</p>' : ''}
   </section>`;
 }
 const PICK = {
@@ -1809,7 +1937,7 @@ function renderHome(lg) {
   const changes = shownChanges.map(ch => { const c = BY_ID[ch.id]; return `<li><time>${esc(ch.d)}</time><a href="#/club/${c.id}">${esc(c.name)}</a><p>${dag(ch.t)}</p></li>`; }).join('');
   $('#main').innerHTML = `<section class="home" aria-labelledby="home-title">
     <h1 class="home-title display" id="home-title">Who owns ${L.the}?</h1>
-    <p class="lede top">${esc(lede)}</p>
+    <div class="lede-row"><p class="lede top">${esc(lede)}</p><svg class="bigball" viewBox="0 -2 100 100" aria-hidden="true"><clipPath id="bb"><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z"/></clipPath><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z" fill="#fff"/><g clip-path="url(#bb)"><path d="M50 20L39 14.1L37.4 -.5L62.6 -.5L61 14.1ZM78.5 40.7L80.7 28.5L94.1 22.4L101.9 46.4L87.5 49.3ZM67.6 74.3L79.9 72.6L89.8 83.4L69.5 98.2L62.2 85.5ZM32.4 74.3L37.8 85.5L30.5 98.2L10.2 83.4L20.1 72.6ZM21.5 40.7L12.5 49.3L-1.9 46.4L5.9 22.4L19.3 28.5ZM50 33L66.2 44.7L60 63.8L40 63.8L33.8 44.7Z" fill="#06140d"/><path d="M60 63.8L70 77.5M40 63.8L30 77.5M33.8 44.7L17.7 39.5" stroke="#06140d" stroke-width="4"/></g><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M54.7 43.5L54.7 0A43.5 43.5 0 0 1 96.1 30.1Z" fill="#ffe01b"/></svg></div>
     <section class="card scores" id="scores" data-lg="${lg}" aria-labelledby="h-scores">${scoresHTML(lg)}</section>
     <section class="card scores" id="cups" aria-labelledby="h-cups">${cupsHTML()}</section>
     <p class="lede low">${esc(lede)}</p>
@@ -1938,8 +2066,8 @@ function stadiumArt(c) {
     ${ell(282, 110, cy, `fill="#fff" stroke="${a}" stroke-width="1.5" stroke-opacity=".6"`)}
     <g stroke="${a}" stroke-opacity=".38" stroke-width="1.2">${stairs}</g>
     ${ell(282, 110, cy, `fill="none" stroke="${a}" stroke-width="1.5" stroke-opacity=".6"`)}
-    ${ell(238, 92, cy, 'fill="#5a9e6f"')}
-    <path d="${box(0, 0, L, W)}" fill="#5a9e6f"/><g fill="#66ad7c">${mow}</g>
+    ${ell(238, 92, cy, 'fill="#17994a"')}
+    <path d="${box(0, 0, L, W)}" fill="#17994a"/><g fill="#24b65c">${mow}</g>
     <path d="${lines}" fill="none" stroke="#fff" stroke-width="1.8" stroke-opacity=".9" stroke-linejoin="round" stroke-linecap="round"/>
     <g fill="#fff" fill-opacity=".9">${spots}</g>
     ${near}
@@ -1947,15 +2075,6 @@ function stadiumArt(c) {
 }
 
 /* Engraved border for the owners box: share-certificate wave lines in the club colour */
-function engrave(color) {
-  let p = '';
-  for (let k = 0; k < 4; k++) {
-    let d = `M0 7`;
-    for (let x = 0; x <= 600; x += 6) d += ` L${x} ${(7 + 3.4 * Math.sin((x + k * 7.5) / 600 * Math.PI * 2 * 25)).toFixed(2)}`;
-    p += `<path d="${d}"/>`;
-  }
-  return `<svg class="engrave" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="14" fill="${color}" fill-opacity=".06"/><g fill="none" stroke="${color}" stroke-width=".8" stroke-opacity=".5" vector-effect="non-scaling-stroke">${p}</g></svg>`;
-}
 
 /* ======================= Club page ======================= */
 function ownersBox(c) {
@@ -1979,7 +2098,7 @@ function ownersBox(c) {
   }).join('');
   const rest = c.bar && numbered.length && (100 - numbered.reduce((a, o) => a + o.p, 0) > .5)
     ? `<p class="note"><span class="sw" style="background:var(--rest)" aria-hidden="true"></span>${esc(c.restLabel || 'Other shareholders')}</p>` : '';
-  return `<section class="box owners" aria-labelledby="b-own">${engrave(paintOf(c))}
+  return `<section class="box owners" aria-labelledby="b-own">
     <h2 id="b-own">Owners</h2>${bar}<ul class="olist">${items}</ul>${rest}
     ${c.ownNote ? `<p class="note">${esc(c.ownNote)}</p>` : ''}${dagNote(...c.owners.map(o => o.st))}</section>`;
 }
@@ -2027,8 +2146,8 @@ function sponsorBox(c) {
 function fansMap(f) {
   const r = 30, w = Math.sqrt(3) * r, pad = 4, rd = r - 2.2;
   // one green, light to dark, by share (0 to 60%); white type once the fill is dark
-  const ramp = v => { const t = Math.min(1, v / 60), A = [230, 242, 234], B = [13, 56, 38], m = i => Math.round(A[i] + (B[i] - A[i]) * t);
-    return { fill: `rgb(${m(0)},${m(1)},${m(2)})`, ink: t > .55 ? '#ffffff' : '#102a1f', dark: t > .55 }; };
+  const ramp = v => { const t = Math.min(1, v / 60), A = [196, 246, 212], B = [0, 92, 42], m = i => Math.round(A[i] + (B[i] - A[i]) * t);
+    return { fill: `rgb(${m(0)},${m(1)},${m(2)})`, ink: t > .72 ? '#ffffff' : '#06140d', dark: t > .72 }; };
   const hex = (cx, cy, rr) => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 180 * (60 * i - 90); return `${r3(cx + rr * Math.cos(a))},${r3(cy + rr * Math.sin(a))}`; }).join(' ');
   let cells = '', ring = '';
   for (const [k, [x, y]] of Object.entries(FANS_HEX)) {
@@ -2389,12 +2508,11 @@ function renderClub(id) {
   const english = c.lg !== 'ucl';
   const meta = clubMeta(c);
   const boxes = english ? ownersBox(c) + squadBox(c) + sponsorBox(c) + moneyBox(c) + fansBox(c) + playersBox(c) + newsBox(c) + histBox(c) : ownersBox(c) + playersBox(c) + newsBox(c);
-  $('#main').innerHTML = `<article class="club" style="${kitStyle(c)}" aria-labelledby="club-name">
+  $('#main').innerHTML = `<article class="club" style="${clubStyle(c)}" aria-labelledby="club-name">
     <canvas class="credit-top" data-center="${esc(CREDIT)}" aria-hidden="true"></canvas>
     <a class="back" href="#/league/${comp}">${esc(LEAGUES[comp].name)}</a>
     <header class="club-head">
-      <h1 class="club-name display" id="club-name">${esc(c.name)}</h1>
-      <div class="kitbar" aria-hidden="true"><i></i><i></i></div>
+      <div class="club-hero"><h1 class="club-name display" id="club-name">${esc(c.name)}</h1>${crest(c)}</div>
       <p class="club-meta" id="club-meta">${meta}</p>
     </header>
     <figure class="stadium" id="stadium" style="margin-bottom:0">
@@ -2849,7 +2967,7 @@ function scRow(e, lg, tv) {
     : `<span class="sc-mid">${inner}</span>`;
   const said = e.state === 'pre' ? `kick-off ${UK_HM.format(new Date(e.date))}` : e.off ? e.detail : `${e.home.score}–${e.away.score}, ${e.detail}`;
   const on = ch.length ? `, on ${ch.join(' or ')}` : '';
-  return `<li class="sc-row${e.state === 'in' ? ' live' : ''}" aria-label="${esc(`${e.home.name} v ${e.away.name}, ${said}${on}`)}">${scTeam(e.home, 'home')}${mid}${scTeam(e.away, 'away')}`
+  return `<li class="sc-row${e.off ? ' off' : e.state === 'in' ? ' live' : e.state === 'pre' ? ' pre' : ''}" aria-label="${esc(`${e.home.name} v ${e.away.name}, ${said}${on}`)}">${scTeam(e.home, 'home')}${mid}${scTeam(e.away, 'away')}`
     + (ch.length ? `<span class="sc-ch" aria-hidden="true">${TV_ICON}${esc(tvLabel(ch))}</span>` : '') + (more ? scMore(e, pid) : '') + '</li>';
 }
 // The scorers and red cards under a score: each side's goals grouped by player ("V. Muñoz 40', 50'"), then red cards.
