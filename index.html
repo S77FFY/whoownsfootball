@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.29
+  Who Owns Football  v1.0.30
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.29·2026-12-27·7f3cb7">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.30·2026-12-28·7f3cb8">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.29">
+<meta name="app-version" content="1.0.30">
 <meta name="theme-color" content="#03150c">
-<meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English clubs.">
+<meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two, Scottish Premiership and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English and Scottish clubs.">
 <title>Who Owns Football</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308692f'/%3E%3Cg transform='translate%289 11%29 scale%28.8%29'%3E%3CclipPath id='b'%3E%3Cpath d='M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z'/%3E%3C/clipPath%3E%3Cpath d='M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z' fill='%23fff'/%3E%3Cg clip-path='url%28%23b%29'%3E%3Cpath d='M50 20L39 14.1L37.4 -.5L62.6 -.5L61 14.1ZM78.5 40.7L80.7 28.5L94.1 22.4L101.9 46.4L87.5 49.3ZM67.6 74.3L79.9 72.6L89.8 83.4L69.5 98.2L62.2 85.5ZM32.4 74.3L37.8 85.5L30.5 98.2L10.2 83.4L20.1 72.6ZM21.5 40.7L12.5 49.3L-1.9 46.4L5.9 22.4L19.3 28.5ZM50 33L66.2 44.7L60 63.8L40 63.8L33.8 44.7Z' fill='%2306140d'/%3E%3Cpath d='M60 63.8L70 77.5M40 63.8L30 77.5M33.8 44.7L17.7 39.5' stroke='%2306140d' stroke-width='4'/%3E%3C/g%3E%3Cpath d='M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M54.7 43.5L54.7 0A43.5 43.5 0 0 1 96.1 30.1Z' fill='%23ffe01b'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
@@ -126,12 +126,12 @@ button{font:inherit;color:inherit}
   .tb-nav{justify-self:end;margin-right:10px}
   .tb-coffee{margin-right:var(--gutter)}
 }
-@media (min-width:1160px){
+@media (min-width:1400px){
   .tb-coffee{height:52px;padding:0 4px;background:none;border:0;border-radius:0;color:rgba(255,255,255,.8);font-size:14.5px}
   .tb-coffee:hover{background:none;color:#fff}
 }
-@media (min-width:1360px){ .tb-coffee span{display:inline} }
-@media (min-width:1160px){
+@media (min-width:1560px){ .tb-coffee span{display:inline} }
+@media (min-width:1400px){
   .tb-btn{display:none}
   .tb-nav{justify-self:start;margin:0 0 0 calc(var(--gutter) - 14px)}
   .tb-list{display:flex;position:static;width:auto;background:none;color:#fff;box-shadow:none;padding:0;border-radius:0}
@@ -471,7 +471,8 @@ a.sc-team:hover span{text-decoration:underline}
 @media (max-width:340px){ .logo{height:24px} }
 .tb-btn,.tb-coffee{background:#fff;border-color:#fff;color:var(--ink);font-weight:700}
 .tb-btn:hover,.tb-coffee:hover{background:var(--sun);border-color:var(--sun)}
-@media (min-width:1160px){
+@media (min-width:1400px){
+  .tb-list a{white-space:nowrap;padding:0 11px}
   .tb-coffee,.tb-coffee:hover{background:none;color:#fff}
   .tb-list a{color:#fff;font-weight:700;font-size:15px}
   .tb-list a:hover{color:var(--sun)}
@@ -518,6 +519,7 @@ a.sc-team:hover span{text-decoration:underline}
 .z-a{background:#007a3d;color:#fff}
 .z-b{background:#1267e8;color:#fff}
 .z-z{background:var(--live);color:#fff}
+.z-p{background:#ffb200;color:var(--ink)}
 .trow.on .pos{color:var(--live)}
 .trow .mv{left:-9px}
 .zones{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:13px 16px 0;font-size:13px;font-weight:600}
@@ -584,7 +586,10 @@ a.sc-team:hover span{text-decoration:underline}
   .trow{font-size:14px;column-gap:5px;padding:0 12px 0 9px;grid-template-columns:22px 17px minmax(0,1fr) 39px 20px 32px 27px}
   .trow .crest{width:17px;height:20.4px}
 }
-@media (max-width:340px){ .logo{height:23px} .tb-btn{padding:0 8px 0 9px;gap:5px;font-size:13px} .tb-in{gap:5px;padding:0 12px} }
+.tb-cur{white-space:nowrap}
+@media (max-width:429.98px){ body[data-comp="sco"] .tb-btn{font-size:13.5px;letter-spacing:-.01em;gap:5px;padding:0 9px 0 11px} }
+@media (max-width:379.98px){ body[data-comp="sco"] .tb-btn{font-size:12.5px} }
+@media (max-width:340px){ body[data-comp="sco"] .tb-btn{font-size:11.5px} .logo{height:23px} .tb-btn{padding:0 8px 0 9px;gap:5px;font-size:13px} .tb-in{gap:5px;padding:0 12px} }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
 @media (forced-colors:active){ .seg span,.nat-bar,.crest,.hist-plot .bar,.hist-plot .dot,.hist-plot .ln{forced-color-adjust:none} }
 </style>
@@ -602,6 +607,7 @@ a.sc-team:hover span{text-decoration:underline}
         <li><a href="#/league/ch" data-lg="ch">Championship</a></li>
         <li><a href="#/league/l1" data-lg="l1">League One</a></li>
         <li><a href="#/league/l2" data-lg="l2">League Two</a></li>
+        <li class="eu"><a href="#/league/sco" data-lg="sco">Scottish Premiership</a></li>
         <li class="eu"><a href="#/league/ucl" data-lg="ucl">Champions League</a></li>
       </ul>
     </nav>
@@ -625,8 +631,8 @@ a.sc-team:hover span{text-decoration:underline}
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.29';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.29·2026-12-27·7f3cb7';
+const APP_VERSION = '1.0.30';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.30·2026-12-28·7f3cb8';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -638,12 +644,33 @@ const AS_OF = {
   ch: 'after games on 9 Dec 2026',
   l1: 'after games on 10 Dec 2026',
   l2: 'before games on 12 Dec 2026',
+  sco: 'after games on 27 Dec 2026',
   ucl: 'after matchday 6 on 9 Dec 2026',
   owners: '12 Dec 2026'
 };
 
 /* ======================= Sources ======================= */
 const SRC = {
+  wikiSCO: ['Wikipedia, 2026-27 Scottish Premiership', 'https://en.wikipedia.org/wiki/2026%E2%80%9327_Scottish_Premiership'],
+  celAcc:  ['Celtic plc results, year to June 2026', 'https://cdn.celticfc.com/assets/downloads/Celtic_plc_June_2026_Stock_Exchange_Announcement.pdf'],
+  celOwn:  ['67 Hail Hail, Celtic ownership', 'https://www.67hailhail.com/club/owners/'],
+  ranOwn:  ['Sky Sports, Rangers takeover', 'https://www.skysports.com/football/news/13376632/rangers-takeover-andrew-cavenagh-and-49ers-enterprises-complete-takeover-of-scottish-premiership-club'],
+  sdScot:  ['Supporters Direct Scotland', 'https://www.supporters-direct.scot/activities/sd-scotland-index/spfl-premiership/'],
+  dunOwn:  ['The Courier, Dundee shareholdings', 'https://www.thecourier.co.uk/fp/sport/football/dundee-fc/5320114/tim-keyes-and-john-nelms-increase-dundee-fc-shareholding-after-converting-9m-debt-to-equity/'],
+  dunAcc:  ['The Courier, Dundee accounts for 2023-24', 'https://www.thecourier.co.uk/fp/sport/football/dundee-fc/5212647/dundee-2-8m-loss-accounts-gordon-strachan-share-settlement/'],
+  stjOwn:  ['The Courier, St Johnstone ownership', 'https://www.thecourier.co.uk/fp/sport/football/st-johnstone/5036453/st-johnstone-adam-webb-controlling-share-boardroom/'],
+  stjAcc:  ['Spark Intel, St Johnstone accounts', 'https://www.spark-intel.co.uk/bright-sparks/football/scottish-premiership/money-table/st-johnstone/'],
+  ffcPay:  ['Football FanCast, Scottish Premiership managers’ salaries', 'https://www.footballfancast.com/scottish-premiership-spfl-managers-salaries-how-much-are-they-paid/'],
+  psrRan: ['PSRwatch, Rangers filings', 'https://psrwatch.com/club/sco-rangers'],
+  psrHea: ['PSRwatch, Hearts filings', 'https://psrwatch.com/club/sco-hearts'],
+  psrAbe: ['PSRwatch, Aberdeen filings', 'https://psrwatch.com/club/sco-aberdeen'],
+  psrHib: ['PSRwatch, Hibernian filings', 'https://psrwatch.com/club/sco-hibernian'],
+  psrDut: ['PSRwatch, Dundee United filings', 'https://psrwatch.com/club/sco-dundee-utd'],
+  psrFal: ['PSRwatch, Falkirk filings', 'https://psrwatch.com/club/sco-falkirk'],
+  psrMot: ['PSRwatch, Motherwell filings', 'https://psrwatch.com/club/sco-motherwell'],
+  psrKil: ['PSRwatch, Kilmarnock filings', 'https://psrwatch.com/club/sco-kilmarnock'],
+  psrStm: ['PSRwatch, St Mirren filings', 'https://psrwatch.com/club/sco-st-mirren'],
+  psrDun: ['PSRwatch, Dundee filings', 'https://psrwatch.com/club/sco-dundee'],
   tblPL:   ['Football Web Pages', 'https://www.footballwebpages.co.uk/premier-league/league-table'],
   tblCH:   ['Football Web Pages', 'https://www.footballwebpages.co.uk/league-table/championship'],
   wikiPL:  ['Wikipedia, 2026-27 Premier League', 'https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League'],
@@ -829,9 +856,77 @@ function flag(code, w = 18) {
            season and div when the accounts are not from 2024-25 or the club was in another division;
            null when no accounts from 2023-24 or later are published
    div25:  division the club played in during 2024-25 (for the revenue note)
-   Clubs from outside England (lg 'ucl') carry owners only, plus placeNote where the stadium needs explaining.
+   Clubs from outside England and Scotland (lg 'ucl') carry owners only, plus placeNote where the stadium needs explaining.
 */
 const CLUBS = [
+{ id:'rangers', lg:'sco', name:'Rangers', short:'Rangers', col:['#1B458F','#D11F2A'], stadium:'Ibrox Stadium', wiki:'Ibrox Stadium', place:'Govan, Glasgow', cap:51700,
+  owners:[{n:'Andrew Cavenagh and 49ers Enterprises', c:['us'], st:'Majority', maj:true, d:'A US group led by Cavenagh, a health insurance businessman, with the investment arm of the San Francisco 49ers, who also own Leeds United. Bought 51% in May 2025.'}],
+  ownSrc:['ranOwn','psrRan'],
+  squad:{wage:{v:64.2, season:'2025-26', src:'psrRan'}}, spons:{shirt:'Unibet', sleeve:'BOXT Boilers', kit:'Umbro', src:['wikiSCO']}, rev:{total:92.9, season:'2025-26', src:['psrRan']} },
+
+{ id:'celtic', lg:'sco', name:'Celtic', short:'Celtic', col:['#00843D','#FFFFFF'], stadium:'Celtic Park', wiki:'Celtic Park', place:'Parkhead, Glasgow', cap:60411,
+  owners:[{n:'Dermot Desmond', c:['ie'], p:34.7, st:'about 34.7%', maj:true, d:'Irish businessman and the largest shareholder. First bought shares in 1994.'},
+          {n:'Lindsell Train', c:['gb'], p:18.6, st:'about 18.6%', maj:true, d:'London investment manager.'},
+          {n:'Christopher Trainer', c:[], p:11, st:'about 11%', maj:true, d:''},
+          {n:'James Mark Keane', c:[], p:6.3, st:'about 6.3%', maj:false, d:''}],
+  ownSrc:['celOwn'], ownNote:'Celtic plc is listed on the stock market, and thousands of fans hold small stakes.', bar:true,
+  squad:{}, spons:{shirt:'Dafabet', sleeve:'Celtic FC Foundation', kit:'Adidas', src:['wikiSCO']}, rev:{total:111.0, md:49.1, mdLabel:'Tickets', tv:20.6, com:31.7, season:'2025-26', src:['celAcc']} },
+
+{ id:'hearts', lg:'sco', name:'Heart of Midlothian', short:'Hearts', col:['#7A0C2E','#FFFFFF'], stadium:'Tynecastle Park', wiki:'Tynecastle Park', place:'Gorgie, Edinburgh', cap:19852,
+  owners:[{n:'Foundation of Hearts', c:['gb-sct'], st:'Majority', maj:true, d:'The supporters’ group. Majority owner since August 2021.'},
+          {n:'Tony Bloom', c:['gb-eng'], st:'29%, non-voting', maj:true, d:'Owner of Brighton. His shares, bought in June 2025, carry no votes.'}],
+  ownSrc:['psrHea','sdScot'],
+  squad:{wage:{v:20.6, season:'2025-26', src:'psrHea'}}, spons:{shirt:'Stellar Omada', sleeve:'ASC Edinburgh', kit:'Hummel', src:['wikiSCO']}, rev:{total:23.1, season:'2025-26', src:['psrHea']} },
+
+{ id:'dundeeutd', lg:'sco', name:'Dundee United', short:'Dundee Utd', col:['#F26A21','#111111'], stadium:'Tannadice Park', wiki:'Tannadice Park', place:'Dundee', cap:14223,
+  owners:[{n:'Mark Ogren', c:['us'], st:'75% or more', maj:true, d:'US businessman. Bought more than 85% of the shares in December 2018.'}],
+  ownSrc:['psrDut'],
+  squad:{wage:{v:6.3, season:'2024-25', src:'psrDut'}}, spons:{shirt:'Quinn Casino', sleeve:'Trade-Mart', kit:'Erreà', src:['wikiSCO']}, rev:{total:10.5, season:'2024-25', src:['psrDut']} },
+
+{ id:'falkirk', lg:'sco', name:'Falkirk', short:'Falkirk', col:['#0B1F4B','#FFFFFF'], stadium:'Falkirk Stadium', wiki:'Falkirk Stadium', place:'Falkirk', cap:7937,
+  owners:[{n:'Falkirk Supporters’ Society', c:['gb-sct'], st:'25% to 50%', maj:true, d:'The largest shareholder, owned by fans.'}],
+  ownSrc:['psrFal'], ownNote:'No one holds a majority. Smaller shareholders own the rest.',
+  squad:{wage:{v:4.3, season:'2025-26', src:'psrFal'}}, spons:{shirt:'McEwan Fraser Legal', sleeve:'Total Tickets', kit:"O'Neills", src:['wikiSCO']}, rev:{total:8.5, season:'2025-26', src:['psrFal']} },
+
+{ id:'dundee', lg:'sco', name:'Dundee', short:'Dundee', col:['#0A2050','#D4142A'], stadium:'Dens Park', wiki:'Dens Park', place:'Dundee', cap:11775,
+  owners:[{n:'Football Partners Scotland', c:['us'], st:'Majority', maj:true, d:'The company of Texans Tim Keyes, the chairman, and John Nelms, the managing director. In charge since 2013.'},
+          {n:'Dee4Life', c:['gb-sct'], st:'Minority', maj:false, d:'The supporters’ society, which owned the majority before 2013.'}],
+  ownSrc:['dunOwn','psrDun'],
+  revNote:'Dundee file small-company accounts, which don’t say how much the club earns.',
+  squad:{wage:{v:4.0, season:'2023-24', src:'dunAcc'}}, spons:{shirt:'Crown Engineering Services', sleeve:'GA Vans', kit:'Macron', src:['wikiSCO']}, rev:null },
+
+{ id:'motherwell', lg:'sco', name:'Motherwell', short:'Motherwell', col:['#F9A51A','#7B1732'], stadium:'Fir Park', wiki:'Fir Park', place:'Motherwell', cap:13677,
+  owners:[{n:'The Well Society', c:['gb-sct'], st:'about 71%', maj:true, d:'The supporters’ society.'}],
+  ownSrc:['psrMot','sdScot'],
+  squad:{wage:{v:5.7, season:'2024-25', src:'psrMot'}}, spons:{shirt:'Lime', sleeve:'DX Home Improvements', kit:'Macron', src:['wikiSCO']}, rev:{total:7.3, season:'2024-25', src:['psrMot']} },
+
+{ id:'stjohnstone', lg:'sco', name:'St Johnstone', short:'St Johnstone', col:['#0B4DA2','#FFFFFF'], stadium:'McDiarmid Park', wiki:'McDiarmid Park', place:'Perth', cap:10696,
+  owners:[{n:'Adam Webb', c:['us'], st:'Majority', maj:true, d:'US lawyer. Leads the American group that bought Geoff Brown’s 76% in July 2024, and holds most of the group himself.'}],
+  ownSrc:['stjOwn'],
+  squad:{wage:{v:4.5, season:'2024-25', src:'stjAcc'}}, spons:{shirt:'MandM', sleeve:'AIIR Environmental', kit:'Puma', src:['wikiSCO']}, rev:{total:7.0, season:'2024-25', src:['stjAcc']} },
+
+{ id:'aberdeen', lg:'sco', name:'Aberdeen', short:'Aberdeen', col:['#E2001A','#FFFFFF'], stadium:'Pittodrie Stadium', wiki:'Pittodrie Stadium', place:'Aberdeen', cap:19274,
+  owners:[{n:'Dave Cormack', c:['gb-sct'], st:'about 50.4%', maj:true, d:'Software businessman and chairman. Holds his shares through a family trust. In control since 2019.'}],
+  ownSrc:['psrAbe'],
+  squad:{wage:{v:15.1, season:'2024-25', src:'psrAbe'}}, spons:{shirt:'Texo Group', sleeve:'RAM Tubulars', kit:'Macron', src:['wikiSCO']}, rev:{total:21.7, season:'2024-25', src:['psrAbe']} },
+
+{ id:'stmirren', lg:'sco', name:'St Mirren', short:'St Mirren', col:['#111111','#FFFFFF'], stadium:'St Mirren Park', wiki:'St Mirren Park', place:'Paisley', cap:8000,
+  owners:[{n:'St Mirren Independent Supporters Association', c:['gb-sct'], st:'Majority', maj:true, d:'The supporters’ group, known as SMISA. Took control in 2021.'},
+          {n:'Kibble', c:['gb-sct'], st:'25% to 50%', maj:true, d:'Paisley charity for young people. A shareholder since 2020.'}],
+  ownSrc:['psrStm','sdScot'],
+  squad:{wage:{v:5.2, season:'2024-25', src:'psrStm'}}, spons:{shirt:'Consilium', sleeve:'Gennaro Glass & Glazing', kit:'Macron', src:['wikiSCO']}, rev:{total:8.6, season:'2024-25', src:['psrStm']} },
+
+{ id:'hibernian', lg:'sco', name:'Hibernian', short:'Hibernian', col:['#00704A','#FFFFFF'], stadium:'Easter Road', wiki:'Easter Road', place:'Leith, Edinburgh', cap:20421,
+  owners:[{n:'The Gordon family', c:['us'], p:85, st:'about 85%', maj:true, d:'Took over from Ron Gordon, the US businessman who bought the club in 2019 and died in 2023.'},
+          {n:'Hibernian Supporters', c:['gb-sct'], p:7, st:'about 7%', maj:false, d:'The fans’ shareholding group.'}],
+  ownSrc:['psrHib'], bar:true,
+  squad:{wage:{v:12.5, season:'2024-25', src:'psrHib'}}, spons:{shirt:'Bevvy.com', sleeve:'SBK', kit:'Reebok', src:['wikiSCO']}, rev:{total:16.8, season:'2024-25', src:['psrHib']} },
+
+{ id:'kilmarnock', lg:'sco', name:'Kilmarnock', short:'Kilmarnock', col:['#0A3FA8','#FFFFFF'], stadium:'Rugby Park', wiki:'Rugby Park', place:'Kilmarnock', cap:15003,
+  owners:[{n:'Billy Bowie', c:['gb-sct'], st:'50% to 75%', maj:true, d:'Local businessman. Holds his shares through his company Bowie Ventures.'}],
+  ownSrc:['psrKil'],
+  squad:{wage:{v:5.9, season:'2024-25', src:'psrKil'}}, spons:{shirt:'James Frew', sleeve:'Redrock Automation', kit:'Hummel', src:['wikiSCO']}, rev:{total:9.1, season:'2024-25', src:['psrKil']} },
+
 /* ---------------- Premier League ---------------- */
 { id:'arsenal', lg:'pl', name:'Arsenal', short:'Arsenal', col:['#EF0107','#023474'], stadium:'Emirates Stadium', wiki:'Emirates Stadium', place:'Holloway, London', cap:60704, div25:'pl',
   owners:[{n:'Stan Kroenke', c:['us'], p:100, st:'100%', maj:true, d:'Owns the club through Kroenke Sports & Entertainment, which also owns the LA Rams, Denver Nuggets and Colorado Avalanche. Josh Kroenke is co-chair.'}],
@@ -1566,6 +1661,11 @@ const CLUBS = [
    This is the saved copy: it shows straight away, live tables from ESPN replace it as they load (see "Live tables"),
    and it stays whenever ESPN can't be reached. */
 const TABLES = {
+  sco: [
+    ['rangers',19,15,3,1,41,16,48],['celtic',19,14,2,3,45,17,44],['hearts',19,12,2,5,51,28,38],['dundeeutd',19,8,5,6,27,30,29],
+    ['falkirk',20,7,6,7,26,22,27],['dundee',20,7,2,11,25,37,23],['motherwell',20,5,6,9,23,29,21],['stjohnstone',19,5,6,8,31,38,21],
+    ['aberdeen',20,6,3,11,25,34,21],['stmirren',20,6,3,11,24,41,21],['hibernian',19,5,3,11,22,31,18],['kilmarnock',20,5,3,12,25,42,18]
+  ],
   pl: [
     ['arsenal',14,9,4,1,21,11,31],['mancity',14,8,3,3,27,17,27],['liverpool',14,7,4,3,21,15,25],['brighton',14,7,3,4,26,10,24],
     ['leeds',14,6,5,3,19,12,23],['brentford',14,5,7,2,26,13,22],['chelsea',14,7,1,6,27,24,22],['bournemouth',14,6,4,4,20,17,22],
@@ -1619,6 +1719,8 @@ const LEAGUES = {
          key:'The top two go up, third to sixth go into the play-offs and the bottom four go down.' },
   l2:  { name:'League Two', the:'League Two', inName:'League Two', asOf:AS_OF.l2, src:'tblL2', cuts:[3,7,22],
          key:'The top three go up, fourth to seventh go into the play-offs and the bottom two go down to the National League.' },
+  sco: { name:'Scottish Premiership', the:'the Scottish Premiership', inName:'the Scottish Premiership', asOf:AS_OF.sco, src:'wikiSCO', cuts:[1,3,10,11],
+         key:'The champions go into Champions League qualifying, second and third into Conference League qualifying, 11th into the relegation play-off and 12th goes down. After 33 games the table splits into a top six and a bottom six.' },
   ucl: { name:'Champions League', the:'the Champions League', inName:'the Champions League league phase', asOf:AS_OF.ucl, src:'tblUCL', cuts:[8,24],
          key:'The top eight go straight into the last 16, ninth to 24th go into a knockout play-off round and the bottom 12 go out.' }
 };
@@ -1684,6 +1786,7 @@ const PLAYER_FIX = {
    while the manager named with them is still the one Wikipedia gives. Pay figures are media estimates: clubs don't
    publish them. Checked 19 Dec 2026. */
 const CLUB_WIKI = {
+  rangers:'Rangers F.C.', celtic:'Celtic F.C.', hearts:'Heart of Midlothian F.C.', dundeeutd:'Dundee United F.C.', falkirk:'Falkirk F.C.', dundee:'Dundee F.C.', motherwell:'Motherwell F.C.', stjohnstone:'St Johnstone F.C.', aberdeen:'Aberdeen F.C.', stmirren:'St Mirren F.C.', hibernian:'Hibernian F.C.', kilmarnock:'Kilmarnock F.C.',
   arsenal:'Arsenal F.C.', villa:'Aston Villa F.C.', bournemouth:'AFC Bournemouth', brentford:'Brentford F.C.',
   brighton:'Brighton & Hove Albion F.C.', chelsea:'Chelsea F.C.', coventry:'Coventry City F.C.', palace:'Crystal Palace F.C.',
   everton:'Everton F.C.', fulham:'Fulham F.C.', hull:'Hull City A.F.C.', ipswich:'Ipswich Town F.C.', leeds:'Leeds United F.C.',
@@ -1717,6 +1820,9 @@ const CLUB_WIKI = {
 };
 // Contract and reported pay, by club. Shown only while Wikipedia still names this manager.
 const MGR_DEAL = {
+  celtic:      { name:'Martin O\'Neill',      pay:'About £2m a year',    src:['ffcPay'] },
+  rangers:     { name:'Derek McInnes',        pay:'About £1.5m a year',  src:['ffcPay'] },
+  hearts:      { name:'Wouter Vrancken',      pay:'About £350,000 a year', src:['ffcPay'] },
   arsenal:     { name:'Mikel Arteta',         deal:'Until 2030',                                  pay:'About £20m a year',    src:['eplMgr','fwPay'] },
   villa:       { name:'Unai Emery',           deal:'Until 2031',                                  pay:'About £8m a year',     src:['eplMgr','fwPay'] },
   bournemouth: { name:'Marco Rose',           deal:'3 years, from 06/26',                        pay:'About £4m a year',     src:['eplMgr','fwPay'] },
@@ -1747,6 +1853,7 @@ const MGR_DEAL = {
 };
 // The word an article uses for a nationality, to the FIFA code (for the flag) and the country's name
 const DEMONYM = {
+  'Liechtensteiner':['LIE','Liechtenstein'], 'Liechtenstein':['LIE','Liechtenstein'],
   Afghan:['AFG','Afghanistan'], Albanian:['ALB','Albania'], Algerian:['ALG','Algeria'], American:['USA','United States'],
   Angolan:['ANG','Angola'], Argentine:['ARG','Argentina'], Argentinian:['ARG','Argentina'], Armenian:['ARM','Armenia'],
   Australian:['AUS','Australia'], Austrian:['AUT','Austria'], Azerbaijani:['AZE','Azerbaijan'], Belarusian:['BLR','Belarus'],
@@ -1778,6 +1885,9 @@ const DEMONYM = {
 };
 // Nationality for managers whose Wikipedia article doesn't say it in its first line, from the 2026-27 season articles
 const MGR_NAT = {
+  'Martin O\'Neill':'Northern Irish', 'Derek McInnes':'Scottish', 'Wouter Vrancken':'Belgian', 'Jim Goodwin':'Irish', 'John McGlynn':'Scottish',
+  'David Longwell':'Scottish', 'Alfred Johansson':'Swedish', 'Simo Valakari':'Finnish', 'Mario Frick':'Liechtensteiner', 'Craig McLeish':'Scottish',
+  'Marink Reedijk':'Dutch', 'David Gray':'Scottish',
   'Mikel Arteta':'Spanish', 'Unai Emery':'Spanish', 'Marco Rose':'German', 'Keith Andrews':'Irish', 'Fabian Hürzeler':'German',
   'Xabi Alonso':'Spanish', 'Frank Lampard':'English', 'Thomas Frank':'Danish', 'David Moyes':'Scottish', 'Álvaro Arbeloa':'Spanish',
   'Sergej Jakirović':'Bosnian', 'Gary O\'Neil':'English', 'Daniel Farke':'German', 'Andoni Iraola':'Spanish', 'Enzo Maresca':'Italian',
@@ -1830,7 +1940,7 @@ const kitStyle = c => `--c1:${c.col[0]};--c2:${c.col[1]}`;
 // Main colour inside, second colour as the rim. Only the broad outline follows the real badge, nothing else.
 // The faint outline keeps a white badge visible on the white table.
 const ROUND = new Set(['brentford', 'brighton', 'chelsea', 'leicester', 'mancity', 'birmingham', 'southampton',
-  'bayern', 'dortmund', 'fenerbahce', 'inter', 'napoli', 'psg', 'realmadrid']);
+  'celtic', 'dundeeutd', 'bayern', 'dortmund', 'fenerbahce', 'inter', 'napoli', 'psg', 'realmadrid']);
 const SHIELD = 'M1.5 1.5H18.5V10.5C18.5 16.6 14.9 20.6 10 22.6C5.1 20.6 1.5 16.6 1.5 10.5Z';
 const EDGE = 'fill="none" stroke="#06140d" stroke-width="1.3"';
 const crest = c => {
@@ -1863,8 +1973,8 @@ function tableFlags(c) {
   return seen.map(f => flag(f, 18)).join('');
 }
 // Which part of the table a place is in, by the dotted lines: a goes up, b plays off, z goes down
-const ZONES = { pl: ['a', '', 'z'], ch: ['a', 'b', '', 'z'], l1: ['a', 'b', '', 'z'], l2: ['a', 'b', '', 'z'], ucl: ['a', 'b', 'z'] };
-const ZONE_KEY = { pl: { a: 'Champions League', z: 'Relegated' }, ucl: { a: 'Last 16', b: 'Play-off round', z: 'Out' } };
+const ZONES = { pl: ['a', '', 'z'], ch: ['a', 'b', '', 'z'], l1: ['a', 'b', '', 'z'], l2: ['a', 'b', '', 'z'], sco: ['a', 'b', '', 'p', 'z'], ucl: ['a', 'b', 'z'] };
+const ZONE_KEY = { pl: { a: 'Champions League', z: 'Relegated' }, sco: { a: 'Champions League', b: 'Conference League', p: 'Relegation play-off', z: 'Relegated' }, ucl: { a: 'Last 16', b: 'Play-off round', z: 'Out' } };
 const zoneOf = (lg, pos) => ZONES[lg][LEAGUES[lg].cuts.filter(x => pos > x).length];
 const zoneKey = lg => `<p class="zones" aria-hidden="true">${Object.entries(ZONE_KEY[lg] || { a: 'Promoted', b: 'Play-offs', z: 'Relegated' }).map(([z, t]) => `<span><i class="z-${z}"></i>${t}</span>`).join('')}</p>`;
 function tableHTML(lg) {
@@ -1966,7 +2076,7 @@ function renderHome(lg) {
 function footer(lead = '') {
   return `<footer class="foot">
     <details class="foot-more"><summary>Sources and notes</summary><div class="foot-body">${lead}
-    <p>Tables load live from ESPN and refresh every five minutes while the page is open; each table says when it was last updated. If ESPN can’t be reached you see the last saved tables, with the date they were taken. Scores and club news also come from ESPN, with times in UK time. While games are on, the table shows them as it stands, counting the scores so far as if they were final until ESPN’s standings take the games in. Cup and international scores cover the FA Cup, the Carabao Cup, English clubs in Europe and the home nations. ESPN’s feed doesn’t say which UK channel shows a game, so the scores link to Live Football On TV’s listings for that. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)}. Stakes are approximate and shown where they have been reported. For clubs outside England the site covers ownership only.</p>
+    <p>Tables load live from ESPN and refresh every five minutes while the page is open; each table says when it was last updated. If ESPN can’t be reached you see the last saved tables, with the date they were taken. Scores and club news also come from ESPN, with times in UK time. While games are on, the table shows them as it stands, counting the scores so far as if they were final until ESPN’s standings take the games in. Cup and international scores cover the FA Cup, the Carabao Cup, Scottish Premiership clubs in the two Scottish cups, English and Scottish clubs in Europe, and the home nations. ESPN’s feed doesn’t say which UK channel shows a game, so the scores link to Live Football On TV’s listings for that. Owners from club statements, company filings and news reports, checked on ${esc(AS_OF.owners)} (Scottish clubs on 28 Dec 2026). Stakes are approximate and shown where they have been reported. For clubs outside England and Scotland the site covers ownership only.</p>
     <p>Squad values are Transfermarkt estimates. Shirt sponsors come from Wikipedia’s season pages. Anything marked † was reported in the press but hasn’t been confirmed by the club, such as shirt deal values and managers’ pay. Revenue and wage bills come from the clubs’ filed accounts and leave out player sales; the wage history since 2015-16 is from Salary Sport and league finishes from Wikipedia. Stadium photos load from Wikipedia and Wikimedia Commons.</p>
     </div></details>
     <canvas class="credit" data-left="${esc(CREDIT)}" data-right="v${APP_VERSION}" role="img" aria-label="${esc(CREDIT)}, version ${APP_VERSION}"></canvas>
@@ -2185,7 +2295,7 @@ function fansBox(c) {
 function moneyBox(c) {
   const r = c.rev;
   if (!r) return `<section class="box money empty" aria-labelledby="b-money"><h2 id="b-money">Ticket sales and other income</h2>
-    <p class="fig none">No figures yet</p><p class="figsub">Our sources have no accounts for this club from 2023-24 or later.</p></section>`;
+    <p class="fig none">No figures yet</p><p class="figsub">${c.revNote ? esc(c.revNote) : 'Our sources have no accounts for this club from 2023-24 or later.'}</p></section>`;
   const t = r.total;
   const parts = [];
   if (r.md != null) parts.push({ key:'md', name: r.mdLabel || 'Matchday and tickets', v: r.md, color:'var(--s1)', derived: r.mdDerived });
@@ -2675,9 +2785,10 @@ window.addEventListener('scroll', () => {
 // ESPN's own site uses, with no key needed. A complete, sensible table replaces the saved one; anything else is
 // ignored and the saved table stays. The page checks again every five minutes while it is open, and keeps the last
 // live tables on the device so a reload shows them straight away.
-const ESPN_LG = { pl: 'eng.1', ch: 'eng.2', l1: 'eng.3', l2: 'eng.4', ucl: 'uefa.champions' };
+const ESPN_LG = { pl: 'eng.1', ch: 'eng.2', l1: 'eng.3', l2: 'eng.4', sco: 'sco.1', ucl: 'uefa.champions' };
 // ESPN team id -> club id on this site
 const ESPN_ID = {
+  250:'stmirren',254:'falkirk',256:'celtic',257:'rangers',258:'hibernian',260:'kilmarnock',261:'dundee',262:'hearts',263:'aberdeen',264:'dundeeutd',266:'motherwell',267:'stjohnstone',
   83:'barcelona',86:'realmadrid',102:'villarreal',104:'roma',110:'inter',114:'napoli',124:'dortmund',132:'bayern',134:'stuttgart',142:'feyenoord',
   148:'psv',160:'psg',166:'lille',175:'lens',244:'betis',279:'doncaster',280:'barnet',285:'stevenage',301:'luton',302:'shrewsbury',
   303:'rochdale',304:'mansfield',306:'hull',307:'plymouth',308:'bristolr',309:'orient',311:'oxford',314:'lincoln',315:'york',318:'swansea',
@@ -2722,6 +2833,8 @@ function parseLive(lg, j) {
     const e = ch && ch.standings && ch.standings.entries;
     if (Array.isArray(e) && (!entries || e.length > entries.length)) entries = e;
   }
+  // once the Scottish table splits in two, ESPN may list the halves one after the other
+  if (lg === 'sco' && entries && entries.length === 6 && j.children.length === 2) entries = j.children.flatMap(ch => (ch.standings && ch.standings.entries) || []);
   if (!entries || entries.length !== SAVED[lg].length) return null;
   const val = (e, n) => { const s = Array.isArray(e.stats) ? e.stats.find(x => x && x.name === n) : null; return s && s.value != null && s.value !== '' ? Number(s.value) : NaN; };
   const rows = entries.map((e, i) => {
@@ -2734,7 +2847,7 @@ function parseLive(lg, j) {
     if (!x.r[0]) { if (!x.t.id || !x.t.displayName) return null; x.r[0] = 'espn-' + x.t.id; x.guest = { name: String(x.t.displayName), short: String(x.t.shortDisplayName || x.t.displayName) }; }
   }
   if (new Set(rows.map(x => x.r[0])).size !== rows.length) return null;
-  rows.sort((a, b) => (Number.isFinite(a.rank) && Number.isFinite(b.rank) ? a.rank - b.rank : 0) || a.i - b.i);
+  rows.sort((a, b) => (Number.isFinite(a.rank) && Number.isFinite(b.rank) && lg !== 'sco' ? a.rank - b.rank : 0) || a.i - b.i);
   return rows.map(x => x.guest ? x.r.concat([x.guest]) : x.r);
 }
 function applyLive(lg, rows, t) {
@@ -2812,6 +2925,7 @@ const TV_PAGE = {
   ch: 'https://www.live-footballontv.com/live-championship-football-on-tv.html',
   l1: 'https://www.live-footballontv.com/live-league-one-football-on-tv.html',
   l2: 'https://www.live-footballontv.com/live-league-two-football-on-tv.html',
+  sco: 'https://www.live-footballontv.com/scottish-premiership-on-tv.html',
   ucl: 'https://www.live-footballontv.com/live-champions-league-football-on-tv.html'
 };
 const ESPN_SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer/';
@@ -2866,7 +2980,7 @@ const scUntil = () => ukYmd(new Date(Date.now() + 7 * 864e5));   // the last day
 // listings every 6 hours and publishes them as tv.json on the repo's tv-listings branch, which is read from here.
 const TV_DATA = 'https://raw.githubusercontent.com/S77FFY/whoownsfootball/tv-listings/tv.json';
 const TV = { t: 0, events: [], busy: false };
-const TV_LG = new Set(['pl', 'ch', 'l1', 'l2', 'ucl', 'fac', 'efl', 'uel', 'uecl', 'int', 'other']);   // 'other': any UK listing, matched by teams and day
+const TV_LG = new Set(['pl', 'ch', 'l1', 'l2', 'sco', 'ucl', 'fac', 'efl', 'uel', 'uecl', 'int', 'other']);   // 'other': any UK listing, matched by teams and day
 async function loadTV() {
   if (TV.busy || Date.now() - TV.t < 30 * 60e3) return;
   TV.busy = true;
@@ -2888,7 +3002,7 @@ const TV_WEAK = new Set(['city', 'united', 'town', 'county', 'rovers', 'athletic
 const tvWords = (...names) => new Set(names.join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ')
   .split(/[^a-z0-9]+/).filter(w => w && !TV_SKIP.has(w)).map(w => TV_SAME[w] || w));
 // Shared words score 1, or a half for common ones like "City"; a team only counts as matching if a distinctive word is shared
-const tvScore = (a, b) => { let s = 0, strong = false; a.forEach(w => { if (b.has(w)) { if (TV_WEAK.has(w)) s += .5; else { s += 1; strong = true; } } }); return strong ? s : 0; };
+const tvScore = (a, b) => { let s = 0, strong = false; a.forEach(w => { if (b.has(w)) { if (TV_WEAK.has(w)) s += .5; else { s += 1; strong = true; } } }); if (s && a.size === b.size && [...a].every(w => b.has(w))) strong = true; return strong ? s : 0; };   // the same name in full always counts (Rangers)
 // The broadcasters worth naming: TV channels first (no UHD duplicates), streaming services only if that's all there is
 const TV_MAIN = /^(sky sports|tnt sports|bbc|itv|stv|s4c|channel 4|channel 5|prime video|amazon prime|premier sports)/i;
 const TV_ALT = /^(now|sky go|hbo max|discovery\+|disney\+|apple tv|dazn)/i;
@@ -3047,7 +3161,7 @@ function scoresHTML(lg) {
 const TODAY = {};                  // competition -> { t, tried, events, sig } for today's games
 const LT_BASE = new Map();         // game id -> { h, a }: games played by each side when the game was first seen
 const NO_TV = new Map();
-const LT_MAXP = lg => lg === 'ucl' ? 8 : 2 * (SAVED[lg].length - 1);   // league games a side plays; past that it's a play-off or a knockout tie
+const LT_MAXP = lg => lg === 'ucl' ? 8 : lg === 'sco' ? 38 : 2 * (SAVED[lg].length - 1);   // league games a side plays; past that it's a play-off or a knockout tie
 function ltNote(lg) {
   const t = TODAY[lg];
   if (!t || !t.events || !LIVE[lg] || Date.now() - LIVE[lg] > 10 * 60e3) return;
@@ -3108,6 +3222,8 @@ async function refreshToday(force) {
 const CUP_COMPS = [
   { slug: 'eng.fa', name: 'FA Cup', tv: 'fac', show: 'all' },
   { slug: 'eng.league_cup', name: 'Carabao Cup', tv: 'efl', show: 'all' },
+  { slug: 'sco.tennents', name: 'Scottish Cup', tv: 'other', show: 'eng' },
+  { slug: 'sco.cis', name: 'Scottish League Cup', tv: 'other', show: 'eng' },
   { slug: 'uefa.champions', name: 'Champions League', tv: 'ucl', show: 'eng' },
   { slug: 'uefa.europa', name: 'Europa League', tv: 'uel', show: 'eng' },
   { slug: 'uefa.europa.conf', name: 'Conference League', tv: 'uecl', show: 'eng' },
@@ -3119,10 +3235,10 @@ const CUP_COMPS = [
   { slug: 'uefa.euro', name: 'Euros', tv: 'int', show: 'home' }
 ];
 const HOME_NATIONS = new Set(['ENG', 'SCO', 'WAL', 'NIR']);
-const CUP_KEY = 'wof-cups-v1';
+const CUP_KEY = 'wof-cups-v2';
 const CUPS = { t: 0, busy: false, on: false, events: undefined };
 const ymdAdd = (d, n) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8) + n)).toISOString().slice(0, 10).replace(/-/g, '');
-// which games a competition shows: all of them, those with an English club, or those with a home nation
+// which games a competition shows: all of them, those with an English or Scottish club from the site ('eng'), or those with a home nation
 function cupKeep(comp, e) {
   if (comp.show === 'all') return true;
   if (comp.show === 'eng') return [e.home.id, e.away.id].some(id => { const c = id && BY_ID[id]; return !!c && !c.guest && c.lg !== 'ucl'; });
@@ -3639,6 +3755,7 @@ function updateTopbar(view) {
     if (a.dataset.lg === comp) a.setAttribute('aria-current', view === 'home' ? 'page' : 'true'); else a.removeAttribute('aria-current');
   });
   $('#tb-cur').textContent = LEAGUES[comp].name;
+  document.body.dataset.comp = comp;
 }
 
 /* ======================= Router ======================= */
