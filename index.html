@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Who Owns Football  v1.0.30
+  Who Owns Football  v1.0.33
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   This file, its design, its code and its compiled data may not be copied,
   modified, redistributed or rehosted without written permission from the author.
 -->
-<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.30·2026-12-28·7f3cb8">
+<html lang="en-GB" data-build="WOF·Ben Stiff @ Room46.uk·1.0.33·2026-12-30·7f3cbb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-repo" content="whoownsfootball">
-<meta name="app-version" content="1.0.30">
+<meta name="app-version" content="1.0.33">
 <meta name="theme-color" content="#03150c">
 <meta name="description" content="Who owns every club in the Premier League, Championship, League One, League Two, Scottish Premiership and Champions League: the owners and where they are from, plus squad costs, shirt deals and income for English and Scottish clubs.">
 <title>Who Owns Football</title>
@@ -126,12 +126,12 @@ button{font:inherit;color:inherit}
   .tb-nav{justify-self:end;margin-right:10px}
   .tb-coffee{margin-right:var(--gutter)}
 }
-@media (min-width:1400px){
+@media (min-width:1500px){
   .tb-coffee{height:52px;padding:0 4px;background:none;border:0;border-radius:0;color:rgba(255,255,255,.8);font-size:14.5px}
   .tb-coffee:hover{background:none;color:#fff}
 }
 @media (min-width:1560px){ .tb-coffee span{display:inline} }
-@media (min-width:1400px){
+@media (min-width:1500px){
   .tb-btn{display:none}
   .tb-nav{justify-self:start;margin:0 0 0 calc(var(--gutter) - 14px)}
   .tb-list{display:flex;position:static;width:auto;background:none;color:#fff;box-shadow:none;padding:0;border-radius:0}
@@ -471,7 +471,7 @@ a.sc-team:hover span{text-decoration:underline}
 @media (max-width:340px){ .logo{height:24px} }
 .tb-btn,.tb-coffee{background:#fff;border-color:#fff;color:var(--ink);font-weight:700}
 .tb-btn:hover,.tb-coffee:hover{background:var(--sun);border-color:var(--sun)}
-@media (min-width:1400px){
+@media (min-width:1500px){
   .tb-list a{white-space:nowrap;padding:0 11px}
   .tb-coffee,.tb-coffee:hover{background:none;color:#fff}
   .tb-list a{color:#fff;font-weight:700;font-size:15px}
@@ -592,6 +592,64 @@ a.sc-team:hover span{text-decoration:underline}
 @media (max-width:340px){ body[data-comp="sco"] .tb-btn{font-size:11.5px} .logo{height:23px} .tb-btn{padding:0 8px 0 9px;gap:5px;font-size:13px} .tb-in{gap:5px;padding:0 12px} }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
 @media (forced-colors:active){ .seg span,.nat-bar,.crest,.hist-plot .bar,.hist-plot .dot,.hist-plot .ln{forced-color-adjust:none} }
+/* ======================= v1.0.31: Who Owns Darts ======================= */
+.lg-d{display:none}
+body[data-comp="darts"] .lg-f{display:none}
+body[data-comp="darts"] .lg-d{display:block}
+.tb-list .dt a{font-weight:700}
+.drow{display:grid;grid-template-columns:27px 24px minmax(0,1fr) auto;column-gap:10px;align-items:center;min-height:45px;padding:0 16px 0 11px;border-bottom:1px solid var(--rule);font-size:15px;text-decoration:none;color:var(--ink)}
+.drow:last-child{border-bottom:0}
+.drow.head{min-height:30px;background:var(--wash);font-size:12px;font-weight:600;border-bottom:0}
+.drow .pos{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;font-size:13.5px}
+.drow .pos b{display:block;height:22px;line-height:22px;border-radius:5px;background:var(--wash)}
+.drow .nm{font-weight:600;white-space:nowrap}
+.drow .amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.drow.head .nm,.drow.head .amt{font-weight:600}
+a.drow .nm{font-weight:800;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+a.drow:hover,a.drow[aria-current="page"]{background:var(--wash)}
+a.drow[aria-current="page"]{box-shadow:inset 4px 0 0 var(--ink)}
+.d-all{display:block;width:calc(100% - 32px);min-height:44px;margin:14px 16px 2px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+.d-key{padding:12px 16px 0;margin:0;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.d-cash{margin:0 -18px}
+.d-cash .drow{padding:0 18px 0 13px}
+@media (min-width:900px){ .d-cash{margin:0 -26px} .d-cash .drow{padding:0 26px 0 21px} }
+.d-sess{margin:12px 0 0;padding:0 10px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.d-tbd{margin:0;padding:13px 10px;font-size:14.5px;color:var(--ink-2)}
+.d-old{margin:0 0 6px}
+.d-old summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:0 12px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;cursor:pointer;list-style:none}
+.d-old summary::-webkit-details-marker{display:none}
+.d-old summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--sun);border-bottom:2.5px solid var(--sun);transform:translateY(-3px) rotate(45deg)}
+.d-old[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.d-next{margin:16px 0 0;padding:14px 16px;border-radius:10px;background:var(--sun);color:var(--ink);font-size:15px;line-height:1.4}
+.d-next b{font-weight:800}
+.sc-row .sc-team .flag{align-self:center}
+.sc-row.wait .sc-mid{font-size:15px}
+.d-players{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.d-players a{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:104px;padding:14px 16px 13px;border-radius:12px;background:linear-gradient(112deg,var(--c1) 0 73%,var(--c2) 73.2% 77%,var(--c1) 77.2% 80%,var(--c2) 80.2%);color:var(--on1);text-decoration:none;box-shadow:0 3px 0 rgba(6,20,13,.28)}
+.d-players b{font:700 27px/1 var(--display);font-stretch:condensed;text-transform:uppercase;white-space:nowrap}
+.d-players span{display:block;margin-top:6px;font-size:13.5px;font-weight:600;max-width:72%}
+.d-players a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.d-sub{margin:22px 0 10px;font-size:15px;font-weight:700}
+.dart .club-hero .flag{width:66px;height:44px;border-radius:5px}
+@media (min-width:900px){ .dart .club-hero .flag{width:120px;height:80px;border-radius:8px} }
+.dart .boxes{margin-top:18px}
+.dart .kv{border-top:0;padding-top:0}
+.dart .kv dd small{max-width:none}
+.dart .kv dd .flag{display:inline-block;vertical-align:-1px;margin-right:7px}
+.dart .box .sc-list{margin:0}
+.dart .d-wide{grid-column:1 / -1}
+.d-points{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}
+.d-points li{padding:9px 0;border-top:1px solid var(--rule)}
+.d-points li:first-child{border-top:0;padding-top:0}
+.d-rd{margin:12px 0 0;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.d-rd:first-of-type{margin-top:0}
+@media (max-width:379.98px){ .drow{font-size:14px;column-gap:8px} .kv{gap:7px 10px} }
+.d-cash .amt{position:relative;padding-right:9px}
+.d-cash .amt .dag{position:static;margin-right:-8px;display:inline-block;width:8px;text-align:right}
+#d-scores .sc-team span,#d-wc .sc-team span{white-space:nowrap}
+@media (max-width:599.98px){ .sc-row .sc-team .flag{display:none} }
+@media (min-width:1500px){ .tb-list .dt i{display:none} }
+.tb-list .dt i{font-style:normal;white-space:pre}
 </style>
 <script data-goatcounter="https://s77ffy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -599,7 +657,7 @@ a.sc-team:hover span{text-decoration:underline}
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="tb-in">
-    <a class="tb-word" href="#/" aria-label="Who Owns Football"><svg class="logo" viewBox="0 0 823 218" aria-hidden="true"><g transform="translate(-2 4) scale(2.18)"><clipPath id="b"><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z"/></clipPath><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z" fill="#fff"/><g clip-path="url(#b)"><path d="M50 20L39 14.1L37.4 -.5L62.6 -.5L61 14.1ZM78.5 40.7L80.7 28.5L94.1 22.4L101.9 46.4L87.5 49.3ZM67.6 74.3L79.9 72.6L89.8 83.4L69.5 98.2L62.2 85.5ZM32.4 74.3L37.8 85.5L30.5 98.2L10.2 83.4L20.1 72.6ZM21.5 40.7L12.5 49.3L-1.9 46.4L5.9 22.4L19.3 28.5ZM50 33L66.2 44.7L60 63.8L40 63.8L33.8 44.7Z" fill="#06140d"/><path d="M60 63.8L70 77.5M40 63.8L30 77.5M33.8 44.7L17.7 39.5" stroke="#06140d" stroke-width="4"/></g><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M54.7 43.5L54.7 0A43.5 43.5 0 0 1 96.1 30.1Z" fill="#ffe01b"/></g><g transform="translate(248 0)"><g transform="translate(38 0) skewX(-10)"><path d="M12 0L12 77L23 88L59 88L70 77L70 0M41 26L41 88M100.3 0L100.3 100M136.3 0L136.3 100M100.3 50L136.3 50M177.6 12L193.6 12L204.6 23L204.6 77L193.6 88L177.6 88L166.6 77L166.6 23ZM272.1 12L288.1 12L299.1 23L299.1 77L288.1 88L272.1 88L261.1 77L261.1 23ZM329.4 0L329.4 77L340.4 88L376.4 88L387.4 77L387.4 0M358.4 26L358.4 88M417.7 100L417.7 0M456.7 100L456.7 0M537 12L498 12L487 23L487 39L498 50L514 50L525 61L525 77L514 88L475 88" fill="none" stroke="#fff" stroke-width="24"/><path d="M418.9 0L431.7 0L455.5 100L442.7 100Z" fill="#fff"/><path d="M54 130L12 130L12 218M12 170L48 170M88 130L104 130L115 141L115 195L104 206L88 206L77 195L77 141ZM161 130L177 130L188 141L188 195L177 206L161 206L150 195L150 141ZM211 130L269 130M240 130L240 218M292 130L315 130L326 141L326 162L330 176L330 195L319 206L292 206ZM292 168L326 168M365 218L365 141L376 130L392 130L403 141L403 218M365 180L403 180M438 118L438 206L476 206M499 118L499 206L537 206" fill="none" stroke="#ffe01b" stroke-width="24"/></g></g></svg></a>
+    <a class="tb-word" href="#/" aria-label="Who Owns Football"><svg class="logo lg-f" viewBox="0 0 823 218" aria-hidden="true"><g transform="translate(-2 4) scale(2.18)"><clipPath id="b"><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z"/></clipPath><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z" fill="#fff"/><g clip-path="url(#b)"><path d="M50 20L39 14.1L37.4 -.5L62.6 -.5L61 14.1ZM78.5 40.7L80.7 28.5L94.1 22.4L101.9 46.4L87.5 49.3ZM67.6 74.3L79.9 72.6L89.8 83.4L69.5 98.2L62.2 85.5ZM32.4 74.3L37.8 85.5L30.5 98.2L10.2 83.4L20.1 72.6ZM21.5 40.7L12.5 49.3L-1.9 46.4L5.9 22.4L19.3 28.5ZM50 33L66.2 44.7L60 63.8L40 63.8L33.8 44.7Z" fill="#06140d"/><path d="M60 63.8L70 77.5M40 63.8L30 77.5M33.8 44.7L17.7 39.5" stroke="#06140d" stroke-width="4"/></g><path d="M50 50L91.4 36.6A43.5 43.5 0 1 1 50 6.5Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M54.7 43.5L54.7 0A43.5 43.5 0 0 1 96.1 30.1Z" fill="#ffe01b"/></g><g transform="translate(248 0)"><g transform="translate(38 0) skewX(-10)"><path d="M12 0L12 77L23 88L59 88L70 77L70 0M41 26L41 88M100.3 0L100.3 100M136.3 0L136.3 100M100.3 50L136.3 50M177.6 12L193.6 12L204.6 23L204.6 77L193.6 88L177.6 88L166.6 77L166.6 23ZM272.1 12L288.1 12L299.1 23L299.1 77L288.1 88L272.1 88L261.1 77L261.1 23ZM329.4 0L329.4 77L340.4 88L376.4 88L387.4 77L387.4 0M358.4 26L358.4 88M417.7 100L417.7 0M456.7 100L456.7 0M537 12L498 12L487 23L487 39L498 50L514 50L525 61L525 77L514 88L475 88" fill="none" stroke="#fff" stroke-width="24"/><path d="M418.9 0L431.7 0L455.5 100L442.7 100Z" fill="#fff"/><path d="M54 130L12 130L12 218M12 170L48 170M88 130L104 130L115 141L115 195L104 206L88 206L77 195L77 141ZM161 130L177 130L188 141L188 195L177 206L161 206L150 195L150 141ZM211 130L269 130M240 130L240 218M292 130L315 130L326 141L326 162L330 176L330 195L319 206L292 206ZM292 168L326 168M365 218L365 141L376 130L392 130L403 141L403 218M365 180L403 180M438 118L438 206L476 206M499 118L499 206L537 206" fill="none" stroke="#ffe01b" stroke-width="24"/></g></g></svg><svg class="logo lg-d" viewBox="0 0 854 218" aria-hidden="true"><g transform="translate(-2 4) scale(2.18)"><path d="M43.2 7A43.5 43.5 0 0 1 56.8 7L51.3 42.1A8 8 0 0 0 48.7 42.1ZM93 56.8A43.5 43.5 0 0 1 88.8 69.7L57.1 53.6A8 8 0 0 0 57.9 51.3ZM80.8 80.8A43.5 43.5 0 0 1 69.7 88.8L53.6 57.1A8 8 0 0 0 55.7 55.7ZM56.8 93A43.5 43.5 0 0 1 43.2 93L48.7 57.9A8 8 0 0 0 51.3 57.9ZM30.3 88.8A43.5 43.5 0 0 1 19.2 80.8L44.3 55.7A8 8 0 0 0 46.4 57.1ZM11.2 69.7A43.5 43.5 0 0 1 7 56.8L42.1 51.3A8 8 0 0 0 42.9 53.6ZM7 43.2A43.5 43.5 0 0 1 11.2 30.3L42.9 46.4A8 8 0 0 0 42.1 48.7ZM19.2 19.2A43.5 43.5 0 0 1 30.3 11.2L46.4 42.9A8 8 0 0 0 44.3 44.3Z" fill="#06140d"/><path d="M93 43.2A43.5 43.5 0 0 1 93 56.8L57.9 51.3A8 8 0 0 0 57.9 48.7ZM88.8 69.7A43.5 43.5 0 0 1 80.8 80.8L55.7 55.7A8 8 0 0 0 57.1 53.6ZM69.7 88.8A43.5 43.5 0 0 1 56.8 93L51.3 57.9A8 8 0 0 0 53.6 57.1ZM43.2 93A43.5 43.5 0 0 1 30.3 88.8L46.4 57.1A8 8 0 0 0 48.7 57.9ZM19.2 80.8A43.5 43.5 0 0 1 11.2 69.7L42.9 53.6A8 8 0 0 0 44.3 55.7ZM7 56.8A43.5 43.5 0 0 1 7 43.2L42.1 48.7A8 8 0 0 0 42.1 51.3ZM11.2 30.3A43.5 43.5 0 0 1 19.2 19.2L44.3 44.3A8 8 0 0 0 42.9 46.4ZM30.3 11.2A43.5 43.5 0 0 1 43.2 7L48.7 42.1A8 8 0 0 0 46.4 42.9Z" fill="#f4f1e3"/><path d="M43.2 7A43.5 43.5 0 0 1 56.8 7L55.9 13A37.5 37.5 0 0 0 44.1 13ZM45.8 23.3A27 27 0 0 1 54.2 23.3L53.4 28.3A22 22 0 0 0 46.6 28.3ZM93 56.8A43.5 43.5 0 0 1 88.8 69.7L83.4 67A37.5 37.5 0 0 0 87 55.9ZM76.7 54.2A27 27 0 0 1 74.1 62.3L69.6 60A22 22 0 0 0 71.7 53.4ZM80.8 80.8A43.5 43.5 0 0 1 69.7 88.8L67 83.4A37.5 37.5 0 0 0 76.5 76.5ZM69.1 69.1A27 27 0 0 1 62.3 74.1L60 69.6A22 22 0 0 0 65.6 65.6ZM56.8 93A43.5 43.5 0 0 1 43.2 93L44.1 87A37.5 37.5 0 0 0 55.9 87ZM54.2 76.7A27 27 0 0 1 45.8 76.7L46.6 71.7A22 22 0 0 0 53.4 71.7ZM30.3 88.8A43.5 43.5 0 0 1 19.2 80.8L23.5 76.5A37.5 37.5 0 0 0 33 83.4ZM37.7 74.1A27 27 0 0 1 30.9 69.1L34.4 65.6A22 22 0 0 0 40 69.6ZM11.2 69.7A43.5 43.5 0 0 1 7 56.8L13 55.9A37.5 37.5 0 0 0 16.6 67ZM25.9 62.3A27 27 0 0 1 23.3 54.2L28.3 53.4A22 22 0 0 0 30.4 60ZM7 43.2A43.5 43.5 0 0 1 11.2 30.3L16.6 33A37.5 37.5 0 0 0 13 44.1ZM23.3 45.8A27 27 0 0 1 25.9 37.7L30.4 40A22 22 0 0 0 28.3 46.6ZM19.2 19.2A43.5 43.5 0 0 1 30.3 11.2L33 16.6A37.5 37.5 0 0 0 23.5 23.5ZM30.9 30.9A27 27 0 0 1 37.7 25.9L40 30.4A22 22 0 0 0 34.4 34.4Z" fill="#e0202f"/><path d="M93 43.2A43.5 43.5 0 0 1 93 56.8L87 55.9A37.5 37.5 0 0 0 87 44.1ZM76.7 45.8A27 27 0 0 1 76.7 54.2L71.7 53.4A22 22 0 0 0 71.7 46.6ZM88.8 69.7A43.5 43.5 0 0 1 80.8 80.8L76.5 76.5A37.5 37.5 0 0 0 83.4 67ZM74.1 62.3A27 27 0 0 1 69.1 69.1L65.6 65.6A22 22 0 0 0 69.6 60ZM69.7 88.8A43.5 43.5 0 0 1 56.8 93L55.9 87A37.5 37.5 0 0 0 67 83.4ZM62.3 74.1A27 27 0 0 1 54.2 76.7L53.4 71.7A22 22 0 0 0 60 69.6ZM43.2 93A43.5 43.5 0 0 1 30.3 88.8L33 83.4A37.5 37.5 0 0 0 44.1 87ZM45.8 76.7A27 27 0 0 1 37.7 74.1L40 69.6A22 22 0 0 0 46.6 71.7ZM19.2 80.8A43.5 43.5 0 0 1 11.2 69.7L16.6 67A37.5 37.5 0 0 0 23.5 76.5ZM30.9 69.1A27 27 0 0 1 25.9 62.3L30.4 60A22 22 0 0 0 34.4 65.6ZM7 56.8A43.5 43.5 0 0 1 7 43.2L13 44.1A37.5 37.5 0 0 0 13 55.9ZM23.3 54.2A27 27 0 0 1 23.3 45.8L28.3 46.6A22 22 0 0 0 28.3 53.4ZM11.2 30.3A43.5 43.5 0 0 1 19.2 19.2L23.5 23.5A37.5 37.5 0 0 0 16.6 33ZM25.9 37.7A27 27 0 0 1 30.9 30.9L34.4 34.4A22 22 0 0 0 30.4 40ZM30.3 11.2A43.5 43.5 0 0 1 43.2 7L44.1 13A37.5 37.5 0 0 0 33 16.6ZM37.7 25.9A27 27 0 0 1 45.8 23.3L46.6 28.3A22 22 0 0 0 40 30.4Z" fill="#0b9a4a"/><path d="M50 50L93 43.2A43.5 43.5 0 1 1 56.8 7Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="8.5" fill="#0b9a4a"/><circle cx="50" cy="50" r="4" fill="#e0202f"/><path d="M62 38L61.8 2.1A43.5 43.5 0 0 1 97.9 38.2Z" fill="#ffe01b"/></g><g transform="translate(248 0)"><g transform="translate(38 0) skewX(-10)"><path d="M12 0L12 77L23 88L59 88L70 77L70 0M41 26L41 88M104.7 0L104.7 100M140.7 0L140.7 100M104.7 50L140.7 50M186.4 12L202.4 12L213.4 23L213.4 77L202.4 88L186.4 88L175.4 77L175.4 23ZM289.9 12L305.9 12L316.9 23L316.9 77L305.9 88L289.9 88L278.9 77L278.9 23ZM351.6 0L351.6 77L362.6 88L398.6 88L409.6 77L409.6 0M380.6 26L380.6 88M444.3 100L444.3 0M483.3 100L483.3 0M568 12L529 12L518 23L518 39L529 50L545 50L556 61L556 77L545 88L506 88" fill="none" stroke="#fff" stroke-width="24"/><path d="M445.5 0L458.3 0L482.1 100L469.3 100Z" fill="#fff"/><path d="M12 130L77 130L92 145L92 191L77 206L12 206ZM128 218L128 141L139 130L197 130L208 141L208 218M128 180L208 180M244 218L244 130L313 130L324 141L324 163L313 174L244 174M298 174L324 218M348 130L452 130M400 130L400 218M568 130L487 130L476 141L476 157L487 168L545 168L556 179L556 195L545 206L464 206" fill="none" stroke="#ffe01b" stroke-width="24"/></g></g></svg></a>
     <nav class="tb-nav" id="tb-nav" aria-label="Competitions">
       <button class="tb-btn" id="tb-btn" type="button" aria-expanded="false" aria-controls="tb-list"><span class="tb-cur" id="tb-cur">Premier League</span><span class="tb-chev" aria-hidden="true"></span></button>
       <ul class="tb-list" id="tb-list">
@@ -609,6 +667,7 @@ a.sc-team:hover span{text-decoration:underline}
         <li><a href="#/league/l2" data-lg="l2">League Two</a></li>
         <li class="eu"><a href="#/league/sco" data-lg="sco">Scottish Premiership</a></li>
         <li class="eu"><a href="#/league/ucl" data-lg="ucl">Champions League</a></li>
+        <li class="eu dt"><a href="#/darts" data-lg="darts"><i>Who Owns </i>Darts</a></li>
       </ul>
     </nav>
     <a class="tb-coffee" href="https://buymeacoffee.com/benstiffi" target="_blank" rel="noopener" aria-label="Buy me a coffee" title="Buy me a coffee" data-goatcounter-click="buymeacoffee" data-goatcounter-title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5h13v4.6a5.9 5.9 0 0 1-5.9 5.9H9.4a5.9 5.9 0 0 1-5.9-5.9Z" fill="currentColor"/><path d="M16.6 11.2h1.3a2.75 2.75 0 0 1 0 5.5h-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.6 3.4c-1 1.1-1 2.3 0 3.4M11.6 3.4c-1 1.1-1 2.3 0 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Buy me a coffee</span></a>
@@ -631,8 +690,8 @@ a.sc-team:hover span{text-decoration:underline}
 'use strict';
 
 /* ======================= Build & ownership protection ======================= */
-const APP_VERSION = '1.0.30';
-const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.30·2026-12-28·7f3cb8';
+const APP_VERSION = '1.0.33';
+const BUILD_TAG = 'WOF·Ben Stiff @ Room46.uk·1.0.33·2026-12-30·7f3cbb';
 const LOCK_HOST = '';   // e.g. 's77ffy.github.io'  (empty = no lock)
 const HOME_URL  = '';   // e.g. 'https://s77ffy.github.io/whoownsfootball/'
 const CREDIT = '© 2026 Ben Stiff @ Room46.uk';
@@ -791,6 +850,10 @@ function star(cx, cy, r, fill, rot = -90) {
   return `<polygon points="${p.join(' ')}" fill="${fill}"/>`;
 }
 const FLAGS = {
+  'gb-nir': ['Northern Ireland', `<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#CE1124"/><rect y="8" width="30" height="4" fill="#CE1124"/><path d="M15 4.6L18.2 8.1H21.8L20 10L21.8 11.9H18.2L15 15.4L11.8 11.9H8.2L10 10L8.2 8.1H11.8Z" fill="#fff"/><circle cx="15" cy="10" r="1.7" fill="#CE1124"/>`],
+  pl: ['Poland', `<rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#DC143C"/>`],
+  jp: ['Japan', `<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/>`],
+  hk: ['Hong Kong', `<rect width="30" height="20" fill="#DE2910"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="15" cy="6.6" rx="1.9" ry="3.3" fill="#fff" transform="rotate(${a} 15 10)"/>`).join('')}`],
   us: ['United States', (() => { let s = nStripes(13, '#B22234', '#fff') + `<rect width="12" height="${r3(140 / 13)}" fill="#3C3B6E"/>`;
         for (let r = 0; r < 5; r++) { const odd = r % 2; for (let c = 0; c < (odd ? 4 : 5); c++) s += `<circle cx="${r3((odd ? 2.55 : 1.4) + c * 2.3)}" cy="${r3(1.2 + r * 2.1)}" r=".55" fill="#fff"/>`; } return s; })()],
   'gb-eng': ['England', `<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#CE1124"/><rect y="8" width="30" height="4" fill="#CE1124"/>`],
@@ -2726,6 +2789,7 @@ function fitDisplay() {
     while (over() && size > 22 && guard++ < 40) { size *= .94; el.style.fontSize = size.toFixed(1) + 'px'; }
   });
   fitOwners();
+  if (comp === 'darts') fitDarts();
 }
 // An owner's name and stake share a line. Where a word in the name is too long to fit beside the stake, the stake
 // moves underneath rather than running into it.
@@ -3196,6 +3260,7 @@ function asItStands(lg) {
 const ltSig = lg => { const lt = asItStands(lg); return lt ? lt.games.map(e => `${e.id}:${e.home.score}-${e.away.score}:${e.state}:${e.detail}`).join('|') : ''; };
 async function refreshToday(force) {
   const lg = sideComp;
+  if (!LEAGUES[lg]) return;   // the darts page
   if (!lg || TODAY.busy || document.visibilityState === 'hidden') return;
   if (document.body.dataset.view === 'club' && !window.matchMedia('(min-width: 900px)').matches) return;   // the table isn't on screen
   const t = TODAY[lg], soon = e => !e.off && (e.state === 'in' || (e.state === 'pre' && Date.parse(e.date) - Date.now() < 15 * 60e3));
@@ -3743,6 +3808,332 @@ function fitNames(box) {
   });
 }
 
+/* ======================= Who Owns Darts =======================
+   PDC ranking tournaments only (no MODUS, Premier League or World Series matches).
+   Ranking and money are saved figures; World Championship results also load from Wikipedia while the page is open. */
+const DARTS_HOST = /(^|\.)whoownsdarts\.com$/i.test(location.hostname);   // that address opens on the darts page
+const D_ASOF = '30/12/26', D_CAREER = '25/12/26';
+const D_DAG = '<sup class="dag" aria-hidden="true">†</sup><span class="vh"> (press figure, not confirmed)</span>';
+const dLink = (t, u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const D_SRC = {
+  rank: ['Darts Rankings', 'https://www.dartsrankings.com/'],
+  career: ['Compound, from PDC player profiles', 'https://compound.ie/sport/darts/world-darts-championship-prize-money-2027/'],
+  gms: ['GiveMeSport', 'https://www.givemesport.com/richest-darts-players-history-net-worth-ranked/'],
+  wc: ['Wikipedia, 2027 PDC World Darts Championship', 'https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship'],
+  ld: ['Live Darts', 'https://www.live-darts.com/pdc-darts-news/pdc-world-championship/world-championship-results-and-tournament-schedule-of-play-2027/'],
+  ap: ['Alexandra Palace', 'https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/'],
+  cal: ['Darts News, 2027 calendar', 'https://dartsnews.com/pdc/pdc-calendar-2027-unveiled-brand-new-major-unveiled-as-european-tour-also-takes-event-to-france-for-first-time'],
+  pl: ['Darts News, 2026 Premier League', 'https://dartsnews.com/pdc/premier-league-darts-2026-final-results-table-schedule-prize-money-and-how-to-watch-final-on-tv'],
+  self: ['Dart Rankings, Archie Self', 'https://dartrankings.co.uk/players/archie-self'],
+  target: ['Target Darts, Jayden Walker', 'https://www.target-darts.co.uk/jayden-walker'],
+  sky: ['Sky Sports, Jayden Walker', 'https://www.skysports.com/darts/news/13618807/jayden-walker-14-retains-international-darts-school-league-title-at-lakeside-with-unstoppable-performance'],
+  jdc: ['Junior Darts Corporation', 'https://www.juniordarts.com/blogs/news/jdc-world-championship-2026'],
+  espn: ['ESPN, Jayden Walker', 'https://www.espn.com/darts/story/_/id/50249361/beat-luke-littler-fallon-sherrock-mitchell-lawrie-darts-hopefuls-aiming-501000-prize']
+};
+const dSrc = ks => ks.map(k => dLink(...D_SRC[k])).join(', ');
+// name, country, ranking money in £ (prize money in ranking events over the last 2 years)
+const D_RANK = [
+  ['Luke Littler', 'gb-eng', 2547500], ['Gian van Veen', 'nl', 1151250], ['Gerwyn Price', 'gb-wls', 999500], ['Luke Humphries', 'gb-eng', 994500],
+  ['Ross Smith', 'gb-eng', 727000], ['Jonny Clayton', 'gb-wls', 726750], ['James Wade', 'gb-eng', 678000], ['Martin Schindler', 'de', 643000],
+  ['Wessel Nijman', 'nl', 609250], ['Nathan Aspinall', 'gb-eng', 599000], ['Ryan Searle', 'gb-eng', 591000], ['Danny Noppert', 'nl', 587000],
+  ['Josh Rock', 'gb-nir', 584250], ['Stephen Bunting', 'gb-eng', 582750], ['Gary Anderson', 'gb-sct', 564500], ['Jermaine Wattimena', 'nl', 546000],
+  ['Kevin Doets', 'nl', 526750], ['Michael van Gerwen', 'nl', 519500], ['Krzysztof Ratajski', 'pl', 512750], ['Luke Woodhouse', 'gb-eng', 508000],
+  ['Chris Dobey', 'gb-eng', 490000], ['Rob Cross', 'gb-eng', 479250], ['Damon Heta', 'au', 423750], ['Dirk van Duijvenbode', 'nl', 413750],
+  ['Andrew Gilding', 'gb-eng', 394500], ['Niels Zonneveld', 'nl', 393750], ['Ryan Joyce', 'gb-eng', 390250], ['Cameron Menzies', 'gb-sct', 390000],
+  ['Niko Springer', 'de', 325750], ['Dave Chisnall', 'gb-eng', 325250], ['Daryl Gurney', 'gb-nir', 319500], ['William O’Connor', 'ie', 309000]
+];
+// name, country, career prize money in £, true = a rounded press figure
+const D_CASH = [
+  ['Michael van Gerwen', 'nl', 12580215], ['Phil Taylor', 'gb-eng', 8500000, true], ['Peter Wright', 'gb-sct', 6500000, true], ['Gary Anderson', 'gb-sct', 5747028],
+  ['James Wade', 'gb-eng', 5100000, true], ['Luke Littler', 'gb-eng', 4925425], ['Gerwyn Price', 'gb-wls', 4700000, true], ['Luke Humphries', 'gb-eng', 4550975],
+  ['Michael Smith', 'gb-eng', 4300000, true], ['Raymond van Barneveld', 'nl', 3688136], ['Rob Cross', 'gb-eng', 3683950], ['Adrian Lewis', 'gb-eng', 3600000, true],
+  ['Dave Chisnall', 'gb-eng', 3259700], ['Jonny Clayton', 'gb-wls', 3100000, true], ['Simon Whitlock', 'au', 2700000, true], ['Stephen Bunting', 'gb-eng', 2669500],
+  ['Nathan Aspinall', 'gb-eng', 2600000, true], ['Daryl Gurney', 'gb-nir', 2433900]
+];
+const D_CC = Object.assign({ 'Cor Dekker':'nl', 'Ritchie Edhouse':'gb-eng', 'Scott Williams':'gb-eng', 'Justin Hood':'gb-eng', 'Alan Soutar':'gb-sct', 'Cam Crabtree':'gb-eng',
+  'Man Lok Leung':'hk', 'Max Hopp':'de', 'Adam Gawlas':'cz', 'Callan Rydz':'gb-eng', 'Jack Drayton':'gb-eng', 'Archie Self':'gb-eng', 'Beau Greaves':'gb-eng',
+  'Ryuta Arihara':'jp', 'Nitin Kumar':'in', 'Raymond Smith':'au', 'Keane Barry':'ie', 'Fallon Sherrock':'gb-eng' },
+  Object.fromEntries(D_CASH.concat(D_RANK).map(r => [r[0], r[1]])));
+// The 2 biggest ranking events after the World Championship, for the weeks with nothing on
+const D_NEXT = [
+  { n:'World Masters', from:'20270127', to:'20270131', when:'27 to 31 January 2027', at:'Milton Keynes' },
+  { n:'UK Open', from:'20270305', to:'20270307', when:'5 to 7 March 2027', at:'Minehead' }
+];
+/* World Championship 2026/27. m = match number (1-64 round 1, 65-96 round 2, 97-112 round 3, 113-120 last 16, 121-124 quarter-finals,
+   125-126 semi-finals, 127 final), d = UK day, s = session start */
+const D_EVENT = 'World Championship', D_PAGE = '2027 PDC World Darts Championship', D_LAST = '20270103';
+const dm = (m, d, s, a, b, x, y) => ({ m, d, s, a: a || null, b: b || null, x: x == null ? null : x, y: y == null ? null : y });
+const D_SAVED = [
+  dm(89,'20261223','12:30','Niko Springer','Ryuta Arihara',3,1), dm(90,'20261223','12:30','Ryan Joyce','Nitin Kumar',3,0), dm(91,'20261223','12:30','Raymond Smith','Alan Soutar',2,3), dm(92,'20261223','12:30','Luke Woodhouse','Man Lok Leung',2,3),
+  dm(93,'20261223','19:00','Wessel Nijman','Max Hopp',0,3), dm(94,'20261223','19:00','Ryan Searle','Cam Crabtree',1,3), dm(95,'20261223','19:00','Michael van Gerwen','Keane Barry',3,1), dm(96,'20261223','19:00','Damon Heta','Dave Chisnall',1,3),
+  dm(97,'20261227','12:30','Adam Gawlas','Jermaine Wattimena',2,4), dm(98,'20261227','12:30','Cor Dekker','Kevin Doets',4,1), dm(99,'20261227','12:30','Callan Rydz','Rob Cross',0,4),
+  dm(100,'20261227','19:00','Martin Schindler','Krzysztof Ratajski',4,2), dm(101,'20261227','19:00','Beau Greaves','Jack Drayton',4,2), dm(102,'20261227','19:00','Luke Littler','Scott Williams',4,2),
+  dm(103,'20261228','12:30','Alan Soutar','Niko Springer',4,1), dm(104,'20261228','12:30','Archie Self','Andrew Gilding',2,4), dm(105,'20261228','12:30','Justin Hood','Gary Anderson',1,4),
+  dm(106,'20261228','19:00','Ross Smith','Niels Zonneveld',4,1), dm(107,'20261228','19:00','Luke Humphries','Ritchie Edhouse',4,0), dm(108,'20261228','19:00','Gian van Veen','Daryl Gurney',3,4),
+  dm(109,'20261229','12:30','Cam Crabtree','Man Lok Leung',4,2), dm(110,'20261229','12:30','Max Hopp','Dave Chisnall',2,4), dm(111,'20261229','12:30','Stephen Bunting','Raymond van Barneveld',4,1),
+  dm(112,'20261229','19:00','Michael van Gerwen','Ryan Joyce',2,4), dm(113,'20261229','19:00','Beau Greaves','Rob Cross',2,4), dm(114,'20261229','19:00','Luke Littler','Cor Dekker',4,1),
+  dm(115,'20261230','12:30','Alan Soutar','Cam Crabtree',4,3), dm(116,'20261230','12:30','Andrew Gilding','Martin Schindler',4,3), dm(117,'20261230','12:30','Daryl Gurney','Gary Anderson'),
+  dm(118,'20261230','19:00','Ross Smith','Stephen Bunting'), dm(119,'20261230','19:00','Luke Humphries','Jermaine Wattimena'), dm(120,'20261230','19:00','Ryan Joyce','Dave Chisnall'),
+  dm(121,'20270101','','Luke Littler','Rob Cross'), dm(122,'20270101',''), dm(123,'20270101',''), dm(124,'20270101',''),
+  dm(125,'20270102','19:30'), dm(126,'20270102','19:30'), dm(127,'20270103','20:00')
+];
+const dRound = m => m <= 64 ? 0 : m <= 96 ? 1 : m <= 112 ? 2 : m <= 120 ? 3 : m <= 124 ? 4 : m <= 126 ? 5 : 6;
+const D_ROUNDS = ['Round 1', 'Round 2', 'Round 3', 'Last 16', 'Quarter-finals', 'Semi-finals', 'Final'], D_ROUND1 = ['Round 1', 'Round 2', 'Round 3', 'Last 16', 'Quarter-final', 'Semi-final', 'Final'];
+const D_WIN = [3, 3, 4, 4, 5, 6, 7];   // sets needed to win, by round
+const dDone = g => g.x != null && Math.max(g.x, g.y) === D_WIN[dRound(g.m)];
+
+/* The players with a profile. c = colours for the page, born = date of birth (adults only) */
+const D_PLAYERS = [
+  { id:'littler', n:'Luke Littler', cc:'gb-eng', nick:'The Nuke', born:'2007-01-21', c:['#4a1d96','#ffe01b'], hand:'Right', card:'Since 2024', dart:'23g Target Signature Gen 1', brand:'Target', walk:'“Greenlight”, Pitbull', career:4925425, pl:'Winner',
+    t:[['World Championship','2025, 2026'],['World Matchplay','2025, 2026'],['UK Open','2025, 2026'],['Grand Slam','2024, 2025'],['Premier League','2024, 2026'],['World Grand Prix','2025'],['Players Championship Finals','2025'],['World Masters','2026'],['World Series Finals','2024']], o:[['World Cup (with Humphries)','2026']],
+    pts:['Youngest world champion ever, at 17.','Has hit 6 televised 9-dart finishes.'], deal:'10 years with Target from 01/26, worth up to £20m†. Xbox and KP Nuts also sponsor him.', w:'Luke_Littler' },
+  { id:'humphries', n:'Luke Humphries', cc:'gb-eng', nick:'Cool Hand', born:'1995-02-11', c:['#c8102e','#ffffff'], hand:'Right', card:'Since 2018', dart:'22g Red Dragon Signature', brand:'Red Dragon', walk:'“I Predict a Riot”, Kaiser Chiefs', career:4550975, pl:'Runner-up',
+    t:[['World Grand Prix','2023, 2026'],['Players Championship Finals','2023, 2024'],['World Championship','2024'],['World Matchplay','2024'],['Grand Slam','2023'],['Premier League','2025'],['World Masters','2025']], o:[['World Cup','2024, 2026']],
+    pts:['World number 1 from 01/24 to 11/25.'], w:'Luke_Humphries' },
+  { id:'van-veen', n:'Gian van Veen', cc:'nl', nick:'The Giant', born:'2002-04-23', c:['#f36c21','#10265c'], hand:'Right', card:'Since 2023', dart:'21g Winmau Signature', brand:'Winmau', walk:'“Astronomia”, Tony Igy and Vicetone', career:1736450, pl:'7th',
+    t:[['European Championship','2025']], pts:['Runner-up at the 2026 World Championship.','Runner-up at the 2026 Grand Slam.'], w:'Gian_van_Veen' },
+  { id:'van-gerwen', n:'Michael van Gerwen', cc:'nl', nick:'Mighty Mike', born:'1989-04-25', c:['#1f8f3a','#0b1f12'], hand:'Right', card:'Since 2011', dart:'21.5g Winmau Signature', brand:'Winmau', walk:'“Seven Nation Army”, The White Stripes', career:12580215, pl:'League stage',
+    t:[['Premier League','2013, 2016, 2017, 2018, 2019, 2022, 2023'],['Players Championship Finals','2013, 2015, 2016, 2017, 2019, 2020, 2022'],['World Grand Prix','2012, 2014, 2016, 2018, 2019, 2022'],['World Series Finals','2015, 2016, 2017, 2019, 2023, 2025'],['Masters','2015, 2016, 2017, 2018, 2019'],['European Championship','2014, 2015, 2016, 2017'],['World Championship','2014, 2017, 2019'],['World Matchplay','2015, 2016, 2022'],['UK Open','2015, 2016, 2020'],['Grand Slam','2015, 2016, 2017'],['Champions League','2019']], o:[['World Cup','2014, 2017, 2018']],
+    pts:['Has won more prize money than anyone else.','Out of the world’s top 16 for the first time since 10/12, after losing to Ryan Joyce on 29/12/26.'], w:'Michael_van_Gerwen' },
+  { id:'clayton', n:'Jonny Clayton', cc:'gb-wls', nick:'The Ferret', born:'1974-10-04', c:['#b3122b','#0f7a3c'], hand:'Right', card:'Since 2015', dart:'22g Red Dragon Signature', brand:'Red Dragon', walk:'“Johnny B. Goode”, Chuck Berry', career:3100000, careerDag:true, pl:'Semi-final',
+    t:[['Masters','2021'],['Premier League','2021'],['World Grand Prix','2021'],['World Series Finals','2021']], pts:['Won all 4 of his majors in 2021.','2nd in the 2026 Premier League table with 34 points.'], w:'Jonny_Clayton' },
+  { id:'bunting', n:'Stephen Bunting', cc:'gb-eng', nick:'The Bullet', born:'1985-04-09', c:['#14306b','#c9d3df'], hand:'Right', card:'Since 2014', dart:'23g Target Signature', brand:'Target', walk:'“Titanium”, David Guetta and Sia', career:2669500, pl:'League stage',
+    t:[['Masters','2024']], o:[['BDO World Championship','2014'],['BDO World Masters','2012, 2013'],['Finder Masters','2012']], pts:[], w:'Stephen_Bunting' },
+  { id:'rock', n:'Josh Rock', cc:'gb-nir', nick:'Rocky', born:'2001-04-13', c:['#0c6b74','#ffffff'], hand:'Right', card:'Since 2022', dart:'24g Target Signature Gen 1', brand:'Target', walk:'“Welcome to the Party”, DJ Krissy', pl:'8th',
+    t:[], o:[['World Cup (with Gurney)','2025']], pts:['Semi-finals at the 2025 World Matchplay, and at the UK Open in 2025 and 2026.'], w:'Josh_Rock' },
+  { id:'price', n:'Gerwyn Price', cc:'gb-wls', nick:'The Iceman', born:'1985-03-07', c:['#0b2545','#8fd6ff'], hand:'Right', card:'Since 2014', dart:'23g Red Dragon Signature', brand:'Red Dragon', walk:'“Ice Ice Baby”, Vanilla Ice', career:4700000, careerDag:true, pl:'Semi-final',
+    t:[['Grand Slam','2018, 2019, 2021, 2026'],['World Series Finals','2020, 2022'],['World Championship','2021'],['World Grand Prix','2020']], pts:['Played professional rugby before darts.'], w:'Gerwyn_Price' },
+  { id:'greaves', grp:'w', n:'Beau Greaves', cc:'gb-eng', nick:'Beau ’n’ Arrow', born:'2004-01-09', c:['#0e7c86','#ff5fa2'], hand:'Right', card:'Since 2026', dart:'23g Target Signature Gen 1', brand:'Target', walk:'“Bitter Sweet Symphony”, The Verve', career:366125, rank:[55,161750],
+    t:[], o:[['WDF World Championship','2022, 2023, 2024'],['Women’s World Matchplay','2023, 2024, 2026'],['World Masters (women)','2022, 2024']],
+    pts:['First woman to win a PDC ranking title: Players Championship 11 in 04/26.','First woman to reach the last 16 of the PDC World Championship, in 12/26.','First woman to hit a 9-dart finish on the PDC Pro Tour.'], w:'Beau_Greaves' },
+  { id:'sherrock', grp:'w', n:'Fallon Sherrock', cc:'gb-eng', nick:'Queen of the Palace', born:'1994-07-02', c:['#d61f7a','#ffffff'], hand:'Right', card:'None', dart:'24g Winmau Signature', brand:'Winmau', walk:'“Last Friday Night (T.G.I.F.)”, Katy Perry', rank:[0,0], wc:'Out in round 1: lost 3–1 to Keane Barry.',
+    t:[], o:[['Women’s World Matchplay','2022'],['WDF World Trophy','2018'],['Finder Masters','2015'],['PDC Women’s Series','21 titles']],
+    pts:['First woman to win a match at the PDC World Championship.','Quarter-finalist at the 2021 Grand Slam.','Beat Luke Littler over 1 leg on Netflix in 10/26 to win £501,000. That isn’t ranking money.'], w:'Fallon_Sherrock' },
+  { id:'self', grp:'t', n:'Archie Self', cc:'gb-eng', nick:'The Archer', age:17, c:['#173f8a','#ffb200'], hand:'Left', dart:'24g Target', brand:'Target', walk:'“Have You Ever Seen the Rain?”, Creedence Clearwater Revival', rank:[98,41250],
+    t:[], o:[['WDF World Youth Championship','2024'],['PDC Challenge Tour','2 titles in 2026'],['PDC Development Tour','1 title']],
+    pts:['Reached round 3 on his World Championship debut.','Youngest player to hit a televised 9-dart finish†.'], src:['self'] },
+  { id:'walker', grp:'t', n:'Jayden Walker', cc:'gb-eng', nick:'The Young Gun', age:14, c:['#101820','#2fd07a'], brand:'Target',
+    t:[], o:[['England International Open','2026'],['International Darts School League','2025, 2026'],['JDC Advanced Tour','1 title in 2026']],
+    pts:['Youngest player to win a senior WDF title, a record Littler held before him.','Semi-finalist at the 2026 JDC World Championship.'], noRank:'Plays junior and WDF events, so he has no PDC ranking yet.', src:['target','sky','jdc','espn'] }
+];
+const D_BY = Object.fromEntries(D_PLAYERS.map(p => [p.id, p])), D_NAME = Object.fromEntries(D_PLAYERS.map(p => [p.n, p.id]));
+const gbp = v => '£' + Math.round(v).toLocaleString('en-GB');
+const gbpM = v => '£' + (v / 1e6).toFixed(2) + 'm';
+const gbpC = v => v >= 1e6 ? '£' + (v / 1e6).toFixed(1) + 'm' : '£' + Math.round(v / 1e3) + 'k';   // career money: £12.6m, £366k
+const dRankOf = p => { const i = D_RANK.findIndex(r => r[0] === p.n); return i >= 0 ? [i + 1, D_RANK[i][2]] : p.rank && p.rank[0] ? p.rank : null; };
+
+/* ---- World Championship results from Wikipedia's schedule tables, kept over the saved ones ---- */
+const D_KEY = 'wof-darts-v1';
+let D_LIVE = null, dBusy = false, dTried = 0;
+try { const v = JSON.parse(localStorage.getItem(D_KEY)); if (v && Array.isArray(v.g)) D_LIVE = v; } catch (e) { /* nothing saved */ }
+const D_MON = { january:'01', december:'12' };
+const dFix = n => ({ 'Cameron Crabtree':'Cam Crabtree', 'Leung Man Lok':'Man Lok Leung' })[n] || n;
+function dName(cell) {
+  const c = cell.cloneNode(true);
+  c.querySelectorAll('.flagicon, sup, style, img').forEach(x => x.remove());
+  const a = [...c.querySelectorAll('a')].map(x => x.textContent.trim()).filter(t => /[a-z]/i.test(t))[0];
+  const t = (a || c.textContent).replace(/\s*\(\d+\)|\d+(\.\d+)?/g, ' ').replace(/'/g, '’').replace(/\s+/g, ' ').trim();
+  return /[a-z]{2}/i.test(t) && !/^(tbd|tbc|n\/a|winner|v)\b/i.test(t) ? dFix(t) : null;
+}
+function parseDarts(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html'), out = new Map();
+  let day = '', sess = '';
+  doc.querySelectorAll('h3, h4, h5, p, dt, dd, li, b, caption, tr').forEach(el => {
+    if (el.tagName === 'TR') {
+      const cells = [...el.children], no = cells[0] ? cells[0].textContent.trim() : '', tb = el.closest('table');
+      if (cells.length >= 5 && /^\d{1,3}$/.test(no) && tb && /Match\s*no|Player\s*1/i.test(tb.textContent)) {
+        const m = +no; if (m < 1 || m > 127 || !day) return;
+        const sc = cells[3].textContent.replace(/\[.*?\]/g, '').match(/^\s*(\d)\s*[–—:-]\s*(\d)\s*$/);
+        const g = dm(m, day, sess, dName(cells[2]), dName(cells[4]), sc ? +sc[1] : null, sc ? +sc[2] : null);
+        if (Math.max(g.x || 0, g.y || 0) > D_WIN[dRound(m)] || (sc && g.x === g.y && g.x === D_WIN[dRound(m)])) { g.x = g.y = null; }
+        out.set(m, g); return;
+      }
+    }
+    const t = el.textContent.trim(); if (t.length > 160) return;
+    const d = t.match(/\b(\d{1,2})\s+(December|January)\s+(2026|2027)\b/i);
+    if (d) { day = d[3] + D_MON[d[2].toLowerCase()] + d[1].padStart(2, '0'); sess = ''; }
+    const s = t.match(/\b(\d{1,2})[:.](\d{2})\s*(GMT|UTC)?/);
+    if (s && /session|GMT|UTC/i.test(t)) sess = s[1].padStart(2, '0') + ':' + s[2];
+  });
+  return [...out.values()];
+}
+function dMatches() {
+  const by = new Map(D_SAVED.map(g => [g.m, g])), pair = g => [g.a, g.b].sort().join('|');
+  ((D_LIVE && D_LIVE.g) || []).forEach(w => {
+    if (!w.a || !w.b) return;
+    by.forEach((g, m) => { if (m !== w.m && g.a && dRound(m) === dRound(w.m) && pair(g) === pair(w)) by.set(m, Object.assign({}, g, { a: null, b: null, x: null, y: null })); });
+  });
+  ((D_LIVE && D_LIVE.g) || []).forEach(w => {
+    const g = by.get(w.m);
+    if (!g) { by.set(w.m, w); return; }
+    if (!w.a && !g.a && w.s) by.set(w.m, Object.assign({}, g, { d: w.d, s: w.s }));
+    if (!w.a || !w.b || (dDone(g) && !dDone(w))) return;     // Wikipedia hasn't caught up with what's saved
+    by.set(w.m, Object.assign({}, w, { d: w.d || g.d, s: w.s || g.s }));
+  });
+  return [...by.values()].sort((p, q) => p.d.localeCompare(q.d) || (p.s || '99').localeCompare(q.s || '99') || p.m - q.m);
+}
+async function refreshDarts(force) {
+  if (comp !== 'darts' || dBusy || document.visibilityState === 'hidden') return;
+  if (!force && Date.now() - dTried < 240e3) return;
+  if (ukYmd(new Date()) > ymdAdd(D_LAST, 8)) return;   // a week after the final there's nothing left to load
+  dBusy = true; dTried = Date.now();
+  try {
+    const j = await wikiQuery({ action:'parse', page: D_PAGE, prop:'text', disableeditsection:'1', disabletoc:'1' });
+    const t = j && j.parse && j.parse.text, g = t ? parseDarts(typeof t === 'string' ? t : t['*'] || '') : [];
+    if (g.filter(dDone).length < 20) throw new Error('no results read');
+    D_LIVE = { t: Date.now(), g };
+    try { localStorage.setItem(D_KEY, JSON.stringify(D_LIVE)); } catch (e) { /* storage unavailable */ }
+    const box = $('#d-scores'); if (box) { const open = box.querySelector('.d-old[open]'); box.innerHTML = dScores(); if (open && box.querySelector('.d-old')) box.querySelector('.d-old').open = true; }
+    const wc = $('#d-wc'), p = wc && D_BY[wc.dataset.id]; if (p) wc.innerHTML = dRun(p);
+    fitDarts();
+  } catch (e) { /* the saved results stay */ } finally { dBusy = false; }
+}
+
+/* ---- Pieces ---- */
+// Names stay in full on one line: a long one gets smaller type rather than wrapping
+function fitDarts() {
+  document.querySelectorAll('.d-players b').forEach(el => { const cs = getComputedStyle(el.parentElement); sqShrink(el, el.parentElement.clientWidth * .72 - parseFloat(cs.paddingLeft)); });
+  document.querySelectorAll('#d-scores .sc-team span, #d-wc .sc-team span, .drow:not(.head) .nm').forEach(el => {
+    const team = el.closest('.sc-team'), fl = team && team.querySelector('.flag'), box = team || el, w = box.getBoundingClientRect().width;
+    el.style.whiteSpace = '';
+    if (w > 0 && !sqShrink(el, w - (fl && fl.getBoundingClientRect().width ? fl.getBoundingClientRect().width + 9 : 0) - .5)) el.style.whiteSpace = 'normal';   // the narrowest phones only
+  });
+}
+document.addEventListener('toggle', e => { if (e.target instanceof Element && e.target.matches('.d-old')) fitDarts(); }, true);
+function dTeam(n, side, win) {
+  const id = D_NAME[n], fl = D_CC[n] ? flag(D_CC[n], 20) : '', nm = `<span>${esc(n || 'To be decided')}</span>`;
+  const inner = side === 'h' ? nm + fl : fl + nm, cls = `sc-team sc-${side}${win ? ' win' : ''}`;
+  return id ? `<a class="${cls}" href="#/darts/${id}">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
+}
+function dRow(g) {
+  const done = dDone(g), some = !done && g.x != null && g.x + g.y > 0;
+  const late = !done && !some && (g.d < ukYmd(new Date()));
+  const mid = done ? `${g.x}–${g.y}` : some ? `${g.x}–${g.y}<small>In play</small>` : late ? 'v<small>No result yet</small>' : 'v';
+  const said = done || some ? `${g.x}–${g.y} in sets` : 'not played yet';
+  return `<li class="sc-row${some ? ' live' : done ? '' : late ? ' pre wait' : ' pre'}" aria-label="${esc(`${g.a || 'To be decided'} v ${g.b || 'to be decided'}, ${said}`)}">${dTeam(g.a, 'h', done && g.x > g.y)}<span class="sc-mid">${mid}</span>${dTeam(g.b, 'a', done && g.y > g.x)}</li>`;
+}
+const dNoon = d => new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8), 12));
+function dDays(list) {
+  let html = '', day = '', grp = '', open = false, tbd = 0, lastR = 0, named = false;
+  const shut = () => { if (open) html += '</ul>'; open = false;
+    if (tbd) html += `<p class="d-tbd">${named ? tbd + ' more ' : tbd > 1 ? tbd + ' ' : ''}${named || tbd > 1 ? (tbd > 1 ? D_ROUNDS : D_ROUND1)[lastR].toLowerCase() : 'The ' + D_ROUND1[lastR].toLowerCase()}, players to be decided</p>`; named = false; tbd = 0; };
+  list.forEach(g => {
+    const r = dRound(g.m), k = g.d + g.s + r;
+    if (k !== grp) {
+      shut();
+      if (g.d !== day) { html += `<h3 class="sc-day">${esc(scDayLabel(dNoon(g.d)))}</h3>`; day = g.d; }
+      html += `<p class="d-sess">${D_ROUNDS[r]}, ${g.s ? `${r > 4 ? '' : 'session '}from ${esc(g.s)}` : 'sessions from 12:30 and 19:00'}</p>`; grp = k;
+    }
+    lastR = r;
+    if (!g.a && !g.b) { tbd++; return; }
+    if (!open) { html += '<ul class="sc-list">'; open = named = true; }
+    html += dRow(g);
+  });
+  shut();
+  return html;
+}
+function dScores() {
+  const now = ukYmd(new Date()), from = ymdAdd(now, -7), to = ymdAdd(now, 7), yday = ymdAdd(now, -1);
+  const all = dMatches().filter(g => g.d >= from && g.d <= to && !(g.d < now && !g.a));
+  const old = all.filter(g => g.d < yday), rest = all.filter(g => g.d >= yday);
+  const short = d => `${+d.slice(6, 8)} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(4, 6) - 1]}`;
+  const head = `<div class="sc-head"><h2 id="h-dsc">Results and fixtures</h2></div>`;
+  let html = head;
+  if (old.length) { const a = short(old[0].d), b = short(old[old.length - 1].d); html += `<details class="d-old"><summary>${old.length} earlier result${old.length > 1 ? 's' : ''}, ${a === b ? a : `${a} to ${b}`}</summary>${dDays(old)}</details>`; }
+  html += dDays(rest);
+  const coming = all.some(g => g.d >= now && !dDone(g));
+  const nx = D_NEXT.find(e => e.to >= now);
+  if (!all.length) html += '<p class="sc-empty">No PDC ranking matches in the last 7 days or the next 7.</p>';
+  else if (!coming) html += '<p class="sc-empty">No PDC ranking matches in the next 7 days.</p>';
+  if (nx) html += `<p class="d-next">Next ranking major: <b>${esc(nx.n)}</b>, ${esc(nx.when)}, ${esc(nx.at)}.</p>`;
+  if (all.length) html += `<p class="sc-note">All ${D_EVENT}, Alexandra Palace. Scores are in sets and times are UK. Results from Wikipedia${D_LIVE ? `, last checked ${esc(UK_DAY.format(new Date(D_LIVE.t)))} at ${esc(UK_HM.format(new Date(D_LIVE.t)))}` : `, saved at 16:30 on ${D_ASOF}`}.</p>`;
+  return html;
+}
+const dLine = (i, r, amt) => {
+  const id = D_NAME[r[0]], inner = `<span class="pos"><b>${i}</b></span>${flag(r[1], 24)}<span class="nm">${esc(r[0])}</span><span class="amt">${amt}</span>`;
+  return id ? `<a class="drow" href="#/darts/${id}" data-d="${id}">${inner}</a>` : `<div class="drow">${inner}</div>`;
+};
+let dAll = false;
+function dTable() {
+  const wide = window.matchMedia('(min-width: 900px)').matches, n = dAll || wide ? D_RANK.length : 16;
+  return `<section class="league" aria-labelledby="h-drank"><div class="league-head"><h2 id="h-drank">World ranking</h2><span class="asof">As of ${D_ASOF}</span></div>
+    <div><div class="drow head" aria-hidden="true"><span></span><span></span><span class="nm">Player</span><span class="amt">Ranking money</span></div>${D_RANK.slice(0, n).map((r, i) => dLine(i + 1, r, gbp(r[2]))).join('')}</div>
+    ${n < D_RANK.length ? `<button class="d-all" type="button">Show the top ${D_RANK.length}</button>` : ''}
+    <p class="d-key">Prize money won in PDC ranking events over the last 2 years. It decides who is world number 1. Underlined players have a profile.</p></section>`;
+}
+function renderDartsSide() {
+  $('#comp-title').textContent = 'Who owns darts?';
+  $('#dek').textContent = 'Pick a player and follow the money.';
+  $('#tables').innerHTML = dTable();
+  $('#side').setAttribute('aria-label', 'Darts world ranking');
+  $('#side').scrollTop = 0;
+  sideComp = 'darts';
+}
+document.addEventListener('click', e => { if (e.target instanceof Element && e.target.closest('.d-all')) { dAll = true; $('#tables').innerHTML = dTable(); fitDarts(); } });
+function dartsFooter(lead = '') {
+  return `<footer class="foot">
+    <details class="foot-more"><summary>Sources and notes</summary><div class="foot-body">${lead}
+    <p>World ranking: ${dSrc(['rank'])}, as of ${D_ASOF}, counting World Championship money won so far. Career prize money: ${dSrc(['career'])} on ${D_CAREER}, and ${dSrc(['gms'])} in 12/26 for figures marked †. Results and fixtures: ${dSrc(['wc', 'ld', 'ap'])}. Next majors: ${dSrc(['cal'])}.</p>
+    <p>Only PDC ranking tournaments are in the results and fixtures. The Premier League, World Series and MODUS Super Series don’t count towards the ranking, so they’re left out. All money is prize money before tax. This site isn’t connected to the PDC or any player.</p>
+    </div></details>
+    <canvas class="credit" data-left="${esc(CREDIT)}" data-right="v${APP_VERSION}" role="img" aria-label="${esc(CREDIT)}, version ${APP_VERSION}"></canvas>
+  </footer>`;
+}
+const D_BOARD = `<svg class="bigball" viewBox="0 -2 100 100" aria-hidden="true"><path d="M43.2 7A43.5 43.5 0 0 1 56.8 7L51.3 42.1A8 8 0 0 0 48.7 42.1ZM93 56.8A43.5 43.5 0 0 1 88.8 69.7L57.1 53.6A8 8 0 0 0 57.9 51.3ZM80.8 80.8A43.5 43.5 0 0 1 69.7 88.8L53.6 57.1A8 8 0 0 0 55.7 55.7ZM56.8 93A43.5 43.5 0 0 1 43.2 93L48.7 57.9A8 8 0 0 0 51.3 57.9ZM30.3 88.8A43.5 43.5 0 0 1 19.2 80.8L44.3 55.7A8 8 0 0 0 46.4 57.1ZM11.2 69.7A43.5 43.5 0 0 1 7 56.8L42.1 51.3A8 8 0 0 0 42.9 53.6ZM7 43.2A43.5 43.5 0 0 1 11.2 30.3L42.9 46.4A8 8 0 0 0 42.1 48.7ZM19.2 19.2A43.5 43.5 0 0 1 30.3 11.2L46.4 42.9A8 8 0 0 0 44.3 44.3Z" fill="#06140d"/><path d="M93 43.2A43.5 43.5 0 0 1 93 56.8L57.9 51.3A8 8 0 0 0 57.9 48.7ZM88.8 69.7A43.5 43.5 0 0 1 80.8 80.8L55.7 55.7A8 8 0 0 0 57.1 53.6ZM69.7 88.8A43.5 43.5 0 0 1 56.8 93L51.3 57.9A8 8 0 0 0 53.6 57.1ZM43.2 93A43.5 43.5 0 0 1 30.3 88.8L46.4 57.1A8 8 0 0 0 48.7 57.9ZM19.2 80.8A43.5 43.5 0 0 1 11.2 69.7L42.9 53.6A8 8 0 0 0 44.3 55.7ZM7 56.8A43.5 43.5 0 0 1 7 43.2L42.1 48.7A8 8 0 0 0 42.1 51.3ZM11.2 30.3A43.5 43.5 0 0 1 19.2 19.2L44.3 44.3A8 8 0 0 0 42.9 46.4ZM30.3 11.2A43.5 43.5 0 0 1 43.2 7L48.7 42.1A8 8 0 0 0 46.4 42.9Z" fill="#f4f1e3"/><path d="M43.2 7A43.5 43.5 0 0 1 56.8 7L55.9 13A37.5 37.5 0 0 0 44.1 13ZM45.8 23.3A27 27 0 0 1 54.2 23.3L53.4 28.3A22 22 0 0 0 46.6 28.3ZM93 56.8A43.5 43.5 0 0 1 88.8 69.7L83.4 67A37.5 37.5 0 0 0 87 55.9ZM76.7 54.2A27 27 0 0 1 74.1 62.3L69.6 60A22 22 0 0 0 71.7 53.4ZM80.8 80.8A43.5 43.5 0 0 1 69.7 88.8L67 83.4A37.5 37.5 0 0 0 76.5 76.5ZM69.1 69.1A27 27 0 0 1 62.3 74.1L60 69.6A22 22 0 0 0 65.6 65.6ZM56.8 93A43.5 43.5 0 0 1 43.2 93L44.1 87A37.5 37.5 0 0 0 55.9 87ZM54.2 76.7A27 27 0 0 1 45.8 76.7L46.6 71.7A22 22 0 0 0 53.4 71.7ZM30.3 88.8A43.5 43.5 0 0 1 19.2 80.8L23.5 76.5A37.5 37.5 0 0 0 33 83.4ZM37.7 74.1A27 27 0 0 1 30.9 69.1L34.4 65.6A22 22 0 0 0 40 69.6ZM11.2 69.7A43.5 43.5 0 0 1 7 56.8L13 55.9A37.5 37.5 0 0 0 16.6 67ZM25.9 62.3A27 27 0 0 1 23.3 54.2L28.3 53.4A22 22 0 0 0 30.4 60ZM7 43.2A43.5 43.5 0 0 1 11.2 30.3L16.6 33A37.5 37.5 0 0 0 13 44.1ZM23.3 45.8A27 27 0 0 1 25.9 37.7L30.4 40A22 22 0 0 0 28.3 46.6ZM19.2 19.2A43.5 43.5 0 0 1 30.3 11.2L33 16.6A37.5 37.5 0 0 0 23.5 23.5ZM30.9 30.9A27 27 0 0 1 37.7 25.9L40 30.4A22 22 0 0 0 34.4 34.4Z" fill="#e0202f"/><path d="M93 43.2A43.5 43.5 0 0 1 93 56.8L87 55.9A37.5 37.5 0 0 0 87 44.1ZM76.7 45.8A27 27 0 0 1 76.7 54.2L71.7 53.4A22 22 0 0 0 71.7 46.6ZM88.8 69.7A43.5 43.5 0 0 1 80.8 80.8L76.5 76.5A37.5 37.5 0 0 0 83.4 67ZM74.1 62.3A27 27 0 0 1 69.1 69.1L65.6 65.6A22 22 0 0 0 69.6 60ZM69.7 88.8A43.5 43.5 0 0 1 56.8 93L55.9 87A37.5 37.5 0 0 0 67 83.4ZM62.3 74.1A27 27 0 0 1 54.2 76.7L53.4 71.7A22 22 0 0 0 60 69.6ZM43.2 93A43.5 43.5 0 0 1 30.3 88.8L33 83.4A37.5 37.5 0 0 0 44.1 87ZM45.8 76.7A27 27 0 0 1 37.7 74.1L40 69.6A22 22 0 0 0 46.6 71.7ZM19.2 80.8A43.5 43.5 0 0 1 11.2 69.7L16.6 67A37.5 37.5 0 0 0 23.5 76.5ZM30.9 69.1A27 27 0 0 1 25.9 62.3L30.4 60A22 22 0 0 0 34.4 65.6ZM7 56.8A43.5 43.5 0 0 1 7 43.2L13 44.1A37.5 37.5 0 0 0 13 55.9ZM23.3 54.2A27 27 0 0 1 23.3 45.8L28.3 46.6A22 22 0 0 0 28.3 53.4ZM11.2 30.3A43.5 43.5 0 0 1 19.2 19.2L23.5 23.5A37.5 37.5 0 0 0 16.6 33ZM25.9 37.7A27 27 0 0 1 30.9 30.9L34.4 34.4A22 22 0 0 0 30.4 40ZM30.3 11.2A43.5 43.5 0 0 1 43.2 7L44.1 13A37.5 37.5 0 0 0 33 16.6ZM37.7 25.9A27 27 0 0 1 45.8 23.3L46.6 28.3A22 22 0 0 0 40 30.4Z" fill="#0b9a4a"/><path d="M50 50L93 43.2A43.5 43.5 0 1 1 56.8 7Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="8.5" fill="#0b9a4a"/><circle cx="50" cy="50" r="4" fill="#e0202f"/><path d="M62 38L61.8 2.1A43.5 43.5 0 0 1 97.9 38.2Z" fill="#ffe01b"/></svg>`;
+function renderDarts() {
+  const lede = `${D_RANK[0][0]} is world number 1 with ${gbpM(D_RANK[0][2])} over 2 years, more than double ${D_RANK[1][0]} in 2nd.`;
+  const cards = g => D_PLAYERS.filter(p => (p.grp || '') === g).map(p => { const r = dRankOf(p);
+    return `<li><a href="#/darts/${p.id}" style="--c1:${p.c[0]};--c2:${p.c[1]};--on1:${onOf(p.c[0])}"><b>${esc(p.n)}</b><span>${r ? `World number ${r[0]}` : p.age ? `Age ${p.age}` : 'No current ranking'}</span></a></li>`; }).join('');
+  $('#main').innerHTML = `<section class="home" aria-labelledby="home-title">
+    <h1 class="home-title display" id="home-title">Who owns darts?</h1>
+    <div class="lede-row"><p class="lede top">${esc(lede)}</p>${D_BOARD}</div>
+    <section class="card scores" id="d-scores" aria-labelledby="h-dsc">${dScores()}</section>
+    <div class="card"><h2>Most money earned</h2>
+      <p class="note">Prize money won over a whole career, as of ${D_CAREER}.</p>
+      <div class="d-cash">${D_CASH.map((r, i) => dLine(i + 1, r, gbpC(r[2]) + (r[3] ? D_DAG : ''))).join('')}</div>
+      <p class="note dag-note">† Press figure, not from the PDC. The press list misses some players, so the lower places may not be complete.</p></div>
+    <div class="card"><h2>Player profiles</h2>
+      <h3 class="d-sub" style="margin-top:0">2026 Premier League players</h3><ul class="d-players">${cards('')}</ul>
+      <h3 class="d-sub">Beau Greaves and Fallon Sherrock</h3><ul class="d-players">${cards('w')}</ul>
+      <h3 class="d-sub">Upcoming talent</h3><ul class="d-players">${cards('t')}</ul></div>
+    ${dartsFooter()}
+  </section>`;
+}
+// A player's matches at this World Championship
+function dRun(p) {
+  const list = dMatches().filter(g => g.a === p.n || g.b === p.n);
+  const head = '<h2>World Championship 2026/27</h2>';
+  if (!list.length) return head + `<p class="note" style="margin-top:0">${esc(p.wc || 'Out before round 3.')}</p>`;
+  return head + list.map(g => `<p class="d-rd">${D_ROUND1[dRound(g.m)]}, ${esc(UK_DAY.format(dNoon(g.d)))}</p><ul class="sc-list">${dRow(g)}</ul>`).join('');
+}
+const dAge = b => { const [y, m, d] = b.split('-').map(Number), n = ukYmd(new Date()); return +n.slice(0, 4) - y - (+n.slice(4) < m * 100 + d ? 1 : 0); };
+function renderPlayer(p) {
+  const r = dRankOf(p), kv = rows => `<dl class="kv">${rows.filter(x => x && x[1]).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
+  const born = p.born ? `${p.born.slice(8)}/${p.born.slice(5, 7)}/${p.born.slice(0, 4)} (${dAge(p.born)})` : '';
+  const years = v => (v.match(/\b20\d\d\b/g) || []).length, majors = p.t.reduce((a, x) => a + years(x[1]), 0);
+  const box = (cls, h, body) => `<section class="box ${cls}">${h ? `<h2>${h}</h2>` : ''}${body}</section>`;
+  const dg = s => esc(s).replace(/†/g, D_DAG), notes = [];
+  const about = box('', 'About', kv([['Country', flag(p.cc, 20) + esc(FLAGS[p.cc][0])], ['Born', born], ['Age', p.age ? `${p.age} in 12/26` : ''], ['Nickname', esc(p.nick)], ['Throws', p.hand ? esc(p.hand) + '-handed' : ''], ['PDC Tour Card', p.card ? esc(p.card) : '']]));
+  const cash = box('', 'The money', r || p.career ? kv([['World ranking', r ? ordinal(r[0]) : 'None'], ['Ranking money, 2 years', r ? gbp(r[1]) : ''], ['Career prize money', p.career ? gbpC(p.career) + (p.careerDag ? D_DAG : '') : '']])
+      + `<p class="note">Ranking as of ${D_ASOF}${p.career ? `, career money as of ${p.careerDag ? '12/26' : D_CAREER}` : ''}.</p>${p.careerDag ? '<p class="note dag-note">† Press figure, not from the PDC.</p>' : ''}`
+    : `<p class="note" style="margin-top:0">${esc(p.noRank || 'No PDC ranking at the moment.')}</p>`);
+  const kit = box('', 'Darts and sponsor', kv([['Darts', p.dart ? esc(p.dart) : ''], ['Dart sponsor', esc(p.brand)], ['Walk-on song', p.walk ? esc(p.walk) : '']])
+      + (p.deal ? `<p class="note">${dg(p.deal)}</p>${p.deal.includes('†') ? '<p class="note dag-note">† Reported in the press, not confirmed.</p>' : ''}` : ''));
+  const wins = box('', 'Titles', (majors ? `<p class="fig">${majors} <small>PDC major${majors > 1 ? 's' : ''}</small></p>` : p.grp ? '' : '<p class="note" style="margin:0 0 12px">No PDC singles major yet.</p>')
+      + kv(p.t.concat(p.o || []).map(x => [esc(x[0]), esc(x[1])]).concat(p.pl ? [['2026 Premier League', esc(p.pl)]] : [])));
+  const pts = p.pts.length ? box('d-wide', 'Worth knowing', `<ul class="d-points">${p.pts.map(x => `<li>${dg(x)}</li>`).join('')}</ul>${p.pts.some(x => x.includes('†')) ? '<p class="note dag-note">† From 1 source, not confirmed by the PDC.</p>' : ''}`) : '';
+  const run = p.id === 'walker' ? '' : `<section class="box d-wide" id="d-wc" data-id="${p.id}">${dRun(p)}</section>`;
+  const src = `<p class="sources">Sources. ${p.w ? dLink('Wikipedia, ' + p.n, 'https://en.wikipedia.org/wiki/' + p.w) + ', checked 12/26' : dSrc(p.src)}${p.pl ? '; ' + dSrc(['pl']) : ''}.</p>`;
+  $('#main').innerHTML = `<article class="club dart" style="--c1:${p.c[0]};--c2:${p.c[1]};--on1:${onOf(p.c[0])};--cp:${p.c[0]};--onp:${onOf(p.c[0])}" aria-labelledby="club-name">
+    <canvas class="credit-top" data-center="${esc(CREDIT)}" aria-hidden="true"></canvas>
+    <a class="back" href="#/darts">Darts</a>
+    <header class="club-head"><div class="club-hero"><h1 class="club-name display" id="club-name">${esc(p.n)}</h1>${flag(p.cc, 66)}</div>
+      <p class="club-meta"><strong>${r ? `World number ${r[0]}` : esc(p.nick)}</strong>${r && r[1] ? `, with ${gbp(r[1])} in ranking money over 2 years` : ''}</p></header>
+    <div class="boxes">${about}${cash}${wins}${kit}${run}${pts}</div>
+    ${dartsFooter(src)}
+  </article>`;
+}
+
 /* ======================= Top bar menu ======================= */
 const tbNav = $('#tb-nav'), tbBtn = $('#tb-btn');
 function setMenu(open) { tbNav.classList.toggle('open', open); tbBtn.setAttribute('aria-expanded', String(open)); }
@@ -3754,7 +4145,9 @@ function updateTopbar(view) {
   document.querySelectorAll('#tb-list a').forEach(a => {
     if (a.dataset.lg === comp) a.setAttribute('aria-current', view === 'home' ? 'page' : 'true'); else a.removeAttribute('aria-current');
   });
-  $('#tb-cur').textContent = LEAGUES[comp].name;
+  $('#tb-cur').textContent = comp === 'darts' ? 'Darts' : LEAGUES[comp].name;
+  $('.tb-word').setAttribute('aria-label', comp === 'darts' ? 'Who Owns Darts' : 'Who Owns Football');
+  $('.tb-word').setAttribute('href', comp === 'darts' ? '#/darts' : '#/');
   document.body.dataset.comp = comp;
 }
 
@@ -3762,13 +4155,26 @@ function updateTopbar(view) {
 // #/ shows the competition last chosen, #/league/<id> picks one, #/club/<id> opens a club.
 // A club keeps the chosen competition when it plays in it (Arsenal from the Champions League table), otherwise its own league.
 const COMP_KEY = 'wof-comp';
-let comp = 'pl';
-try { const v = localStorage.getItem(COMP_KEY); if (v && LEAGUES[v]) comp = v; } catch (e) { /* storage unavailable */ }
+const savedComp = () => { try { const v = localStorage.getItem(COMP_KEY); if (v && LEAGUES[v]) return v; } catch (e) { /* storage unavailable */ } return 'pl'; };
+let comp = savedComp();
 let lastView = null, lastComp = null, homeScroll = 0, firstRoute = true;
 function route() {
   const mc = location.hash.match(/^#\/club\/([a-z0-9-]+)/), ml = location.hash.match(/^#\/league\/([a-z0-9]+)/);
   hideTip(); setMenu(false);
   if (lastView === 'home') homeScroll = window.scrollY;
+  const md = location.hash.match(/^#\/darts(?:\/([a-z-]+))?/), dp = md && md[1] && D_BY[md[1]];
+  if (md || (DARTS_HOST && !mc && !ml)) {
+    comp = 'darts'; currentClub = null; homeComp = null;
+    if (sideComp !== 'darts') renderDartsSide();
+    document.body.dataset.view = dp ? 'club' : 'home';
+    if (dp) renderPlayer(dp); else renderDarts();
+    document.querySelectorAll('a.drow').forEach(a => { if (dp && a.dataset.d === dp.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.title = dp ? `${dp.n} | Who Owns Darts` : 'Who Owns Darts: world ranking, prize money and results';
+    refreshDarts();
+    routed(dp ? 'club' : 'home');
+    return;
+  }
+  if (comp === 'darts') comp = savedComp();
   const club = mc && BY_ID[mc[1]] && !BY_ID[mc[1]].guest ? mc[1] : null;
   if (club) { if (!inComp(club, comp)) comp = BY_ID[club].lg; }
   else if (ml && LEAGUES[ml[1]]) comp = ml[1];
@@ -3788,6 +4194,10 @@ function route() {
     refreshScores();
     document.title = `${LEAGUES[comp].name} owners | Who Owns Football`;
   }
+  routed(view);
+}
+// What every page does once it's drawn
+function routed(view) {
   updateTopbar(view);
   const isMobile = window.matchMedia('(max-width: 899.98px)').matches;
   window.scrollTo(0, view === 'home' && lastView === 'club' && lastComp === comp && isMobile ? homeScroll : 0);
@@ -3819,8 +4229,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDisplay
 loadSavedLive();
 route();
 refreshLive();
-setInterval(() => { refreshLive(); refreshScores(); refreshToday(); refreshCups(); }, 60e3);
-document.addEventListener('visibilitychange', () => { refreshLive(); refreshScores(); refreshToday(); refreshCups(); });
+setInterval(() => { refreshLive(); refreshScores(); refreshToday(); refreshCups(); refreshDarts(); }, 60e3);
+document.addEventListener('visibilitychange', () => { refreshLive(); refreshScores(); refreshToday(); refreshCups(); refreshDarts(); });
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => loadStadia());
 })();
 </script>
